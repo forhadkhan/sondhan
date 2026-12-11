@@ -1002,6 +1002,21 @@ a:hover, a:focus { color: var(--sd-primary-hover); }
     margin-top: 0.6rem;
 }
 
+/* one small square point in front of each option */
+.site-footer__links li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.site-footer__links li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex: none;
+    background: var(--sd-accent);
+}
+
 .site-footer__links a {
     display: inline-flex;
     align-items: center;
