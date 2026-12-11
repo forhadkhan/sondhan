@@ -115,7 +115,13 @@ labels and errors, flash messages are English-only; see TODO.md). Workflow:
 - `jobs/settings.py`: reads `.env` through django-environ; SQLite by default; `LANGUAGES` en and bn; `LOCALE_PATHS`.
 - Demo data: `python manage.py setup_demo` (users, company "Demo Tech Ltd", 5 jobs, applicants) and
   `seed_portal_data` (categories, tags). Demo accounts are printed by `setup_demo`.
-- Email: console backend by default; real SMTP is unverified.
+- Email: env configured (`EMAIL_*` in `.env`); a real Gmail SMTP send was verified on 2026-12-11. HTML
+  email templates live in `templates/emails/` (`base.html` skeleton + 8 types; see `docs/DESIGN.md`
+  section 9). Wired: password reset and the password-changed confirmation (`accounts/views.py`,
+  `accounts/notifications.py`, multipart `.txt` + `.html`). Not wired yet: verify, application
+  submitted/new, job filled, deadline reminder; the application-status mail is still the inline plain
+  text in `jobsapp/notifications.py`, and the REST status-update endpoint does not send it. Reset links
+  are built from the request host, not the sites-framework record.
 
 ## 8. Running, testing, shipping
 

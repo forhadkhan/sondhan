@@ -57,8 +57,8 @@ runs on Windows 10). Order of work: P0 blockers, then P1, then the documents (th
       gunicorn + WhiteNoise + entrypoint with `migrate` and `collectstatic`; keep waitress/`run.bat` for Windows),
       fix or delete the rest, set `runtime.txt` to 3.12, check `.github/workflows/pythonapp.yml` against the lean
       requirements, then actually build and run it once.
-- [ ] `docs/DEPLOY-FREE.md` says it was never tested: dry-run it and fix; document EMAIL_* variables in `.env.sample`
-      and media mapping.
+- [ ] `docs/DEPLOY-FREE.md` says it was never tested: dry-run it and fix; document the media mapping
+      (the EMAIL_* variables are now in `.env.sample`).
 - [ ] **Remove the social-auth leftovers** (backends in settings.py, pipeline, `social-auth/` URL, `social-auth-*` in
       requirements) so "no social login" is true; delete LinkedIn/Facebook URL fields (models.py:69-70, serializers) or keep deliberately.
 - [ ] Login errors reveal which emails exist ("User Does Not Exist." / "Password Does not Match.",
@@ -75,6 +75,12 @@ runs on Windows 10). Order of work: P0 blockers, then P1, then the documents (th
 - [ ] Visible labels on the filter inputs (`jobs.html:24-40`, `search.html`) and `label for` pairs on employer forms.
 - [ ] Screenshot-check pages not yet viewed after the design pass: analytics, resume pages, my applications, company
       create/edit, employer profile; Bangla for all pages except home.
+- [ ] **Wire the remaining email templates** (`templates/emails/`; password reset and password-changed
+      confirmation are wired since 2026-12-11): add `.txt` counterparts for verify, application
+      submitted/new, status, job filled and deadline reminder, switch `jobsapp/notifications.py` to
+      multipart `EmailMultiAlternatives` rendering, send the same status email from the REST status
+      endpoint (`jobsapp/api/views/employer.py:94-118`), add application-submitted + new-application
+      notifications, build the email-verification flow, then delete the `email-preview/` renders.
 - [ ] Move the inline `<style>` blocks (home.html ~770 lines, jobs/employer/applicants.html, resumes/builder.html) and
       the 9 `style=""` attributes into `custom.css` or page CSS.
 
@@ -105,7 +111,8 @@ Report (`../report`), proposal (`../proposal`), deck (`../presentation`), all in
 - [x] Access dates on the seven web references; no "[citation to be confirmed]" notes left
 
 ## Verification still needed
-- [ ] Run on a real Windows 10 PC (`setup.bat`, `run.bat`); real SMTP test; check the name "Sondhan" is not taken;
+- [ ] Run on a real Windows 10 PC (`setup.bat`, `run.bat`); real SMTP test (done 2026-12-11 via Gmail SMTP);
+      check the name "Sondhan" is not taken;
       confirm the licence of the hero illustration source (`~/Downloads/20822846_NA_October_10.svg`) and credit it in
       the docs if required; decide whether to push to GitHub; stop the local dev server on :8000 when done.
 

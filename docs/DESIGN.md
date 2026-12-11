@@ -93,3 +93,30 @@ follow the global image rules (render 4x, box-reduce, PNG when small).
 - Don't edit `style.default.css` (minified theme); override it.
 - Don't add emoji, social-login buttons, "Final year project." or upstream names to the app.
 - Don't use saffron for text on light backgrounds; use `--sd-accent-text`.
+- Don't use em dashes in copy (owner rule, 2026-12-11); use commas, colons or full stops instead. A hyphen
+  `-` is fine as a placeholder for a missing value.
+
+## 9. Email templates
+
+- Location: `templates/emails/`. `base.html` is the shared skeleton; each type fills its blocks
+  (preheader, icon, eyebrow, heading, content, call to action, footer note). `_logo_mark.html` is the inline
+  logo-mark partial used when no hosted `logo_url` is passed.
+- Layout: one 600px white card (radius 16, 1px `--sd-border`, 4px emerald top rule) on `--sd-paper`, built from
+  tables with inline styles (email clients ignore linked CSS). Header: logo mark + "Sondhan" left,
+  "Skill-first hiring" right. Footer: sign-off, `support@sondhan.test`, automated-message line.
+- Type: Inter with Segoe UI/Arial/Noto Sans Bengali fallback (no webfonts, no CDN). H1 25px/700 `--sd-ink`
+  sentence case; eyebrow 12px uppercase `--sd-primary` (the one allowed uppercase); body 16px/1.6 `--sd-body`.
+- Components: detail box (paper fill, hairline rows, muted 12px labels, 600 ink values); status pill
+  (Accepted sage/emerald, Rejected `#F9E8E6`/`#B3261E`, Pending `#FCF0D9`/`--sd-accent-text`);
+  one emerald button per email (radius 8, 13px/24px padding) plus a pasted-link fallback line where the
+  link matters (verify, reset); note boxes (saffron-tinted expiry, red-tinted security warning). Small
+  print is 12px: the footer note and the closing line under the button. Icon tiles are centred on the
+  heading block. Under 620px wide the card padding shrinks, the tagline hides and the button centres.
+- Types: `verify_email`, `password_reset`, `password_changed`, `application_submitted`, `new_application`,
+  `application_status` (accepted/rejected/pending branches, employer comment block), `job_filled`,
+  `deadline_reminder`. Common context: `site_url`, optional `logo_url`, `support_email`, `recipient_name`;
+  the rest is per type (URLs, job/company, `status_key`/`status_label`, `match_percent`/`matched_skills`).
+- Wired with `.txt` + `.html` multipart parts: `password_reset` (plus `password_reset_subject`) and
+  `password_changed`. The web pages live in `templates/registration/` in the auth-card style. The other
+  types still need `.txt` counterparts and wiring (see TODO.md). Templates must render correctly with
+  `render_to_string` and no static-file or network dependency.
