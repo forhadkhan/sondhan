@@ -8,10 +8,11 @@ from django.contrib.auth.forms import (
     UserCreationForm,
 )
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 
 from accounts.models import User
 
-GENDER_CHOICES = (("male", "Male"), ("female", "Female"))
+GENDER_CHOICES = (("male", _("Male")), ("female", _("Female")), ("prefer_not_to_say", _("Prefer not to say")))
 
 # Longest password accepted anywhere. Stops absurdly long input from being hashed.
 MAX_PASSWORD_LENGTH = 128
@@ -19,6 +20,12 @@ MAX_PASSWORD_LENGTH = 128
 
 class PasswordLengthMixin:
     """Reject passwords longer than MAX_PASSWORD_LENGTH on the registration forms."""
+
+    def clean_email(self):
+        email = (self.cleaned_data.get("email") or "").strip().lower()
+        if email and User.objects.filter(email__iexact=email).exclude(pk=getattr(self.instance, "pk", None)).exists():
+            raise forms.ValidationError(_("A user with that email already exists."))
+        return email
 
     def clean_password1(self):
         password = self.cleaned_data.get("password1")
@@ -35,10 +42,10 @@ class EmployeeRegistrationForm(PasswordLengthMixin, UserCreationForm):
     def __init__(self, *args, **kwargs):
         super(EmployeeRegistrationForm, self).__init__(*args, **kwargs)
         self.fields["gender"].required = True
-        self.fields["first_name"].label = "First Name"
-        self.fields["last_name"].label = "Last Name"
-        self.fields["password1"].label = "Password"
-        self.fields["password2"].label = "Confirm Password"
+        self.fields["first_name"].label = _("First name")
+        self.fields["last_name"].label = _("Last name")
+        self.fields["password1"].label = _("Password")
+        self.fields["password2"].label = _("Confirm password")
 
         # self.fields['gender'].widget = forms.CheckboxInput()
 
@@ -60,7 +67,7 @@ class EmployeeRegistrationForm(PasswordLengthMixin, UserCreationForm):
     def clean_gender(self):
         gender = self.cleaned_data.get("gender")
         if not gender:
-            raise forms.ValidationError("Gender is required")
+            raise forms.ValidationError(_("Gender is required"))
         return gender
 
     def save(self, commit=True):
@@ -77,10 +84,10 @@ class EmployerRegistrationForm(PasswordLengthMixin, UserCreationForm):
 
     def __init__(self, *args, **kwargs):
         super(EmployerRegistrationForm, self).__init__(*args, **kwargs)
-        self.fields["first_name"].label = "Company Name"
-        self.fields["last_name"].label = "Company Address"
-        self.fields["password1"].label = "Password"
-        self.fields["password2"].label = "Confirm Password"
+        self.fields["first_name"].label = _("Company name")
+        self.fields["last_name"].label = _("Company address")
+        self.fields["password1"].label = _("Password")
+        self.fields["password2"].label = _("Confirm password")
 
         self.fields["first_name"].widget.attrs.update({"placeholder": "Enter Company Name"})
         self.fields["last_name"].widget.attrs.update({"placeholder": "Enter Company Address"})
@@ -124,9 +131,7 @@ class UserLoginForm(forms.Form):
             self.user = authenticate(email=email, password=password)
 
             if self.user is None:
-                raise forms.ValidationError("Wrong email or password.")
-            if not self.user.is_active:
-                raise forms.ValidationError("This account is inactive.")
+                raise forms.ValidationError(_("Wrong email or password."))
 
         return super(UserLoginForm, self).clean(*args, **kwargs)
 
@@ -143,25 +148,29 @@ class EmployeeProfileUpdateForm(forms.ModelForm):
 
     class Meta:
         model = User
-        fields = ["first_name", "last_name", "gender", "skills", "avatar"]
-        labels = {"skills": "Skills (comma separated)", "avatar": "Profile photo"}
+        fields = [
+            "first_name", "last_name", "gender", "skills", "avatar", "phone", "location",
+            "headline", "summary", "experience", "education", "portfolio_url",
+            "preferred_type", "preferred_workplace", "preferred_location", "profile_public",
+        ]
+        labels = {"skills": _("Skills (comma separated)"), "avatar": _("Profile photo")}
         widgets = {"skills": forms.TextInput(attrs={"placeholder": "e.g. python, django, sql"})}
 
     def clean_skills(self):
         skills = [part.strip() for part in self.cleaned_data.get("skills", "").split(",") if part.strip()]
         if len(skills) > 30:
-            raise forms.ValidationError("Enter at most 30 skills")
+            raise forms.ValidationError(_("Enter at most 30 skills"))
         if any(len(skill) > 40 for skill in skills):
-            raise forms.ValidationError("Each skill must be 40 characters or less")
+            raise forms.ValidationError(_("Each skill must be 40 characters or less"))
         return ", ".join(skills)
 
     def clean_avatar(self):
         avatar = self.cleaned_data.get("avatar")
         if avatar:
             if avatar.size > 2 * 1024 * 1024:
-                raise forms.ValidationError("Image must be smaller than 2 MB")
+                raise forms.ValidationError(_("Image must be smaller than 2 MB"))
             if not avatar.content_type.startswith("image/"):
-                raise forms.ValidationError("File must be an image")
+                raise forms.ValidationError(_("File must be an image"))
         return avatar
 
 
@@ -170,22 +179,22 @@ class EmployerProfileUpdateForm(forms.ModelForm):
         super(EmployerProfileUpdateForm, self).__init__(*args, **kwargs)
         self.fields["first_name"].widget.attrs["placeholder"] = "Company name"
         self.fields["last_name"].widget.attrs["placeholder"] = "Company address"
-        self.fields["first_name"].label = "Company name"
-        self.fields["last_name"].label = "Company address"
+        self.fields["first_name"].label = _("Company name")
+        self.fields["last_name"].label = _("Company address")
         self.fields["avatar"].widget.attrs.update({"class": "form-control-file"})
 
     class Meta:
         model = User
-        fields = ["first_name", "last_name", "avatar"]
-        labels = {"avatar": "Company logo"}
+        fields = ["first_name", "last_name", "avatar", "phone", "location", "headline", "summary", "portfolio_url"]
+        labels = {"avatar": _("Profile photo")}
 
     def clean_avatar(self):
         avatar = self.cleaned_data.get("avatar")
         if avatar:
             if avatar.size > 2 * 1024 * 1024:
-                raise forms.ValidationError("Image must be smaller than 2 MB")
+                raise forms.ValidationError(_("Image must be smaller than 2 MB"))
             if not avatar.content_type.startswith("image/"):
-                raise forms.ValidationError("File must be an image")
+                raise forms.ValidationError(_("File must be an image"))
         return avatar
 
 

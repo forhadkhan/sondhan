@@ -18,11 +18,12 @@ class TestUserSerializer(TestCase):
         self.assertNotIn("is_staff", serializer.data)
 
     def test_user_serializer_with_partial_update(self):
+        # Role is read-only: an employee JWT must not escalate to employer.
         update_data = {"role": "employer"}
         serializer = UserSerializer(self.user, data=update_data, partial=True)
         self.assertTrue(serializer.is_valid())
         updated_user = serializer.save()
-        self.assertEqual(updated_user.role, "employer")
+        self.assertEqual(updated_user.role, "employee")
 
 
 class TestUserCreateSerializer(TestCase):

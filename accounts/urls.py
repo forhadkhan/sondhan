@@ -26,4 +26,10 @@ urlpatterns = [
     ),
     path("password-change/", SondhanPasswordChangeView.as_view(), name="password-change"),
     path("password-change/done/", SondhanPasswordChangeDoneView.as_view(), name="password-change-done"),
+    path("onboarding/", OnboardingView.as_view(), name="onboarding"),
+    path("verify-email/<str:token>/", verify_email, name="verify-email"),
+    path("verify-email/resend/", resend_verify_email, name="verify-email-resend"),
+    path("account/", account_settings, name="account-settings"),
+    path("account/change-email/", request_email_change, name="change-email"),
+    path("account/delete/", delete_account, name="delete-account"),
 ]

@@ -1,6 +1,8 @@
 from datetime import timedelta
 from decimal import Decimal
 
+from django.conf import settings as dj_settings
+from django.contrib.sites.models import Site
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
 from django.db import transaction
@@ -147,6 +149,8 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
+        domain = (dj_settings.SITE_URL or "sondhan.test").split("://")[-1].strip("/")
+        Site.objects.update_or_create(id=1, defaults={"domain": domain, "name": "Sondhan"})
         admin = self._user("admin@example.com", "Admin", "User", "employer", is_staff=True, is_superuser=True)
         employer = self._user("employer@example.com", "Demo", "Employer", "employer")
         seekers = {

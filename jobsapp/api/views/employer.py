@@ -12,7 +12,9 @@ from jobsapp.api.serializers import (
     DashboardJobSerializer,
     NewJobSerializer,
 )
-from jobsapp.models import Applicant, Company
+from django.db.models import Count
+from django.utils import timezone
+from jobsapp.models import APPLICANT_STATUS_LABELS, Applicant, Company
 
 
 class DashboardAPIView(ListAPIView):
@@ -22,9 +24,12 @@ class DashboardAPIView(ListAPIView):
     def get_queryset(self):
         if getattr(self, "swagger_fake_view", False):
             return self.serializer_class.Meta.model.objects.none()
-        return self.serializer_class.Meta.model.objects.filter(
-            user_id=self.request.user.id
-        ).select_related("company", "user", "category")
+        return (
+            self.serializer_class.Meta.model.objects.filter(user_id=self.request.user.id)
+            .select_related("company", "user", "category")
+            .prefetch_related("tags")
+            .annotate(applicants_count=Count("applicants", distinct=True))
+        )
 
 
 class JobCreateAPIView(CreateAPIView):
@@ -108,11 +113,18 @@ class UpdateApplicantStatusAPIView(APIView):
         if applicant.job.user != request.user:
             data = {"errors": "You are not authorized"}
             return JsonResponse(data, status=status.HTTP_403_FORBIDDEN)
-        if status_code not in [1, 2]:
-            status_code = 3
+        if status_code not in APPLICANT_STATUS_LABELS:
+            return JsonResponse({"errors": "Unknown status code"}, status=status.HTTP_400_BAD_REQUEST)
 
         applicant.status = status_code
-        applicant.comment = request.data.get("comment", "")
-        applicant.save()
-        data = {"message": "Applicant status updated"}
+        applicant.status_changed_at = timezone.now()
+        if "comment" in request.data:
+            applicant.comment = request.data.get("comment", "") or ""
+        if "internal_note" in request.data:
+            applicant.internal_note = request.data.get("internal_note", "") or ""
+        applicant.save(update_fields=["status", "status_changed_at", "comment", "internal_note"])
+        from jobsapp.notifications import notify_applicant_status_changed
+
+        sent = notify_applicant_status_changed(applicant, request)
+        data = {"message": "Applicant status updated", "email_sent": bool(sent)}
         return JsonResponse(data, status=status.HTTP_200_OK)

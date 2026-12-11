@@ -24,7 +24,7 @@ class AnalyticsViewTests(TestCase):
         rows = {job.id: (job.total, job.pending, job.accepted, job.rejected) for job in response.context["jobs"]}
         self.assertEqual(rows[self.job_a.id], (4, 2, 1, 1))
         self.assertEqual(rows[self.job_b.id], (1, 0, 1, 0))
-        self.assertEqual(response.context["totals"], {"jobs": 2, "total": 5, "pending": 2, "accepted": 2, "rejected": 1})
+        self.assertEqual(response.context["totals"], {"jobs": 2, "total": 5, "pending": 2, "accepted": 2, "rejected": 1, "shortlisted": 0, "interview": 0, "offer": 0, "hired": 0, "withdrawn": 0})
 
     def test_most_applied_job_first(self):
         self.client.login(email=self.employer.email, password=PASSWORD)

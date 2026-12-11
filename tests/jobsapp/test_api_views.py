@@ -25,7 +25,7 @@ class TestCommonApiViews(APITestCase):
         url = reverse("categories:categories-list")
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.json()), 15)
+        self.assertEqual(response.json()["count"], 15)
 
     def test_jobs_list_api_view(self):
         url = reverse("jobs-api:job-list")
@@ -63,7 +63,7 @@ class TestCommonApiViews(APITestCase):
         url = reverse("jobs-api:search")
         response = self.client.get(url, {"category": category.slug})
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        for job in response.json():
+        for job in response.json()["results"]:
             self.assertEqual(job["category"]["id"], category.id)
 
     def test_apply_job_api_view(self):
@@ -87,7 +87,7 @@ class TestCommonApiViews(APITestCase):
         self.client.force_authenticate(user=self.user)
         response = self.client.get(applied_jobs_url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.json()), 0)
+        self.assertEqual(response.json()["count"], 0)
 
         url = reverse("jobs-api:apply-job", kwargs={"job_id": self.jobs[0].id})
         response = self.client.post(url, {"job": self.jobs[0].id})
@@ -95,8 +95,8 @@ class TestCommonApiViews(APITestCase):
 
         response = self.client.get(applied_jobs_url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.json()), 1)
-        self.assertEqual(response.json()[0]["applicant"]["job"]["id"], self.jobs[0].id)
+        self.assertEqual(response.json()["count"], 1)
+        self.assertEqual(response.json()["results"][0]["applicant"]["job"]["id"], self.jobs[0].id)
 
     def test_already_applied_api_view(self):
         url = reverse("jobs-api:applied-for-job", kwargs={"job_id": self.jobs[0].id})
@@ -149,8 +149,8 @@ class TestEmployerApiViews(APITestCase):
         self.client.force_authenticate(user=self.employer)
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.json()), 1)
-        self.assertEqual(response.json()[0]["id"], self.job.id)
+        self.assertEqual(response.json()["count"], 1)
+        self.assertEqual(response.json()["results"][0]["id"], self.job.id)
 
     def test_job_create_api_view(self):
         url = reverse("jobs-api:employer-job-create")
@@ -179,8 +179,8 @@ class TestEmployerApiViews(APITestCase):
         self.client.force_authenticate(user=self.employer)
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.json()), 1)
-        self.assertEqual(response.json()[0]["id"], self.company.id)
+        self.assertEqual(response.json()["count"], 1)
+        self.assertEqual(response.json()["results"][0]["id"], self.company.id)
 
     def test_applicants_list_api_view(self):
         url = reverse("jobs-api:employer-applicants-list")
@@ -190,7 +190,7 @@ class TestEmployerApiViews(APITestCase):
         self.client.force_authenticate(user=self.employer)
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.json()), 0)
+        self.assertEqual(response.json()["count"], 0)
 
     def test_applicants_per_job_list_api_view(self):
         url = reverse(
@@ -202,7 +202,7 @@ class TestEmployerApiViews(APITestCase):
         self.client.force_authenticate(user=self.employer)
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.json()), 0)
+        self.assertEqual(response.json()["count"], 0)
 
     def test_update_applicant_status_api_view(self):
         self.client.force_authenticate(user=self.employee)

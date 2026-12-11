@@ -32,7 +32,7 @@ def custom_exception_handler(exc, context):
             for field, value in data.items():
                 response.data["message"] += value[0] + " "
         else:
-            response.data["message"] = str(exc)
+            response.data["message"] = "Something went wrong."
 
     return response
 

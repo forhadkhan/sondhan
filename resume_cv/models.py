@@ -47,6 +47,7 @@ class ResumeCv(models.Model):
     content = models.TextField(null=True, blank=True)
     style = models.TextField(null=True, blank=True)
     is_published = models.BooleanField(default=True)
+    is_default = models.BooleanField(default=False)
     view_count = models.IntegerField(default=0)
 
     created_at = models.DateTimeField(auto_now_add=True)

@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from accounts.api.serializers import UserSerializer
+from accounts.api.serializers import PublicUserSerializer, UserSerializer
 from categories.models import Category
 from categories.serializers import CategorySerializer
 from tags.api.serializers import TagSerializer
@@ -59,7 +59,7 @@ class CompanyWriteSerializer(serializers.ModelSerializer):
 
 
 class JobSerializer(serializers.ModelSerializer):
-    user = UserSerializer(read_only=True)
+    user = PublicUserSerializer(read_only=True)
     company = CompanySerializer(read_only=True)
     category = CategorySerializer(read_only=True)
     job_tags = serializers.SerializerMethodField()
@@ -84,7 +84,7 @@ class DashboardJobSerializer(JobSerializer):
         fields = "__all__"
 
     def get_total_candidates(self, obj):
-        return obj.applicants.count()
+        return getattr(obj, "applicants_count", None) or obj.applicants.count()
 
 
 class NewJobSerializer(serializers.ModelSerializer):
@@ -115,7 +115,7 @@ class NewJobSerializer(serializers.ModelSerializer):
             "salary_period",
             "tags",
             "vacancy",
-            "is_featured",
+            "screening_questions",
         )
         read_only_fields = ("id",)
 
@@ -133,6 +133,21 @@ class NewJobSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("You can only post jobs for your own companies.")
         return company
 
+    def validate(self, attrs):
+        from jobsapp.forms import validate_deadline, validate_salary_range
+
+        validate_salary_range(attrs.get("salary_min"), attrs.get("salary_max"))
+        # Deadline must be future on create; on update an unchanged deadline is allowed via validate_deadline.
+        instance = self.instance
+        try:
+            validate_deadline(attrs.get("application_deadline"), instance=instance)
+        except Exception as exc:
+            raise serializers.ValidationError({"application_deadline": getattr(exc, "messages", [str(exc)])})
+        tags = attrs.get("tags")
+        if tags is not None and len(tags) > 6:
+            raise serializers.ValidationError({"tags": "You can't add more than 6 tags."})
+        return attrs
+
     def to_representation(self, instance):
         return JobSerializer(instance, context=self.context).data
 
@@ -140,10 +155,14 @@ class NewJobSerializer(serializers.ModelSerializer):
 class ApplyJobSerializer(serializers.ModelSerializer):
     class Meta:
         model = Applicant
-        fields = ("job",)
+        fields = ("job", "cover_letter", "resume", "resume_file", "screening_answers")
 
     def validate(self, attrs):
-        if Applicant.objects.filter(user=self.context.get("request", None).user, job=attrs.get("job")).exists():
+        request = self.context.get("request", None)
+        job = attrs.get("job")
+        if job is not None and not job.is_live:
+            raise serializers.ValidationError({"job": "This job is no longer accepting applications."})
+        if request is not None and Applicant.objects.filter(user=request.user, job=job).exists():
             raise serializers.ValidationError("You have already applied to this job")
         return attrs
 
@@ -163,6 +182,15 @@ class ApplicantSerializer(serializers.ModelSerializer):
             "status",
             "created_at",
             "comment",
+            "cover_letter",
+            "internal_note",
+            "resume",
+            "resume_file",
+            "screening_answers",
+            "status_changed_at",
+            "interview_at",
+            "interview_place",
+            "interview_link",
         )
 
     def get_status(self, obj):
@@ -176,7 +204,7 @@ class ApplicantSerializer(serializers.ModelSerializer):
 
 
 class AppliedJobSerializer(serializers.ModelSerializer):
-    user = UserSerializer(read_only=True)
+    user = PublicUserSerializer(read_only=True)
     company = CompanySerializer(read_only=True)
     category = CategorySerializer(read_only=True)
     applicant = serializers.SerializerMethodField("_applicant")

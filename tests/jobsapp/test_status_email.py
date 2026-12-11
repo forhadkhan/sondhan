@@ -27,9 +27,11 @@ class StatusEmailTests(TestCase):
         self.assertIn(self.job.title, message.body)
         self.assertIn("Welcome aboard", message.body)
 
-    def test_same_status_sends_no_email(self):
+    def test_same_status_with_comment_sends_message_email(self):
+        # A comment-only response is a message to the candidate, so it emails.
         self.client.post(self.url, {"status": "1", "comment": "still thinking"})
-        self.assertEqual(len(mail.outbox), 0)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn("still thinking", mail.outbox[0].body)
 
     def test_rejection_email(self):
         self.client.post(self.url, {"status": "3", "comment": ""})

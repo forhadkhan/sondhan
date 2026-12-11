@@ -13,4 +13,4 @@ class TagListAPIViewTestCase(APITestCase):
         url = reverse("tags-api:tag-list")
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.json()), 3)
+        self.assertEqual(response.json()["count"], 3)

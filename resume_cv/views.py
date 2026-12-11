@@ -1,6 +1,7 @@
 import json
 
 from django.contrib import messages
+from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import HttpResponse, JsonResponse
@@ -30,7 +31,13 @@ class TemplateListView(ListView):
     template_name = "resumes/templates.html"
 
     def get_queryset(self):
-        return self.model.objects.filter(active=True)
+        qs = self.model.objects.filter(active=True)
+        from utils.validation import parse_int
+
+        category_id = parse_int(self.request.GET.get("category", ""))
+        if category_id:
+            qs = qs.filter(category_id=category_id)
+        return qs
 
     def get_context_data(self, **kwargs):
         data = super().get_context_data(**kwargs)
@@ -48,11 +55,17 @@ class ResumeCVCreateView(LoginRequiredMixin, EmployeeRequiredMixin, View):
     def post(self, request):
         f = ResumeCvForm(request.POST)
         if f.is_valid():
+            template = f.cleaned_data.get("template")
+            if template is not None and not template.active:
+                messages.error(request, _("Choose an available template and give your resume a name."))
+                return redirect(reverse_lazy("jobs:employee-resume-templates"))
             f.instance.user = request.user
             r = f.save()
-            return redirect(reverse_lazy("resume_cv:builder", kwargs={"code": r.code}))
-        messages.error(request, "Choose a template and give your resume a name.")
-        return redirect(reverse_lazy("resume_cv:templates"))
+            from django.urls import reverse
+
+            return redirect(reverse("jobs:employee-resume-builder", kwargs={"code": r.code}))
+        messages.error(request, _("Choose a template and give your resume a name."))
+        return redirect(reverse_lazy("jobs:employee-resume-templates"))
 
 
 @login_required
@@ -111,6 +124,7 @@ def load_builder(request, id):
 
 
 @login_required
+@user_is_employee
 @require_GET
 def load_template(request, id):
     """
@@ -120,7 +134,7 @@ def load_template(request, id):
     return JsonResponse({"content": template.content or "", "style": template.style or ""})
 
 
-class UserResumeListView(LoginRequiredMixin, ListView):
+class UserResumeListView(LoginRequiredMixin, EmployeeRequiredMixin, ListView):
     model = ResumeCv
     template_name = "resumes/user_resumes.html"
     context_object_name = "resumes"
@@ -142,3 +156,60 @@ def download_resume(request, id):
     response["Content-Disposition"] = f'attachment; filename="{safe_name}.pdf"'
     return response
 
+
+
+@require_POST
+@login_required
+@user_is_employee
+def resume_delete(request, id):
+    resume = get_object_or_404(ResumeCv, id=id, user=request.user)
+    resume.delete()
+    messages.success(request, _("Resume deleted."))
+    from django.urls import reverse_lazy as _rl
+
+    return redirect(_rl("jobs:employee-resumes"))
+
+
+@require_POST
+@login_required
+@user_is_employee
+def resume_duplicate(request, id):
+    from django.urls import reverse_lazy as _rl
+
+    resume = get_object_or_404(ResumeCv, id=id, user=request.user)
+    resume.pk = None
+    resume.id = None
+    resume.name = (resume.name + " copy")[:255]
+    resume.is_default = False
+    resume.save()
+    messages.success(request, _("Resume duplicated."))
+    return redirect(_rl("jobs:employee-resumes"))
+
+
+@require_POST
+@login_required
+@user_is_employee
+def resume_rename(request, id):
+    from django.urls import reverse_lazy as _rl
+
+    resume = get_object_or_404(ResumeCv, id=id, user=request.user)
+    name = (request.POST.get("name") or "").strip()
+    if name:
+        resume.name = name[:255]
+        resume.save(update_fields=["name"])
+        messages.success(request, _("Resume renamed."))
+    return redirect(_rl("jobs:employee-resumes"))
+
+
+@require_POST
+@login_required
+@user_is_employee
+def resume_set_default(request, id):
+    from django.urls import reverse_lazy as _rl
+
+    resume = get_object_or_404(ResumeCv, id=id, user=request.user)
+    ResumeCv.objects.filter(user=request.user).update(is_default=False)
+    resume.is_default = True
+    resume.save(update_fields=["is_default"])
+    messages.success(request, _("Default resume updated."))
+    return redirect(_rl("jobs:employee-resumes"))
