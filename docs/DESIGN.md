@@ -2,7 +2,7 @@
 
 > **Keep this file current.** It is the visual contract. If you change a token, a component rule or a page pattern in
 > `static/css/custom.css` or a template, change it here in the same commit. `PRODUCT.md` says *why* (users, purpose,
-> tone); this file says *how it looks*. Architecture: `ARCHITECTURE.md`. Last reviewed: 2026-11-24.
+> tone); this file says *how it looks*. Architecture: `ARCHITECTURE.md`. Last reviewed: 2026-12-11 (TODO implementation).
 
 ## 1. Brand
 
@@ -30,7 +30,7 @@
 | `--sd-danger` | `#B3261E` | errors |
 
 Rules: no new brand colours; no purple, no heavy gradients (the only gradient is the emerald CTA band); text contrast
-at least 4.5:1; status colours: published green, pending saffron, closed grey (dashboard pill is still grey, see TODO).
+at least 4.5:1; status colours: published green, pending saffron, closed grey. One status pill class per state (dashboard, home badges and application badges use the same success/warning/neutral/danger mapping).
 
 ## 3. Typography
 
@@ -75,8 +75,14 @@ at least 4.5:1; status colours: published green, pending saffron, closed grey (d
   stacked cards with logo, title, company, meta chips, skill tags, posted time, action.
 - **Detail pages:** breadcrumb, header card, two columns (content, summary + apply).
 - **Auth and register:** centred card, role toggle at the top (both pages share it), footer link with 2rem space above
-  (`.auth-page .auth-card .auth-footer`). No social login buttons.
-- **Dashboards:** stat tiles, table in a card, status pills.
+  (`.auth-page .auth-card .auth-footer`). No social login buttons. Employee onboarding after registration is a
+  three-step page (skills/phone/location, resume, preferences) honouring a safe `?next=`.
+- **Dashboards:** stat tiles, table in a card, status pills. Under 768px employer tables stack into card-like rows
+  (title and status first, actions visible without sideways scroll); ghost buttons and favourite stars are 44px;
+  pagination is 44px; footer/in-text links carry vertical padding; employee tabs become a horizontally scrollable
+  chip row. Job detail has a sticky mobile apply bar. The resume builder on phones shows preview + PDF download
+  instead of a dead end. Filter forms carry visible labels, an active-filter summary and Clear all; empty states
+  offer clear-search/browse-all actions.
 
 ## 7. Illustration and imagery
 
@@ -116,7 +122,7 @@ follow the global image rules (render 4x, box-reduce, PNG when small).
   `application_status` (accepted/rejected/pending branches, employer comment block), `job_filled`,
   `deadline_reminder`. Common context: `site_url`, optional `logo_url`, `support_email`, `recipient_name`;
   the rest is per type (URLs, job/company, `status_key`/`status_label`, `match_percent`/`matched_skills`).
-- Wired with `.txt` + `.html` multipart parts: `password_reset` (plus `password_reset_subject`) and
-  `password_changed`. The web pages live in `templates/registration/` in the auth-card style. The other
-  types still need `.txt` counterparts and wiring (see TODO.md). Templates must render correctly with
-  `render_to_string` and no static-file or network dependency.
+- All types are wired with `.txt` + `.html` multipart parts (`verify_email`, `password_reset` plus subject,
+  `password_changed`, `application_submitted`, `new_application`, `application_status`, `job_filled`,
+  `deadline_reminder`). The web pages live in `templates/registration/` in the auth-card style. Templates must
+  render correctly with `render_to_string` and no static-file or network dependency.

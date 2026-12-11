@@ -1,16 +1,16 @@
 # Test plan and results
 
-Run on Linux (Python 3.12, Django 6.1.4, SQLite) on 2026-12-11: `Ran 172 tests ... OK`. Not run on Windows.
+Run on Linux (Python 3.12, Django 6.1.4, SQLite) on 2026-12-11 after the TODO P0/P1/P2 implementation: `Ran 202 tests ... OK`. Not run on Windows. Manual/heavy checks are tracked in `../TOTEST.md`.
 
 ## Summary
 
 - Upstream project before our changes (baseline): `Ran 50 tests ... FAILED (errors=2)`. The two errors are upstream bugs: the
   tests ask for a fixture file (`accounts_initial_data.json`) that upstream deleted. We removed that reference.
-- This project: `Ran 113 tests in 1.264s` then `OK`. Run it with `python manage.py test`. This is the only recorded run.
-  The suite now holds 138 tests (last full run on 2026-11-24: `Ran 138 tests`, `OK`): 9 more were added after the recorded run
-  (the demo data tests went from 1 to 6, and 4 home page tests were added), then 14 branding tests (`tests/test_branding.py`), the last 4 of them for the fonts.
+- This project: 202 tests, last full run 2026-12-11 (`Ran 202 tests`, `OK`). The 2026-12-11 reviews added
+  `tests/test_todo_regressions.py` (35 tests): live-job scope, security bundle, resume create, malformed-input
+  handling, API hardening, pipeline reversibility/withdraw, health/robots/sitemap.
 
-Automated tests are in `tests/`. A case is "pass" when the test named below passes (all 113 passed in the recorded run; the 23 added later are marked below).
+Automated tests are in `tests/`. A case is "pass" when the test named below passes in the 202-test run.
 Cases M1-M8 are manual HTTP checks made with `curl` against `runserver`.
 
 ## Automated cases
@@ -25,7 +25,7 @@ Cases M1-M8 are manual HTTP checks made with `curl` against `runserver`.
 | T6 | Skill match | Job seeker or anonymous user opens the list | Refused or sent to login | as expected | pass |
 | T7 | Profile skills | Save too many or too long skills (`test_too_many_skills_rejected`, `test_oversized_skills_rejected`) | Form error | as expected | pass |
 | T8 | Status email | Employer accepts an applicant (`test_status_change_sends_one_email_to_applicant`) | One email to the applicant | as expected | pass |
-| T9 | Status email | Same status saved again (`test_same_status_sends_no_email`) | No email | as expected | pass |
+| T9 | Status email | Same status with a comment (`test_same_status_with_comment_sends_message_email`) | Message email sent | as expected | pass |
 | T10 | Status email | Rejection (`test_rejection_email`) | Rejection email | as expected | pass |
 | T11 | Status email | Invalid status, other employer, job seeker | Refused, no email | as expected | pass |
 | T12 | Analytics | Two jobs with mixed statuses (`test_counts_per_job_and_totals`) | Correct counts and totals | as expected | pass |
@@ -47,6 +47,15 @@ Cases M1-M8 are manual HTTP checks made with `curl` against `runserver`.
 | T28 | Fonts | `static/css/fonts.css` (`test_fonts_css_names_both_families`) | Names Inter and Noto Sans Bengali, Bangla set on `html[lang="bn"]` | not in the recorded run | pass (2026-11-24 full run) |
 | T29 | Fonts | CSS and templates (`test_no_old_fonts_or_external_font_calls`) | No Montserrat, no Roboto, no Google Fonts call | not in the recorded run | pass (2026-11-24 full run) |
 | T30 | Fonts | Bangla text spacing (`test_bangla_keeps_letter_spacing_normal`) | Letter-spacing normal in Bangla so conjuncts stay joined | not in the recorded run | pass (2026-11-24 full run) |
+
+| T31 | Live-job scope | Draft/closed/expired/filled jobs in lists, detail, apply (web+API) | Invisible or 404, apply rejected; owner still sees own | as expected | pass |
+| T32 | Security | Stored XSS in culture_benefits, role escalation, company scoping, featured/filled tampering | Escaped, role unchanged, other company rejected, flags stay off | as expected | pass |
+| T33 | Resume create | POST to resume create (valid + inactive template) | Redirect to builder; inactive rejected | as expected | pass |
+| T34 | Malformed input | `category=abc`, `status=abc`, `job_id=abc`, API `company=abc` | 200 empty (web) / 400 (API), never 500 | as expected | pass |
+| T35 | API hardening | Weak/long passwords, missing gender, bad role, case-variant email, anonymous job payload, token claims | Rejected where required; public payload has no email/gender | as expected | pass |
+| T36 | Pipeline | Withdraw, reversible response, unknown API status code | Withdrawn; status can move again; unknown code 400 | as expected | pass |
+| T37 | Deploy surface | `/healthz`, `/robots.txt`, `/sitemap.xml`, branded 404 | 200s, sitemap lists live jobs only | as expected | pass |
+| T38 | Bangla | Every public `/bn/...` page renders Bangla text | Bangla heading/labels present | as expected | pass |
 
 ## Manual HTTP checks (`runserver`, curl, demo accounts)
 
@@ -70,5 +79,5 @@ Windows uses different memory, so treat this only as a rough guide. Measure it o
 
 ## Not tested
 
-Windows 10, a real mail server, Bangla text rendering in every browser, PDF resume download (needs WeasyPrint),
-social login, load or many users.
+Windows 10, a real mail server, Bangla visual rendering in every browser (automated string checks only),
+load or many users, Docker build/run, screen-reader and real-phone passes. See `../TOTEST.md`.
