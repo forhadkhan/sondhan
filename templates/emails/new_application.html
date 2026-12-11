@@ -1,0 +1,38 @@
+{% extends "emails/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "New application received" %} - {% trans "Sondhan" %}{% endblock %}
+{% block preheader %}{% blocktrans with name=applicant_name title=job_title %}{{ name }} applied for {{ title }}.{% endblocktrans %}{% endblock %}
+{% block icon %}<td valign="middle" width="62" style="padding-right:14px;"><table role="presentation" width="48" height="48" cellpadding="0" cellspacing="0"><tr><td align="center" valign="middle" width="48" height="48" style="background:#DDE9E1;border-radius:12px;font-size:0;line-height:0;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto;"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M19 8v6M16 11h6"/></svg></td></tr></table></td>{% endblock %}
+{% block eyebrow %}{% trans "New application" %}{% endblock %}
+{% block heading %}{% trans "New application received" %}{% endblock %}
+{% block content %}
+<p style="margin:18px 0 0;color:#3B4A43;">
+{% blocktrans with name=recipient_name %}Hello {{ name }},{% endblocktrans %}
+</p>
+<p style="margin:10px 0 0;color:#3B4A43;">
+{% blocktrans with person=applicant_name title=job_title %}<span style="font-weight:600;color:#14231C;">{{ person }}</span> applied for <span style="font-weight:600;color:#14231C;">{{ title }}</span>. Review the application and respond when you are ready. The applicant is emailed automatically.{% endblocktrans %}
+</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 0;background:#F6F4EC;border:1px solid #E4EAE5;border-radius:12px;">
+  <tr><td style="padding:12px 16px;font-family:'Inter','Segoe UI',Arial,'Noto Sans Bengali',sans-serif;">
+    <span style="display:block;font-size:12px;color:#5B6B63;">{% trans "Applicant" %}</span>
+    <span style="font-size:15px;font-weight:600;color:#14231C;">{{ applicant_name }}</span>
+  </td></tr>
+  <tr><td style="padding:12px 16px;border-top:1px solid #E4EAE5;font-family:'Inter','Segoe UI',Arial,'Noto Sans Bengali',sans-serif;">
+    <span style="display:block;font-size:12px;color:#5B6B63;">{% trans "Job" %}</span>
+    <span style="font-size:15px;font-weight:600;color:#14231C;">{{ job_title }}</span>{% if company_name %}<span style="font-size:14px;color:#5B6B63;"> &middot; {{ company_name }}</span>{% endif %}
+  </td></tr>
+  {% if match_percent %}<tr><td style="padding:12px 16px;border-top:1px solid #E4EAE5;font-family:'Inter','Segoe UI',Arial,'Noto Sans Bengali',sans-serif;">
+    <span style="display:block;font-size:12px;color:#5B6B63;">{% trans "Skill match" %}</span>
+    <span style="font-size:15px;font-weight:600;color:#14231C;">{{ match_percent }}%</span>{% if matched_skills %}<span style="font-size:14px;color:#5B6B63;"> &middot; {{ matched_skills }}</span>{% endif %}
+  </td></tr>{% endif %}
+</table>
+{% if applicants_url %}<p style="margin:16px 0 0;font-size:14px;color:#3B4A43;">
+<a href="{{ applicants_url }}" style="color:#0B6E4F;text-decoration:none;font-weight:600;">{% trans "View all applicants for this job" %}</a>
+</p>{% endif %}
+{% endblock %}
+{% block call_to_action %}
+<table role="presentation" class="email-cta" cellpadding="0" cellspacing="0" style="margin:26px 0 4px;">
+<tr><td bgcolor="#0B6E4F" style="border-radius:8px;">
+<a href="{{ application_review_url }}" target="_blank" style="display:inline-block;padding:13px 24px;font-family:'Inter','Segoe UI',Arial,'Noto Sans Bengali',sans-serif;font-size:16px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:8px;">{% trans "Review applicant" %}</a>
+</td></tr></table>
+{% endblock %}

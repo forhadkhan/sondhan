@@ -255,3 +255,270 @@ msgstr "প্রধান মেনু"
 
 msgid "Menu"
 msgstr "মেনু"
+
+# Email templates (templates/emails/)
+
+msgid "%(name)s applied for %(title)s."
+msgstr "%(name)s %(title)s পদের জন্য আবেদন করেছেন।"
+
+msgid "<span style=\"font-weight:600;color:#14231C;\">%(person)s</span> applied for <span style=\"font-weight:600;color:#14231C;\">%(title)s</span>. Review the application and respond when you are ready. The applicant is emailed automatically."
+msgstr "<span style=\"font-weight:600;color:#14231C;\">%(person)s</span> <span style=\"font-weight:600;color:#14231C;\">%(title)s</span> পদের জন্য আবেদন করেছেন। আবেদনটি দেখে প্রস্তুত হলে উত্তর দিন। আবেদনকারী স্বয়ংক্রিয় ইমেইল পাবেন।"
+
+msgid "Account"
+msgstr "অ্যাকাউন্ট"
+
+msgid "Account email"
+msgstr "অ্যাকাউন্টের ইমেইল"
+
+msgid "Account type"
+msgstr "অ্যাকাউন্টের ধরন"
+
+msgid "Application deadline coming up"
+msgstr "আবেদনের শেষ তারিখ আসছে"
+
+msgid "Applications close at the deadline. Applying early is always safer."
+msgstr "শেষ তারিখে আবেদন বন্ধ হয়ে যায়। আগেভাগে আবেদন করাই নিরাপদ।"
+
+msgid "Applications for %(title)s close in %(days)s days."
+msgstr "%(title)s পদের আবেদন আরও %(days)s দিনের মধ্যে বন্ধ হবে।"
+
+msgid "Applications for <span style=\"font-weight:600;color:#14231C;\">%(title)s</span> at %(company)s close soon. If you are interested, apply before the deadline."
+msgstr "<span style=\"font-weight:600;color:#14231C;\">%(title)s</span>, %(company)s-এর এই পদের আবেদন শীঘ্রই বন্ধ হবে। আগ্রহী হলে শেষ তারিখের আগেই আবেদন করুন।"
+
+msgid "Applied %(when)s"
+msgstr "আবেদন করা হয়েছে %(when)s"
+
+msgid "Button not working? Paste this link into your browser:"
+msgstr "বোতাম কাজ করছে না? এই লিংকটি ব্রাউজারে পেস্ট করুন:"
+
+msgid "Changed on"
+msgstr "পরিবর্তনের তারিখ"
+
+msgid "Choose a new password"
+msgstr "নতুন পাসওয়ার্ড বেছে নিন"
+
+msgid "Choose a new password for your Sondhan account."
+msgstr "আপনার Sondhan অ্যাকাউন্টের জন্য নতুন পাসওয়ার্ড বেছে নিন।"
+
+msgid "Confirm email address"
+msgstr "ইমেইল ঠিকানা নিশ্চিত করুন"
+
+msgid "Confirm your email address"
+msgstr "আপনার ইমেইল ঠিকানা নিশ্চিত করুন"
+
+msgid "Confirm your email address to finish creating your Sondhan account."
+msgstr "Sondhan অ্যাকাউন্ট তৈরি শেষ করতে আপনার ইমেইল ঠিকানা নিশ্চিত করুন।"
+
+msgid "Deadline"
+msgstr "শেষ তারিখ"
+
+msgid "Deadline reminder"
+msgstr "শেষ তারিখের স্মরণ"
+
+msgid "Email address"
+msgstr "ইমেইল ঠিকানা"
+
+msgid "Good news. Your application for <span style=\"font-weight:600;color:#14231C;\">%(title)s</span> at %(company)s was accepted. The employer will contact you about the next steps."
+msgstr "সুখবর। <span style=\"font-weight:600;color:#14231C;\">%(title)s</span>, %(company)s-এ আপনার আবেদন গৃহীত হয়েছে। পরবর্তী ধাপ সম্পর্কে নিয়োগকর্তা আপনার সঙ্গে যোগাযোগ করবেন।"
+
+msgid "Hello %(name)s,"
+msgstr "হ্যালো %(name)s,"
+
+msgid "If you did not change your password, contact us straight away at the address below and we will help you secure your account."
+msgstr "আপনি পাসওয়ার্ড পরিবর্তন না করে থাকলে নিচের ঠিকানায় এখনই আমাদের সঙ্গে যোগাযোগ করুন; আপনার অ্যাকাউন্ট নিরাপদ রাখতে আমরা সাহায্য করব।"
+
+msgid "Message from %(company)s"
+msgstr "%(company)s থেকে বার্তা"
+
+msgid "New application received"
+msgstr "নতুন আবেদন পাওয়া গেছে"
+
+msgid "Pending"
+msgstr "অপেক্ষমাণ"
+
+msgid "%(days)s day left"
+msgid_plural "%(days)s days left"
+msgstr[0] "আর %(days)s দিন বাকি"
+msgstr[1] "আর %(days)s দিন বাকি"
+
+msgid "Questions?"
+msgstr "প্রশ্ন আছে?"
+
+msgid "Reset your password"
+msgstr "আপনার পাসওয়ার্ড রিসেট করুন"
+
+msgid "Review account security"
+msgstr "অ্যাকাউন্টের নিরাপত্তা দেখুন"
+
+msgid "Security"
+msgstr "নিরাপত্তা"
+
+msgid "Skill-first hiring"
+msgstr "দক্ষতা-ভিত্তিক নিয়োগ"
+
+msgid "Someone requested a new password for your Sondhan account. Choose a new password below. For your security, this link can be used once only."
+msgstr "কেউ আপনার Sondhan অ্যাকাউন্টের নতুন পাসওয়ার্ড চেয়েছে। নিচে নতুন পাসওয়ার্ড বেছে নিন। নিরাপত্তার জন্য এই লিংকটি একবারই ব্যবহার করা যাবে।"
+
+msgid "Thank you for applying for <span style=\"font-weight:600;color:#14231C;\">%(title)s</span> at %(company)s. The employer has decided not to move forward with your application this time."
+msgstr "<span style=\"font-weight:600;color:#14231C;\">%(title)s</span> পদের জন্য %(company)s-এ আবেদন করার জন্য ধন্যবাদ। নিয়োগকর্তা এইবার আপনার আবেদন এগিয়ে নেওয়ার সিদ্ধান্ত নেননি।"
+
+msgid "The %(title)s position has been filled."
+msgstr "%(title)s পদটি পূরণ করা হয়েছে।"
+
+msgid "The employer has filled the <span style=\"font-weight:600;color:#14231C;\">%(title)s</span> position at %(company)s, so this job is now closed to new applications. Thank you for applying. Your other applications are not affected."
+msgstr "নিয়োগকর্তা <span style=\"font-weight:600;color:#14231C;\">%(title)s</span>, %(company)s পদটি পূরণ করেছেন, তাই এই চাকরিতে নতুন আবেদন বন্ধ। আবেদন করার জন্য ধন্যবাদ। আপনার অন্যান্য আবেদনে কোনো প্রভাব পড়বে না।"
+
+msgid "The password on your Sondhan account was changed."
+msgstr "Sondhan অ্যাকাউন্টের পাসওয়ার্ড পরিবর্তন করা হয়েছে।"
+
+msgid "The password on your Sondhan account was just changed. If you did this, no further action is needed. Sign in with your new password from now on."
+msgstr "আপনার Sondhan অ্যাকাউন্টের পাসওয়ার্ড এখনই পরিবর্তন করা হয়েছে। আপনি এটি করে থাকলে আর কিছু করার নেই। এখন থেকে নতুন পাসওয়ার্ড দিয়ে সাইন ইন করুন।"
+
+msgid "The status of your application for <span style=\"font-weight:600;color:#14231C;\">%(title)s</span> at %(company)s is now %(status)s."
+msgstr "<span style=\"font-weight:600;color:#14231C;\">%(title)s</span>, %(company)s-এ আপনার আবেদনের অবস্থা এখন %(status)s।"
+
+msgid "This is an automated message. Please do not reply to it."
+msgstr "এটি একটি স্বয়ংক্রিয় বার্তা। অনুগ্রহ করে এতে উত্তর দেবেন না।"
+
+msgid "This job is now filled"
+msgstr "এই চাকরিটি এখন পূরণ করা হয়েছে"
+
+msgid "This link expires in %(days)s days. If you did not request a password reset, ignore this email. Your password stays the same."
+msgstr "এই লিংকটির মেয়াদ %(days)s দিন। আপনি পাসওয়ার্ড রিসেটের অনুরোধ না করে থাকলে এই ইমেইলটি উপেক্ষা করুন। আপনার পাসওয়ার্ড অপরিবর্তিত থাকবে।"
+
+msgid "This link expires in %(hours)s hours. If you did not create a Sondhan account, you can ignore this email."
+msgstr "এই লিংকটির মেয়াদ %(hours)s ঘণ্টা। আপনি Sondhan অ্যাকাউন্ট তৈরি না করে থাকলে এই ইমেইলটি উপেক্ষা করতে পারেন।"
+
+msgid "Track every application from your dashboard."
+msgstr "ড্যাশবোর্ড থেকে প্রতিটি আবেদনের অবস্থা দেখুন।"
+
+msgid "View all applicants for this job"
+msgstr "এই চাকরির সব আবেদনকারী দেখুন"
+
+msgid "View job and apply"
+msgstr "চাকরিটি দেখে আবেদন করুন"
+
+msgid "Was not you?"
+msgstr "আপনি ছিলেন না?"
+
+msgid "We email you when the status changes."
+msgstr "অবস্থা বদলালে আমরা আপনাকে ইমেইল করব।"
+
+msgid "Welcome to Sondhan. Confirm this email address to finish creating your account. Once confirmed, you can sign in any time with your email and password."
+msgstr "Sondhan-এ স্বাগতম। আপনার অ্যাকাউন্ট তৈরি শেষ করতে এই ইমেইল ঠিকানাটি নিশ্চিত করুন। নিশ্চিত হলে যেকোনো সময় ইমেইল ও পাসওয়ার্ড দিয়ে সাইন ইন করতে পারবেন।"
+
+msgid "What happens next?"
+msgstr "এরপর কী হবে?"
+
+msgid "You are receiving this because you applied on Sondhan. This is an automated message, please do not reply."
+msgstr "আপনি Sondhan-এ আবেদন করেছিলেন বলে এই ইমেইলটি পাচ্ছেন। এটি একটি স্বয়ংক্রিয় বার্তা, অনুগ্রহ করে উত্তর দেবেন না।"
+
+msgid "Your application for %(title)s is now %(status)s."
+msgstr "%(title)s পদের জন্য আপনার আবেদনের অবস্থা এখন %(status)s।"
+
+msgid "Your application for %(title)s was submitted."
+msgstr "%(title)s পদের জন্য আপনার আবেদন জমা দেওয়া হয়েছে।"
+
+msgid "Your application for <span style=\"font-weight:600;color:#14231C;\">%(title)s</span> at %(company)s has been submitted. The employer can now review it."
+msgstr "<span style=\"font-weight:600;color:#14231C;\">%(title)s</span>, %(company)s-এ আপনার আবেদন জমা দেওয়া হয়েছে। নিয়োগকর্তা এখন এটি দেখতে পারবেন।"
+
+msgid "Your application was accepted"
+msgstr "আপনার আবেদন গৃহীত হয়েছে"
+
+msgid "Your application was not selected"
+msgstr "আপনার আবেদন নির্বাচিত হয়নি"
+
+msgid "Your password was changed"
+msgstr "আপনার পাসওয়ার্ড পরিবর্তন করা হয়েছে"
+
+msgid "Application"
+msgstr "আবেদন"
+
+msgid "Application submitted"
+msgstr "আবেদন জমা দেওয়া হয়েছে"
+
+msgid "Application update"
+msgstr "আবেদনের আপডেট"
+
+msgid "Browse open jobs"
+msgstr "খালি পদগুলো দেখুন"
+
+msgid "Company"
+msgstr "কোম্পানি"
+
+msgid "Status"
+msgstr "অবস্থা"
+
+msgid "The employer reviews your application."
+msgstr "নিয়োগকর্তা আপনার আবেদন পর্যালোচনা করেন।"
+
+msgid "Application status updated"
+msgstr "আবেদনের অবস্থা আপডেট হয়েছে"
+
+msgid "Review applicant"
+msgstr "আবেদনকারী দেখুন"
+
+msgid "View my applications"
+msgstr "আমার আবেদনসমূহ দেখুন"
+
+# Password reset and change pages
+
+msgid "Reset your password on Sondhan"
+msgstr "Sondhanে আপনার পাসওয়ার্ড রিসেট করুন"
+
+msgid "Enter the email address for your account and we will email you a link to choose a new password."
+msgstr "আপনার অ্যাকাউন্টের ইমেইল ঠিকানা দিন, আমরা নতুন পাসওয়ার্ড বেছে নেওয়ার লিংক ইমেইল করব।"
+
+msgid "Send reset link"
+msgstr "রিসেট লিংক পাঠান"
+
+msgid "Back to sign in"
+msgstr "সাইন ইন পেজে ফিরুন"
+
+msgid "Check your email"
+msgstr "আপনার ইমেইল দেখুন"
+
+msgid "If an account exists for the email you entered, a password reset link is on its way. Check your spam folder if it does not arrive within a few minutes."
+msgstr "আপনার দেওয়া ইমেইলের অ্যাকাউন্ট থাকলে পাসওয়ার্ড রিসেট লিংক পাঠানো হচ্ছে। কয়েক মিনিটে না এলে স্প্যাম ফোল্ডার দেখুন।"
+
+msgid "Password has been reset"
+msgstr "পাসওয়ার্ড রিসেট করা হয়েছে"
+
+msgid "Your password has been set. You can now sign in with your new password. We sent a confirmation email to your address."
+msgstr "আপনার পাসওয়ার্ড সেট করা হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে সাইন ইন করুন। আমরা আপনার ঠিকানায় একটি নিশ্চিতকরণ ইমেইল পাঠিয়েছি।"
+
+msgid "Enter your new password twice to confirm it."
+msgstr "নিশ্চিত করতে নতুন পাসওয়ার্ড দুবার দিন।"
+
+msgid "Set new password"
+msgstr "নতুন পাসওয়ার্ড সেট করুন"
+
+msgid "Password reset link is not valid"
+msgstr "পাসওয়ার্ড রিসেট লিংকটি বৈধ নয়"
+
+msgid "This link has expired or has already been used. Request a new password reset link."
+msgstr "এই লিংকটির মেয়াদ শেষ হয়েছে বা ইতিমধ্যে ব্যবহার করা হয়েছে। নতুন পাসওয়ার্ড রিসেট লিংকের অনুরোধ করুন।"
+
+msgid "Request a new link"
+msgstr "নতুন লিংকের অনুরোধ করুন"
+
+msgid "Change password"
+msgstr "পাসওয়ার্ড পরিবর্তন করুন"
+
+msgid "Enter your current password, then choose a new one."
+msgstr "আপনার বর্তমান পাসওয়ার্ড দিন, তারপর নতুন একটি বেছে নিন।"
+
+msgid "Password changed"
+msgstr "পাসওয়ার্ড পরিবর্তন করা হয়েছে"
+
+msgid "Your password has been changed. We sent a confirmation email to %(email)s."
+msgstr "আপনার পাসওয়ার্ড পরিবর্তন করা হয়েছে। আমরা %(email)s ঠিকানায় একটি নিশ্চিতকরণ ইমেইল পাঠিয়েছি।"
+
+msgid "Back to home"
+msgstr "হোমে ফিরুন"
+
+msgid "Forgot your password?"
+msgstr "পাসওয়ার্ড ভুলে গেছেন?"
+
+msgid "Sondhan: your password was changed"
+msgstr "Sondhan: আপনার পাসওয়ার্ড পরিবর্তন করা হয়েছে"

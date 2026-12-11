@@ -1,0 +1,86 @@
+{% load i18n %}<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>{% block title %}{% trans "Sondhan" %}{% endblock %}</title>
+<style>
+  html,body{margin:0!important;padding:0!important;height:100%!important;width:100%!important;background:#F6F4EC;}
+  *{-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%;}
+  table,td{mso-table-lspace:0pt!important;mso-table-rspace:0pt!important;border-collapse:collapse!important;}
+  img{-ms-interpolation-mode:bicubic;border:0;height:auto;line-height:100%;outline:none;text-decoration:none;}
+  @media only screen and (max-width:620px){
+    .email-wrap{width:100%!important;}
+    .email-card{border-radius:12px!important;}
+    .email-body{padding:24px 20px!important;}
+    .email-header{padding:22px 20px 18px!important;}
+    .email-footer{padding:18px 20px 22px!important;}
+    .email-tagline{display:none!important;}
+    .email-cta{margin-left:auto!important;margin-right:auto!important;}
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#F6F4EC;font-family:'Inter','Segoe UI',Arial,'Noto Sans Bengali',sans-serif;">
+<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">{% block preheader %}{% endblock %}</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F4EC;">
+<tr><td align="center" style="padding:28px 12px 32px;">
+  <!--[if mso]><table role="presentation" width="600"><tr><td><![endif]-->
+  <table role="presentation" class="email-wrap" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
+  <tr><td class="email-card" style="background:#FFFFFF;border:1px solid #D5DDD7;border-top:4px solid #0B6E4F;border-radius:16px;overflow:hidden;">
+
+    <!-- Header -->
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      <tr>
+        <td class="email-header" style="padding:26px 32px 20px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+              <td align="left" valign="middle" style="font-family:'Inter','Segoe UI',Arial,'Noto Sans Bengali',sans-serif;">
+                {% if logo_url %}<img src="{{ logo_url }}" alt="Sondhan" width="128" height="32" style="display:block;width:128px;height:32px;">{% else %}<span style="display:inline-block;vertical-align:middle;">{% include "emails/_logo_mark.html" %}</span><span style="display:inline-block;vertical-align:middle;font-size:22px;font-weight:700;color:#14231C;letter-spacing:-0.01em;margin-left:10px;">Sondhan</span>{% endif %}
+              </td>
+              <td class="email-tagline" align="right" valign="middle" style="font-family:'Inter','Segoe UI',Arial,'Noto Sans Bengali',sans-serif;font-size:12px;color:#5B6B63;">{% trans "Skill-first hiring" %}</td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="border-top:1px solid #E4EAE5;font-size:0;line-height:0;">&nbsp;</td></tr></table>
+
+    <!-- Body -->
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      <tr><td class="email-body" style="padding:30px 32px 8px;font-family:'Inter','Segoe UI',Arial,'Noto Sans Bengali',sans-serif;color:#3B4A43;font-size:16px;line-height:1.6;">
+        <table role="presentation" cellpadding="0" cellspacing="0">
+          <tr>
+            {% block icon %}{% endblock %}
+            <td valign="middle">
+              <div style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#0B6E4F;line-height:1.4;">{% block eyebrow %}{% endblock %}</div>
+              <h1 style="margin:2px 0 0;font-size:25px;line-height:1.25;font-weight:700;color:#14231C;">{% block heading %}{% endblock %}</h1>
+            </td>
+          </tr>
+        </table>
+        {% block content %}{% endblock %}
+        {% block call_to_action %}{% endblock %}
+      </td></tr>
+    </table>
+
+    <!-- Footer -->
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      <tr><td class="email-footer" style="padding:20px 32px 26px;font-family:'Inter','Segoe UI',Arial,'Noto Sans Bengali',sans-serif;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="border-top:1px solid #E4EAE5;padding-top:16px;font-size:13px;line-height:1.6;color:#5B6B63;">
+          <span style="font-weight:700;color:#14231C;">Sondhan</span> &middot; {% trans "Skill-first hiring" %}<br>
+          {% trans "Questions?" %} <a href="mailto:{{ support_email|default:'support@sondhan.test' }}" style="color:#0B6E4F;text-decoration:none;">{{ support_email|default:"support@sondhan.test" }}</a><br>
+          <span style="font-size:12px;">{% block footer_note %}{% trans "This is an automated message. Please do not reply to it." %}{% endblock %}</span>
+        </td></tr></table>
+      </td></tr>
+    </table>
+
+  </td></tr>
+  </table>
+  <!--[if mso]></td></tr></table><![endif]-->
+</td></tr>
+</table>
+</body>
+</html>

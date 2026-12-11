@@ -1,0 +1,39 @@
+{% extends "emails/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Application deadline coming up" %} - {% trans "Sondhan" %}{% endblock %}
+{% block preheader %}{% blocktrans with title=job_title days=days_left %}Applications for {{ title }} close in {{ days }} days.{% endblocktrans %}{% endblock %}
+{% block icon %}<td valign="middle" width="62" style="padding-right:14px;"><table role="presentation" width="48" height="48" cellpadding="0" cellspacing="0"><tr><td align="center" valign="middle" width="48" height="48" style="background:#FCF0D9;border-radius:12px;font-size:0;line-height:0;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A5A00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto;"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></td></tr></table></td>{% endblock %}
+{% block eyebrow %}{% trans "Deadline reminder" %}{% endblock %}
+{% block heading %}{% trans "Application deadline coming up" %}{% endblock %}
+{% block content %}
+<p style="margin:18px 0 0;color:#3B4A43;">
+{% blocktrans with name=recipient_name %}Hello {{ name }},{% endblocktrans %}
+</p>
+<p style="margin:10px 0 0;color:#3B4A43;">
+{% blocktrans with title=job_title company=company_name %}Applications for <span style="font-weight:600;color:#14231C;">{{ title }}</span> at {{ company }} close soon. If you are interested, apply before the deadline.{% endblocktrans %}
+</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 0;background:#F6F4EC;border:1px solid #E4EAE5;border-radius:12px;">
+  <tr><td style="padding:12px 16px;font-family:'Inter','Segoe UI',Arial,'Noto Sans Bengali',sans-serif;">
+    <span style="display:block;font-size:12px;color:#5B6B63;">{% trans "Job" %}</span>
+    <span style="font-size:15px;font-weight:600;color:#14231C;">{{ job_title }}</span>{% if job_location %}<span style="font-size:14px;color:#5B6B63;"> &middot; {{ job_location }}</span>{% endif %}
+  </td></tr>
+  <tr><td style="padding:12px 16px;border-top:1px solid #E4EAE5;font-family:'Inter','Segoe UI',Arial,'Noto Sans Bengali',sans-serif;">
+    <span style="display:block;font-size:12px;color:#5B6B63;">{% trans "Company" %}</span>
+    <span style="font-size:15px;font-weight:600;color:#14231C;">{{ company_name }}</span>
+  </td></tr>
+  <tr><td style="padding:12px 16px;border-top:1px solid #E4EAE5;font-family:'Inter','Segoe UI',Arial,'Noto Sans Bengali',sans-serif;">
+    <span style="display:block;font-size:12px;color:#5B6B63;">{% trans "Deadline" %}</span>
+    <span style="font-size:15px;font-weight:600;color:#14231C;">{{ deadline_at }}</span>
+    <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:#FCF0D9;color:#8A5A00;font-size:13px;font-weight:600;line-height:1.5;margin-left:8px;">{% blocktrans count days=days_left %}{{ days }} day left{% plural %}{{ days }} days left{% endblocktrans %}</span>
+  </td></tr>
+</table>
+{% endblock %}
+{% block call_to_action %}
+<table role="presentation" class="email-cta" cellpadding="0" cellspacing="0" style="margin:26px 0 4px;">
+<tr><td bgcolor="#0B6E4F" style="border-radius:8px;">
+<a href="{{ job_url }}" target="_blank" style="display:inline-block;padding:13px 24px;font-family:'Inter','Segoe UI',Arial,'Noto Sans Bengali',sans-serif;font-size:16px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:8px;">{% trans "View job and apply" %}</a>
+</td></tr></table>
+<p style="margin:16px 0 0;font-size:12px;line-height:1.6;color:#5B6B63;">
+{% trans "Applications close at the deadline. Applying early is always safer." %}
+</p>
+{% endblock %}
