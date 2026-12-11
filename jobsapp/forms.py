@@ -227,3 +227,28 @@ class CompanyForm(forms.ModelForm):
             if image.size > 5 * 1024 * 1024:
                 raise ValidationError(_("Cover image size should not exceed 5 MB."))
         return image
+
+
+class ContactForm(forms.Form):
+    """Contact form validation: real email field, length caps, no header injection."""
+
+    name = forms.CharField(max_length=100, label=_("Name"))
+    subject = forms.CharField(max_length=150, label=_("Subject"))
+    email = forms.EmailField(max_length=254, label=_("Email"))
+    message = forms.CharField(
+        max_length=5000, label=_("Message"), widget=forms.Textarea(attrs={"rows": 6})
+    )
+    # Honeypot: humans never see or fill this; bots that do get silently dropped.
+    company_website = forms.CharField(required=False, max_length=200)
+
+    def _strip_line_breaks(self, value):
+        return " ".join(str(value or "").splitlines()).strip() if value else value
+
+    def clean_name(self):
+        return self._strip_line_breaks(self.cleaned_data.get("name"))
+
+    def clean_subject(self):
+        return self._strip_line_breaks(self.cleaned_data.get("subject"))
+
+    def clean_email(self):
+        return self._strip_line_breaks(self.cleaned_data.get("email"))

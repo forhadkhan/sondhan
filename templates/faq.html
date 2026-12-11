@@ -1,13 +1,45 @@
 {% extends 'base.html' %}
-{% load i18n %}
+{% load static i18n %}
 {% block title %}{% trans "FAQ" %}{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'css/jobs-browse.css' %}"/>
+{% endblock %}
 {% block content %}
 <section class="jobs-page"><div class="container"><div class="jobs-shell">
+<header class="jobs-intro">
 <h1>{% trans "Frequently asked questions" %}</h1>
-<h2>{% trans "How do I apply for a job?" %}</h2><p>{% trans "Create a candidate account, add your skills, then open a job and use the apply form." %}</p>
-<h2>{% trans "How does skill matching work?" %}</h2><p>{% trans "Employers list the skills a job needs. Your profile skills are compared to show a match percentage." %}</p>
-<h2>{% trans "How do I post a job?" %}</h2><p>{% trans "Create an employer account, add a company profile, then post the job from your dashboard." %}</p>
-<h2>{% trans "How will I know my application status changed?" %}</h2><p>{% trans "We email you and show the status in My applications." %}</p>
-<p><a href="{% url 'jobs:contact' %}">{% trans "Contact us" %}</a></p>
+<p>{% trans "Quick answers about applying, posting jobs and how Sondhan works." %}</p>
+</header>
+
+<details class="faq-item">
+<summary><span>{% trans "How do I apply for a job?" %}</span><span class="faq-chevron" aria-hidden="true">&#9662;</span></summary>
+<p>{% trans "Create a candidate account, add your skills, then open a job and use the apply form." %}</p>
+</details>
+
+<details class="faq-item">
+<summary><span>{% trans "How does skill matching work?" %}</span><span class="faq-chevron" aria-hidden="true">&#9662;</span></summary>
+<p>{% trans "Employers list the skills a job needs. Your profile skills are compared to show a match percentage." %}</p>
+</details>
+
+<details class="faq-item">
+<summary><span>{% trans "How do I post a job?" %}</span><span class="faq-chevron" aria-hidden="true">&#9662;</span></summary>
+<p>{% trans "Create an employer account, add a company profile, then post the job from your dashboard." %}</p>
+</details>
+
+<details class="faq-item">
+<summary><span>{% trans "How will I know my application status changed?" %}</span><span class="faq-chevron" aria-hidden="true">&#9662;</span></summary>
+<p>{% trans "We email you and show the status in My applications." %}</p>
+</details>
+
+<details class="faq-item">
+<summary><span>{% trans "Can I build or upload a resume?" %}</span><span class="faq-chevron" aria-hidden="true">&#9662;</span></summary>
+<p>{% trans "Yes. Build one from a template, or upload a PDF when you apply for a job." %}</p>
+</details>
+
+<section class="faq-more">
+<h2>{% trans "Still have questions?" %}</h2>
+<p>{% trans "Send us a message and we will reply to your email address." %}</p>
+<p><a href="{% url 'jobs:contact' %}" class="jobs-btn jobs-btn--primary">{% trans "Contact us" %}</a></p>
+</section>
 </div></div></section>
 {% endblock %}

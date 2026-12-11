@@ -18,7 +18,7 @@
                 <header class="employer-intro">
                     <div>
                         <h1>{% trans "Applicants" %}</h1>
-                        <p>{% trans "People who applied for" %}<strong>{{ job.title }}</strong>, best skill match first.
+                        <p>{% trans "People who applied for" %} <strong>{{ job.title }}</strong>, best skill match first.
                             {% if required_skills %}Required skills: {{ required_skills|join:", " }}.{% endif %}</p>
                     </div>
                     <div class="employer-intro-actions">

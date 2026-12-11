@@ -17,7 +17,7 @@ from categories.models import Category
 from tags.models import Tag
 from utils.validation import parse_int
 from ..decorators import user_is_employee
-from ..forms import ApplyJobForm
+from ..forms import ApplyJobForm, ContactForm
 from ..matching import match_for_user, parse_skills, skill_match
 from ..models import Applicant, Company, Favorite, FollowCompany, Job
 
@@ -134,6 +134,12 @@ class HomeView(ListView):
 
 class AboutUsView(TemplateView):
     template_name = "about_us.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["open_jobs_count"] = Job.objects.live().count()
+        context["companies_count"] = Company.objects.count()
+        return context
 
 
 class SearchView(ListView):
@@ -328,18 +334,28 @@ def faq_view(request):
 
 
 def contact_view(request):
-    from django.core.mail import send_mail
     from django.shortcuts import render
 
+    from accounts.views import _client_ip, _throttle_blocked, _throttle_hit
+
     if request.method == "POST":
-        name = (request.POST.get("name") or "").strip()
-        email = (request.POST.get("email") or "").strip()
-        message = (request.POST.get("message") or "").strip()
-        if name and email and message:
+        form = ContactForm(request.POST)
+        # Honeypot filled: silently drop, confirm nothing.
+        if (request.POST.get("company_website") or "").strip():
+            return HttpResponseRedirect(reverse("jobs:home"))
+        key = f"contact:{_client_ip(request)}"
+        if _throttle_blocked(key, 10):
+            form.add_error(None, _("Too many messages. Please wait a while and try again."))
+            return render(request, "contact.html", {"form": form}, status=429)
+        if form.is_valid():
+            _throttle_hit(key, 3600)
+            data = form.cleaned_data
+            from django.core.mail import send_mail
+
             try:
                 send_mail(
-                    subject=f"Sondhan contact from {name}",
-                    message=f"From: {name} <{email}>\n\n{message}",
+                    subject=f"{data['subject']} — from {data['name']}",
+                    message=f"From: {data['name']} <{data['email']}>\nSubject: {data['subject']}\n\n{data['message']}",
                     from_email=None,
                     recipient_list=["support@sondhan.test"],
                 )
@@ -347,5 +363,6 @@ def contact_view(request):
             except Exception:
                 messages.warning(request, _("Your message could not be sent right now. Email support@sondhan.test instead."))
             return HttpResponseRedirect(reverse("jobs:contact"))
-        messages.error(request, _("Please fill in all fields."))
-    return render(request, "contact.html")
+    else:
+        form = ContactForm()
+    return render(request, "contact.html", {"form": form})

@@ -1,9 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 {% load i18n %}
-{% block title %}
-    About Us
-{% endblock %}
+{% block title %}{% trans "About us" %}{% endblock %}
 
 {% block styles %}
     <link rel="stylesheet" href="{% static 'css/about.css' %}"/>
@@ -18,31 +16,47 @@
                     <p>{% trans "Skill-first hiring: Sondhan helps candidates find roles that match their skills and helps employers hire with less friction." %}</p>
                 </header>
 
+                <section class="about-panel" aria-labelledby="who-heading">
+                    <h2 id="who-heading">{% trans "Who we are" %}</h2>
+                    <p>{% trans "Sondhan is a job portal built around one idea: the skills a person has should matter more than the format of their CV. Employers describe the skills a role needs, candidates keep those skills on one profile, and both sides can see how well they fit before anyone writes a cover letter." %}</p>
+                    <p>{% blocktrans with jobs=open_jobs_count companies=companies_count %}Today there are {{ jobs }} open jobs from {{ companies }} companies on Sondhan.{% endblocktrans %}</p>
+                </section>
+
                 <section class="about-panel" aria-labelledby="mission-heading">
                     <h2 id="mission-heading">{% trans "Our mission" %}</h2>
-                    <p>{% trans "We connect people with clear job opportunities and give employers a straightforward way to
-                        post openings, review applicants, and keep hiring organized." %}</p>
+                    <p>{% trans "We connect people with clear job opportunities and give employers a straightforward way to post openings, review applicants, and keep hiring organized." %}</p>
+                </section>
+
+                <section class="about-panel" aria-labelledby="candidates-heading">
+                    <h2 id="candidates-heading">{% trans "What candidates get" %}</h2>
+                    <ul class="about-list">
+                        <li><i class="fa fa-check" aria-hidden="true"></i><span>{% trans "Search jobs by title, keyword, company, location and skills, then apply in a few steps." %}</span></li>
+                        <li><i class="fa fa-check" aria-hidden="true"></i><span>{% trans "A match percentage on job cards and job pages, so you can see which skills you already have and which are missing." %}</span></li>
+                        <li><i class="fa fa-check" aria-hidden="true"></i><span>{% trans "One profile with your skills, phone, summary, experience and education, reused for every application." %}</span></li>
+                        <li><i class="fa fa-check" aria-hidden="true"></i><span>{% trans "Status updates by email and in your applications list, from pending through shortlisted, interview and offer." %}</span></li>
+                    </ul>
+                </section>
+
+                <section class="about-panel" aria-labelledby="employers-heading">
+                    <h2 id="employers-heading">{% trans "What employers get" %}</h2>
+                    <ul class="about-list">
+                        <li><i class="fa fa-check" aria-hidden="true"></i><span>{% trans "Post jobs, manage company profiles, and track applicants as an employer." %}</span></li>
+                        <li><i class="fa fa-check" aria-hidden="true"></i><span>{% trans "Applicants ranked by skill match, with their cover note, resume and phone number on the applicant page." %}</span></li>
+                        <li><i class="fa fa-check" aria-hidden="true"></i><span>{% trans "Simple hiring stages, internal notes kept separate from the message sent to the candidate, and bulk actions for larger rounds." %}</span></li>
+                    </ul>
+                </section>
+
+                <section class="about-panel" aria-labelledby="matching-heading">
+                    <h2 id="matching-heading">{% trans "How skill matching works" %}</h2>
+                    <p>{% trans "An employer lists the skills a job needs as tags. Your profile skills are compared with those tags, ignoring case and common aliases such as JS for JavaScript, to produce a match percentage plus the matched and missing skills. The score is an honest, simple overlap: it helps both sides triage, and the employer still reads the full application before deciding." %}</p>
                 </section>
 
                 <section class="about-panel" aria-labelledby="offer-heading">
                     <h2 id="offer-heading">{% trans "What you can do here" %}</h2>
                     <ul class="about-list">
-                        <li>
-                            <i class="fa fa-check" aria-hidden="true"></i>
-                            <span>{% trans "Search jobs by title and location, then apply in a few steps." %}</span>
-                        </li>
-                        <li>
-                            <i class="fa fa-check" aria-hidden="true"></i>
-                            <span>{% trans "Build and export a resume with the resume templates." %}</span>
-                        </li>
-                        <li>
-                            <i class="fa fa-check" aria-hidden="true"></i>
-                            <span>{% trans "Post jobs, manage company profiles, and track applicants as an employer." %}</span>
-                        </li>
-                        <li>
-                            <i class="fa fa-check" aria-hidden="true"></i>
-                            <span>{% trans "Save favorites and follow application status from your dashboard." %}</span>
-                        </li>
+                        <li><i class="fa fa-check" aria-hidden="true"></i><span>{% trans "Search jobs by title and location, then apply in a few steps." %}</span></li>
+                        <li><i class="fa fa-check" aria-hidden="true"></i><span>{% trans "Build and export a resume with the resume templates." %}</span></li>
+                        <li><i class="fa fa-check" aria-hidden="true"></i><span>{% trans "Save favorites and follow application status from your dashboard." %}</span></li>
                     </ul>
                 </section>
 

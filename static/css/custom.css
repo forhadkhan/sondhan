@@ -1425,7 +1425,8 @@ body {
 /* TODO batch: mobile tables, 44px targets, sticky apply bar */
 .job-favorite { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .pagination .page-link { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-.site-footer a { padding-top: 6px; padding-bottom: 6px; display: inline-block; }
+.site-footer a:not(.site-footer__mark) { padding-top: 6px; padding-bottom: 6px; display: inline-block; }
+.site-footer__links svg { vertical-align: -0.18em; }
 .learn-more-link { display: inline-block; padding-top: 12px; padding-bottom: 12px; min-height: 44px; }
 .sticky-apply-bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030;
@@ -1449,3 +1450,12 @@ body {
     .employee-tab { white-space: nowrap; }
 }
 /* Inline style blocks moved: home/employer/resume page helpers kept in custom.css overrides */
+
+/* FAQ page */
+.faq-item { background: var(--sd-surface); border: 1px solid var(--sd-border); border-radius: var(--sd-radius); padding: 16px 20px; margin-bottom: 12px; box-shadow: var(--sd-shadow-1); }
+.faq-item summary { cursor: pointer; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-chevron { transition: transform var(--sd-ease); color: var(--sd-primary); }
+.faq-item[open] .faq-chevron { transform: rotate(180deg); }
+.faq-item p { margin: 12px 0 4px; }
+.faq-more { margin-top: 28px; text-align: left; }

@@ -18,7 +18,7 @@
                 <header class="employer-intro">
                     <div>
                         <h1>{{ applicant.user.get_full_name|default:applicant.user.email }}</h1>
-                        <p>{% trans "Applied for" %}<strong>{{ applicant.job.title }}</strong> · {{ applicant.created_at|date:"M j, Y" }}</p>
+                        <p>{% trans "Applied for" %} <strong>{{ applicant.job.title }}</strong> · {{ applicant.created_at|date:"M j, Y" }}</p>
                     </div>
                     <div class="employer-intro-actions">
                         <span class="employer-badge employer-badge--warning">{{ applicant.get_status }}</span>

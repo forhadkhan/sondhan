@@ -107,9 +107,9 @@
                     <button type="submit" class="jobs-btn jobs-btn--primary">
                         <i class="fa fa-search" aria-hidden="true"></i>{% trans "Search" %}</button>
                 </form>
-                {% if request.GET %}<p>{% trans "Active filters applied." %}<a href="{% url 'jobs:jobs' %}">{% trans "Clear all" %}</a></p>{% endif %}
+                {% if request.GET %}<p>{% trans "Active filters applied." %} <a href="{% url 'jobs:jobs' %}">{% trans "Clear all" %}</a></p>{% endif %}
 
-                <p class="jobs-count">{% trans "We found" %}<strong>{{ total_jobs }}</strong> open job{{ total_jobs|pluralize }}</p>
+                <p class="jobs-count">{% blocktrans count total_jobs as count %}We found {{ count }} open job{% plural %}We found {{ count }} open jobs{% endblocktrans %}</p>
 
                 {% if recently_viewed %}
                     <h2>Recently viewed</h2>

@@ -80,7 +80,7 @@ Do these first, one small commit each with a regression test. All were verified 
       `collectstatic`; keep waitress/`run.bat` for Windows), fix or delete the rest, check
       `.github/workflows/pythonapp.yml` against the lean requirements (its `black` step is not in requirements.txt),
       then actually build and run it once.
-- [ ] `docs/DEPLOY-FREE.md` says it was never tested: (dry-run deferred — see TOTEST.md) dry-run it and fix; document the media mapping
+- [x] `docs/DEPLOY-FREE.md` dry-run locally (fresh copy: migrate, collectstatic DEBUG=False, createsuperuser, runserver 200s + WhiteNoise static + healthz); PythonAnywhere account itself not tested (see TOTEST.md). Media mapping documented in the doc; SSL-redirect and mail.E001 notes added.
       (the EMAIL_* variables are now in `.env.sample`).
 - [x] **Branded `404.html` and `500.html`** (+ handler tests), `/robots.txt` (with `Sitemap:`), root `/favicon.ico`,
       `/healthz` (200, no login).
@@ -250,7 +250,7 @@ match-score claim — but building is recommended, the engine already exists.
 - [x] Sentence-case titles and form labels ("First Name", "Confirm Password", "Company Name", "Applicants").
 - [x] Visible labels on the filter inputs (`jobs.html:24-40`, `search.html`, and the home hero inputs, which have
       placeholders only) and `label for` pairs on employer forms.
-- [ ] Screenshot-check pages not yet viewed after the design pass: analytics, resume pages, my applications, company
+- [x] Screenshot-check pages not yet viewed after the design pass: analytics, resume pages, my applications, company
       create/edit, employer profile; Bangla for all pages except home.
 - [x] Move the inline `<style>` blocks (home.html ~770 lines, jobs/employer/applicants.html, resumes/builder.html) and
       the 9 `style=""` attributes into `custom.css` or page CSS.
@@ -277,6 +277,177 @@ match-score claim — but building is recommended, the engine already exists.
       the top of the page, never hide it while the mobile menu or a dropdown is open or keyboard focus is
       inside it, and use a small scroll threshold so minor trackpad movement does not flicker it. The hide
       must not shift page content (transform, not layout change). Check desktop and mobile widths.
+- [x] **Style the contact page's "Send message" button:** it renders unstyled
+      (`templates/contact.html:12`, `jobs-btn jobs-btn--primary`). Likely cause: the `.jobs-btn` styles live in
+      `static/css/jobs-browse.css:93-134`, which this template never loads (the jobs/search/detail pages do, via
+      `{% block styles %}`). Load that stylesheet here or move the shared button styles so the button matches the
+      other primary buttons (44px minimum height, `--sd-*` tokens, visible focus), and screenshot-check it.
+- [x] **Add a subject field to the contact form:** the mail subject is hard-coded today
+      (`jobsapp/views/home.py:341`, `f"Sondhan contact from {name}"`) and the form has only name, email and
+      message (`templates/contact.html:9-11`). Add a required, translated Subject input (with a Bangla `.po`
+      entry, like the rest of the form), read it in `contact_view`, require it with the other fields, and use
+      it as the sent email's subject (keeping the sender's name in the subject or body so support can still
+      tell who wrote). Add a POST test that the subject reaches the outgoing mail.
+- [x] **Validate the contact form properly and stop bots:** validation today is only "non-empty"
+      (`jobsapp/views/home.py:335-338`) — any string passes as an email, lengths are unlimited, and submissions
+      are unlimited, so the form is a spam/relay surface. Replace the manual `request.POST` reads with a
+      Django form (real `EmailField`, length caps on name/subject/message, line breaks stripped from
+      name/subject/email so no header injection), add an invisible honeypot field plus a per-IP submission
+      limit reusing the cache throttle in `accounts/views.py:38-45`, and silently drop honeypot submissions
+      instead of confirming anything. No external CAPTCHA: the app must run offline (AGENTS.md rule 7) —
+      honeypot + rate limit is the offline answer, same reasoning as the login throttling item. Tests: valid
+      mail sends, bad email and over-long fields are rejected with the typed values kept, honeypot-filled and
+      rate-limited posts send nothing.
+- [x] **Restyle the FAQ page properly, ending with a "still have questions" section:** today it is a bare
+      sequence of `<h2>`/`<p>` pairs with a plain text link at the end (`templates/faq.html:5-12`), and it
+      loads none of the `.jobs-page` styles (`static/css/jobs-browse.css`), so even the shell is unstyled.
+      Rebuild it for a better reading experience: a clear heading/intro hierarchy, each question as an
+      accessible expand/collapse item (real button headers with `aria-expanded`, a rotating chevron,
+      keyboard-operable, answers still reachable without JavaScript — e.g. `<details>`), spacing and cards
+      from the `--sd-*` tokens in `custom.css`, and a layout that works at mobile widths. Close the page with
+      its own section: a sentence-case heading asking whether they have more questions (e.g. "Still have
+      questions?") with one short supporting line, then the Contact us link as a primary green button
+      (`jobs-btn jobs-btn--primary`, with the stylesheet loaded so it actually renders) instead of today's
+      plain text link. New strings translated with Bangla `.po` entries; screenshot-check desktop, mobile
+      and Bangla widths.
+- [x] **Fix the leaked Django tag on the About page and write fuller organisation copy:** the mission
+      paragraph renders as a literal `{% trans "..." %}` on the page — verified 2026-12-11 on both
+      `/en/about-us/` and `/bn/about-us/`; the tag is split across two lines (`templates/about_us.html:23-24`),
+      which breaks it. Put the string on one line, and wrap the hard-coded English title block
+      (`about_us.html:4-6`) in `{% trans %}` too (it shows "About Us" on the Bangla page today). Add a
+      regression test that renders the page in both languages and asserts no `{%`/`{{` appears in the
+      output. Then elaborate the copy so Sondhan reads like a real organisation — who we are and why we
+      exist, what candidates get, what employers get, and how the skill matching works — instead of today's
+      three short paragraphs and four bullets (`about_us.html:17-52`). Keep every claim true to what is
+      built (AGENTS.md rule 10): no invented history, headcounts or statistics; if numbers are shown, take
+      them live from the database (open jobs, companies). All new strings translated with Bangla `.po`
+      entries and the `.mo` recompiled; screenshot-check desktop, mobile and Bangla widths.
+- [x] **Put the footer logo icon and wordmark on the same line:** in the footer brand block the logo mark
+      and the "Sondhan" wordmark do not sit on one line (`templates/base.html:244-247`,
+      `.site-footer__mark` in `static/css/custom.css:955-970`). The rule already declares
+      `display: inline-flex; align-items: center`, so check the rendered page to find why that is not taking
+      effect (cascade, wrapping, or a stale stylesheet) and fix it — icon and wordmark on one line,
+      vertically centred on each other. Verify in the rendered footer at desktop and mobile widths, in
+      English and Bangla; do it together with the footer email-icon alignment item above if convenient.
+- [x] **Bug — employers see "My resumes" and get a forbidden page: review and fix.** Signed in as an
+      employer, the resume templates page shows a "My resumes" button that leads to a 403. Verified
+      2026-12-11 with the demo employer: templates page 200 with the button present, its target 403,
+      while an employee gets 200. Cause: the button is gated only on `user.is_authenticated`
+      (`templates/resumes/templates.html:27-31`), unlike the employee tabs directly above it
+      (`templates.html:19-21`, gated on `role == 'employee'`), and the target `UserResumeListView`
+      (`resume_cv/views.py:137`) sits behind `EmployeeRequiredMixin` (`jobsapp/mixins.py:9-10`), which
+      raises `PermissionDenied` for any non-employee. Resumes are a candidate-only feature, so hide the
+      button from every non-employee account (employer, blank role) — do not loosen the server-side gate,
+      which is correct. Audit the rest of the same page for the same pattern while there: the template
+      cards and the create-resume modal (`templates.html:47-115`) post to `employee-resume-create`
+      (`resume_cv/views.py:48`, same mixin), so employers and guests are offered an action that can only
+      fail for them — hide it or replace it with a short "sign in as a candidate" explanation, keeping
+      template browsing itself public as already decided. Regression tests: employer templates page has
+      no My resumes link (direct hit still 403), employee still sees the button and gets 200, guest
+      unchanged.
+- [x] **Fix the glued-together count lines ("Showing1 company") everywhere they occur:** on the companies
+      page the line under the search bar renders `Showing<strong>1</strong> company` — the number runs
+      straight into "Showing" with no space (`templates/jobs/company/list.html:35-36`; verified in the
+      raw HTML 2026-12-11, and the Bangla page shows the whole line in English: "Showing" has an empty
+      `.po` entry and "compan…"/"on this page" are untranslated fragments). The same pattern sits on the
+      jobs and search pages (`templates/jobs/jobs.html:112`, `templates/jobs/search.html:112`,
+      `{% trans "We found" %}<strong>…`). Do not just add a space: rewrite each count line as one
+      `{% blocktrans %}` sentence with a count and `{% plural %}` (the emails already do this, e.g.
+      `templates/emails/deadline_reminder.html:27`) so the spacing and the plural are correct in English
+      and Bangla, with proper Bangla `.po` entries and the `.mo` recompiled. Then audit every other place
+      a `{% trans %}` sits directly against an element or variable with no whitespace and fix the ones
+      that render glued together — known candidates: `{% trans "Applied for" %}<strong>…` in
+      `employer/all-applicants.html:81` and `applied-applicant-view.html:21`, "People who applied for"
+      in `employer/applicants.html:21`, and the split heading in `home.html:356`. Check the rendered
+      text (not just the template) in both languages, and add tests asserting a space around the number
+      on the three count lines.
+- [ ] **Upgrade the all-applicants page: photo/person avatar, smart bulk select, clearer action buttons,
+      and a grid/list switcher** (`/en/employer/dashboard/all-applicants/`,
+      `templates/jobs/employer/all-applicants.html`, `static/css/employer.css:340-363`,
+      `ApplicantsListView` in `jobsapp/views/employer.py:226-266`):
+      - **Avatar on every card:** show the applicant's photo when they have one, otherwise a person icon
+        centred in the same 56px circle. Today the fallback is initials in a `<span>` sharing the
+        `<img>` class (`all-applicants.html:71`), which has no centring, so it renders as loose text.
+      - **Smart select UI:** replace the bare checkbox + "Select" label (`all-applicants.html:72`) with a
+        proper selection control — a custom-styled checkbox with a 44px hit area, the card visibly
+        highlighted when selected, a select-all control for the page, and a selected-count readout.
+      - **Download/Accept/Reject buttons:** group them into one toolbar with the filters instead of the
+        lone small Download CSV button under the filter form (`all-applicants.html:61`) and the
+        always-enabled Accept/Reject buttons above the grid (`all-applicants.html:66-67`). Give Accept a
+        primary treatment, Reject a clear destructive outline, Download an icon, and disable the bulk
+        buttons until at least one applicant is selected (server-side behaviour unchanged).
+      - **Grid/list switcher:** add a list view (one applicant per row: avatar, name, status, job, date,
+        actions) beside today's grid, with a segmented grid/list toggle (`aria-pressed`, inline SVG
+        icons). Drive it from a `?view=grid|list` parameter validated in the view so it survives the
+        filters and pagination (the pagination links today keep only `status` — carry `q`, `job`,
+        `sort` and `view` through as well), defaults to grid, and needs no JavaScript to work.
+      Screenshot-check grid and list at desktop and mobile widths, in English and Bangla, with zero, one
+      and several cards selected.
+- [ ] **Define one custom select UI and use it everywhere, language toggles included, with thin
+      scrollbars:** today every page stylesheet restyles fields its own way on top of the shared base
+      (`static/css/custom.css:1209-1238`, chevron at `:1368-1378`; overrides in `jobs-browse.css:80`,
+      `employer.css:327,549`, `employee.css:87,303`, `company.css:99`, `job-form.css:146`,
+      `auth.css:82`), and at least one select has no class at all and renders as a raw browser default
+      (`templates/jobs/employer/candidates.html:19`). Define a single select component in `custom.css`
+      from the `--sd-*` tokens — keep the native `<select>` element (keyboard- and screen-reader-friendly,
+      native picker on phones, works without JavaScript) and style it: 44px minimum height, one chevron
+      (never an arrow), hover border, a visible `focus-visible` outline, and clear disabled/invalid
+      states, with a no-chevron variant for `multiple`. Apply it to every select on every page (40 in 11
+      templates: job/search filters, job create/update, company size, onboarding, my-applications,
+      all-applicants, applicant status, candidate invite — plus any Django-widget selects rendered via
+      `{{ form… }}`), give the classless one its class, theme the select2 tags widgets
+      (`create.html:102`, `update.html:111`) to match, and strip the per-page overrides down to
+      width/layout only. Restyle the language toggles in the same visual language — same border, radius,
+      chevron rotation, hover/active sage-and-primary states and focus outline, adapted to the navbar's
+      40px row height: the desktop dropdown (`templates/lang_selector.html:5-43`,
+      `custom.css:319-351`) and the mobile pill segments (`custom.css:788-820`), behaviour (POST
+      `set_language`, scroll-position restore) unchanged. Wherever something scrolls — dropdown menus,
+      the mobile panel, multi-select listboxes, select2 results, table wraps — use the thin customised
+      bar already defined globally (`custom.css:46-74`) and check no page stylesheet brings back a thick
+      default; a native select's pop-up list is drawn by the browser/OS and cannot be themed beyond
+      this, which is another reason to keep the native element. Update the select and language rows in
+      `docs/DESIGN.md` in the same commit, and screenshot-check every select and both lang toggles at
+      desktop and mobile widths, in English and Bangla, including open, focused, disabled and invalid
+      states.
+- [ ] **Give every input box the same height site-wide:** single-line controls drift today — 44px in the
+      shared base (`static/css/custom.css:1209-1211`) and the jobs/job-form pages, but 2.5rem (40px) in the
+      employer/employee filter fields (`employer.css:330`, `employee.css:90`), 2.6rem in employer/employee/
+      company/auth fields (`employer.css:552`, `employee.css:306`, `company.css:102`, `auth.css:85`), and
+      no minimum height at all in the resume modal (`resumes.css:261-265`), so inputs, selects and the
+      buttons beside them line up at a different height on every page. Introduce one control-height token
+      in `custom.css` (44px, matching the existing touch-target standard) and apply it as a fixed
+      border-box `height` — with one font-size/line-height — to every single-line control: text, search,
+      email, password, tel, url and number inputs, single selects, and Django-widget equivalents, then
+      delete or align the per-page `min-height` overrides above so page stylesheets keep only their
+      colours, borders and layout. Textareas keep multi-line heights but from a small standard set
+      (120px general, 200px for long job/company text), multi-selects and select2 keep a 44px minimum and
+      grow with their chips, and in filter bars/search heroes the input, select and submit button must
+      all render at the same height on one baseline. Explicit exceptions, not oversights: checkboxes and
+      radios, file inputs, and the resume builder's own editor controls (vendored GrapesJS) stay as they
+      are. Do it with or straight after the custom-select task above, since both touch the same rules;
+      update the forms row in `docs/DESIGN.md`, and verify the rendered heights match — measured, not
+      eyeballed — on representative pages (home hero, jobs/search/company filters, auth, contact,
+      job form, company form, employer/employee profiles and filters, resume modal) at desktop and
+      mobile widths in English and Bangla.
+- [ ] **Remove every remote asset from the email templates so each mail is fully self-contained:** the
+      app will be presented from localhost, and an email client on any other machine cannot load an
+      asset hosted at `http://127.0.0.1:8000/…` (or any other server), so anything fetched breaks in
+      the mailbox. Audit found one fetched reference: the hosted-logo branch
+      `<img src="{{ logo_url }}">` at `templates/emails/base.html:41` — currently dead code (no sender
+      in `jobsapp/notifications.py` or `accounts/notifications.py` passes `logo_url`), but it is exactly
+      where an absolute localhost logo URL would come from. Delete that branch and every `logo_url`
+      mention (`docs/DESIGN.md:109,123`) so the embedded header is the only path. The logo mark and the
+      per-template icons are inline SVG today (`templates/emails/_logo_mark.html`, the `icon` blocks):
+      they need no fetch, but several mail clients strip SVG, so pick the embedded treatment that holds
+      up in practice for the presentation (inline SVG kept only if the presentation mail client renders
+      it, otherwise CSS/text tiles or a PNG embedded in the message) — the requirement either way is
+      zero fetched assets. Cover all eight email types and every sender (notifications, verify,
+      password changed, password reset), keep the font stacks as-is (named fonts with system fallbacks,
+      no webfonts or `@import`, per `docs/DESIGN.md:113,128`), and leave ordinary action links alone —
+      they are links, not assets. Add a regression test that renders every email template in English
+      and Bangla and asserts no `src="http`, `url(http`, `@import` or `<link` appears while the logo
+      and wordmark still do, update `docs/DESIGN.md` section 9 in the same commit, and verify by sending
+      each mail type to a local mailbox and opening it with images/network blocked.
 
 ## P1: documents (do last; they quote the final app)
 
@@ -363,6 +534,14 @@ Report (`../report`), proposal (`../proposal`), deck (`../presentation`), all in
       search under seeded volume) — neither was covered by any of the four reviews.
 
 ## Done
+- TOTEST pass (2026-12-11): full suite 209 OK, deploy check clean, makemessages round-trip,
+  digest seeded, query counts 5-8 under volume, label/alt audit clean, Docker build+run verified,
+  real SMTP sends for all 6 mail types, emulated mobile screenshots/tap/Bangla visual checks.
+  Remaining manual items (real Windows/phone, name+licence, GitHub decision) stay in TOTEST.md.
+- Owner-review fixes (added to TODO 2026-12-11, done same day): contact form (styled button, subject field,
+  validated Django form + honeypot + per-IP throttle), FAQ restyle with details/summary + still-have-questions
+  section, About page leaked-tag fix + fuller copy with live counts, footer logo inline-flex cascade fix,
+  resume-templates gating for employers/guests, glued count lines rewritten as blocktrans plurals
 - Implemented the 2026-12-11 TODO in order (same day): P0 security bundle, live-job scope, resume-create fix,
   job-edit field/tag fixes, guarded inputs, profile-photo enctype, single duplicate-apply message
 - P1 deployment path (one Dockerfile/gunicorn/entrypoint), security settings + CSP report-only, branded errors,

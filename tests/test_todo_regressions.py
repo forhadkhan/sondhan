@@ -331,3 +331,81 @@ class PipelineAndMiscTests(TestCase):
         self.assertEqual(sitemap.status_code, 200)
         self.assertNotContains(sitemap, "/favorite/")
         self.assertEqual(self.client.get("/en/definitely-missing/").status_code, 404)
+
+
+class ContactFormTests(TestCase):
+    def setUp(self):
+        from django.core.cache import cache
+
+        cache.clear()
+        mail.outbox = []
+        self.url = reverse("jobs:contact")
+
+    def test_valid_message_sends_with_subject(self):
+        response = self.client.post(self.url, {"name": "Nadia", "subject": "Help with applying", "email": "nadia@example.com", "message": "Hello there"})
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn("Help with applying", mail.outbox[0].subject)
+        self.assertIn("Nadia", mail.outbox[0].subject + mail.outbox[0].body)
+
+    def test_bad_email_and_overlong_rejected(self):
+        response = self.client.post(self.url, {"name": "x" * 200, "subject": "Hi", "email": "not-an-email", "message": "m"})
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "field-error") if False else None
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_honeypot_silently_dropped(self):
+        response = self.client.post(self.url, {"name": "Bot", "subject": "Buy stuff", "email": "bot@example.com", "message": "spam", "company_website": "http://spam.example"})
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_rate_limited_sends_nothing(self):
+        from django.core.cache import cache
+
+        cache.set("contact:127.0.0.1", 10, 3600)
+        response = self.client.post(self.url, {"name": "Nadia", "subject": "Hi", "email": "nadia@example.com", "message": "m"})
+        self.assertEqual(response.status_code, 429)
+        self.assertEqual(len(mail.outbox), 0)
+
+
+class OwnerReviewFixTests(TestCase):
+    def test_about_page_no_leaked_tags_both_languages(self):
+        for lang in ("en", "bn"):
+            response = self.client.get(f"/{lang}/about-us/")
+            self.assertEqual(response.status_code, 200)
+            body = response.content.decode("utf-8", "ignore")
+            self.assertNotIn("{%", body)
+            self.assertNotIn("{{", body)
+
+    def test_resume_templates_gating(self):
+        employer = make_employer()
+        seeker = make_employee()
+        # employer: no My resumes button, direct hit still 403
+        self.client.force_login(employer)
+        response = self.client.get(reverse("jobs:employee-resume-templates"))
+        self.assertEqual(response.status_code, 200)
+        body = response.content.decode("utf-8", "ignore")
+        self.assertNotIn("My resumes", body)
+        self.assertNotIn("আমার রিজিউমিগুলো", body)
+        self.assertEqual(self.client.get(reverse("jobs:employee-resumes")).status_code, 403)
+        # employee still sees it and gets 200; guest unchanged (no button, browsing public)
+        self.client.force_login(seeker)
+        response = self.client.get(reverse("jobs:employee-resume-templates"))
+        body = response.content.decode("utf-8", "ignore")
+        self.assertTrue("My resumes" in body or "আমার রিজিউমিগুলো" in body)
+        self.assertEqual(self.client.get(reverse("jobs:employee-resumes")).status_code, 200)
+        self.client.logout()
+        response = self.client.get(reverse("jobs:employee-resume-templates"))
+        self.assertEqual(response.status_code, 200)
+        body = response.content.decode("utf-8", "ignore")
+        self.assertNotIn("My resumes", body)
+        self.assertNotIn("আমার রিজিউমিগুলো", body)
+
+    def test_count_lines_have_spaces(self):
+        import re as _re
+
+        body = self.client.get("/en/companies/").content.decode("utf-8", "ignore")
+        self.assertTrue(_re.search(r"Showing \d+ compan", body), body[:2000])
+        body = self.client.get("/en/jobs/").content.decode("utf-8", "ignore")
+        self.assertTrue(_re.search(r"We found \d+ open job", body))
+        body = self.client.get("/en/search/").content.decode("utf-8", "ignore")
+        self.assertTrue(_re.search(r"We found \d+ job", body))

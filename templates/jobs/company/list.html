@@ -32,9 +32,7 @@
                     <a href="{% url 'jobs:company-featured' %}" class="company-btn company-btn--secondary">{% trans "Featured" %}</a>
                 </form>
 
-                <p class="company-count">{% trans "Showing" %}<strong>{{ companies|length }}</strong> compan{{ companies|length|pluralize:"y,ies" }}
-                    {% if is_paginated %}on this page{% endif %}
-                </p>
+                <p class="company-count">{% blocktrans count companies|length as count %}Showing {{ count }} company on this page{% plural %}Showing {{ count }} companies on this page{% endblocktrans %}</p>
 
                 {% if companies %}
                     <div class="company-grid">

@@ -24,7 +24,7 @@
                         <h1>{% trans "Resume templates" %}</h1>
                         <p>{% trans "Pick a template, name your resume, and open the builder to customize it." %}</p>
                     </div>
-                    {% if user.is_authenticated %}
+                    {% if user.is_authenticated and user.role == 'employee' %}
                         <a href="{% url 'jobs:employee-resumes' %}" class="resumes-btn resumes-btn--secondary employee-btn employee-btn--secondary">
                             <i class="fa fa-arrow-left" aria-hidden="true"></i> {% trans "My resumes" %}
                         </a>
@@ -44,6 +44,7 @@
                     <div class="resumes-grid">
                         {% for template in templates %}
                             <article class="resume-card">
+                                {% if user.is_authenticated and user.role == 'employee' %}
                                 <a href="#"
                                    class="resume-card-media btn_builder_template"
                                    data-id="{{ template.id }}"
@@ -58,6 +59,15 @@
                                         </div>
                                     {% endif %}
                                 </a>
+                                {% else %}
+                                    <div class="resume-card-media">
+                                        {% if template.thumbnail %}
+                                            <img src="{{ template.thumbnail.url }}" alt="{{ template.name }}">
+                                        {% else %}
+                                            <div class="resume-card-media-fallback" aria-hidden="true"><i class="fa fa-file-text-o"></i></div>
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
                                 <div class="resume-card-body">
                                     <div>
                                         <h2>{{ template.name }}</h2>
@@ -66,11 +76,17 @@
                                         {% endif %}
                                     </div>
                                     <div class="resume-card-actions">
+                                        {% if user.is_authenticated and user.role == 'employee' %}
                                         <a href="#"
                                            class="resumes-btn resumes-btn--primary resumes-btn--sm btn_builder_template"
                                            data-id="{{ template.id }}"
                                            data-toggle="modal"
                                            data-target="#createModal">{% trans "Use template" %}</a>
+                                        {% elif user.is_authenticated %}
+                                            <span class="resume-card-meta">{% trans "Resumes are for candidates. Sign in with a candidate account to use this template." %}</span>
+                                        {% else %}
+                                            <a href="{% url 'accounts:employee-register' %}" class="resumes-btn resumes-btn--primary resumes-btn--sm">{% trans "Sign in as a candidate to use this template" %}</a>
+                                        {% endif %}
                                     </div>
                                 </div>
                             </article>
@@ -85,6 +101,7 @@
             </div>
         </div>
 
+        {% if user.is_authenticated and user.role == 'employee' %}
         <div class="modal fade" id="createModal" tabindex="-1" role="dialog" aria-labelledby="createModalLabel"
              aria-hidden="true">
             <div class="modal-dialog" role="document">
@@ -116,5 +133,6 @@
                 </div>
             </div>
         </div>
+        {% endif %}
     </section>
 {% endblock %}
