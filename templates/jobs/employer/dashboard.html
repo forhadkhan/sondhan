@@ -64,8 +64,8 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td>{{ company.industry|default:"—" }}</td>
-                                        <td>{{ company.get_size_display|default:"—" }}</td>
+                                        <td>{{ company.industry|default:"-" }}</td>
+                                        <td>{{ company.get_size_display|default:"-" }}</td>
                                         <td>
                                             <div class="employer-actions">
                                                 <a href="{% url 'jobs:company-detail' company.id %}" class="employer-btn employer-btn--ghost">View</a>

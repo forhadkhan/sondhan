@@ -44,7 +44,7 @@
                             {% if applicant.job.company %}
                                 <a href="{% url 'jobs:company-detail' applicant.job.company.id %}">{{ applicant.job.company.name }}</a>
                             {% else %}
-                                —
+                                -
                             {% endif %}
                         </p>
                         <p class="employer-info-row">
@@ -67,7 +67,7 @@
                         <h2>Candidate</h2>
                         <p class="employer-info-row">
                             <strong>Name</strong>
-                            {{ applicant.user.get_full_name|default:"—" }}
+                            {{ applicant.user.get_full_name|default:"-" }}
                         </p>
                         <p class="employer-info-row">
                             <strong>Email</strong>
