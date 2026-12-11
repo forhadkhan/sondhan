@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sondhan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 17:44+0000\n"
+"POT-Creation-Date: 2026-12-11 17:58+0000\n"
 "Language: bn\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -34,67 +34,64 @@ msgstr "বলতে চাই না"
 msgid "A user with that email already exists."
 msgstr "এই ইমেইল দিয়ে একটি অ্যাকাউন্ট আগেই আছে।"
 
-#: accounts/forms.py:45
+#: accounts/forms.py:34
+#, python-format
+msgid "Password must be at most %(max)d characters"
+msgstr "পাসওয়ার্ড সর্বোচ্চ %(max)d অক্ষরের হতে পারবে"
+
+#: accounts/forms.py:47
 msgid "First name"
 msgstr "নামের প্রথম অংশ"
 
-#: accounts/forms.py:46
+#: accounts/forms.py:48
 msgid "Last name"
 msgstr "নামের শেষ অংশ"
 
-#: accounts/forms.py:47 accounts/forms.py:89
-#, fuzzy
-#| msgid "Password changed"
+#: accounts/forms.py:49 accounts/forms.py:91
 msgid "Password"
-msgstr "পাসওয়ার্ড পরিবর্তন করা হয়েছে"
+msgstr "পাসওয়ার্ড"
 
-#: accounts/forms.py:48 accounts/forms.py:90
-#, fuzzy
-#| msgid "Change password"
+#: accounts/forms.py:50 accounts/forms.py:92
 msgid "Confirm password"
-msgstr "পাসওয়ার্ড পরিবর্তন করুন"
+msgstr "পাসওয়ার্ড নিশ্চিত করুন"
 
-#: accounts/forms.py:70
+#: accounts/forms.py:72
 msgid "Gender is required"
 msgstr "লিঙ্গ নির্বাচন করা আবশ্যক"
 
-#: accounts/forms.py:87 accounts/forms.py:182 jobsapp/forms.py:198
+#: accounts/forms.py:89 accounts/forms.py:184 jobsapp/forms.py:198
 msgid "Company name"
 msgstr "কোম্পানির নাম"
 
-#: accounts/forms.py:88 accounts/forms.py:183
-#, fuzzy
-#| msgid "Email address"
+#: accounts/forms.py:90 accounts/forms.py:185
 msgid "Company address"
-msgstr "ইমেইল ঠিকানা"
+msgstr "কোম্পানির ঠিকানা"
 
-#: accounts/forms.py:134
-#, fuzzy
-#| msgid "Forgot your password?"
+#: accounts/forms.py:136
 msgid "Wrong email or password."
-msgstr "পাসওয়ার্ড ভুলে গেছেন?"
+msgstr "ইমেইল বা পাসওয়ার্ড ভুল হয়েছে।"
 
-#: accounts/forms.py:156 templates/accounts/onboarding.html:11
+#: accounts/forms.py:158 templates/accounts/onboarding.html:11
 msgid "Skills (comma separated)"
 msgstr "দক্ষতা (কমা দিয়ে আলাদা)"
 
-#: accounts/forms.py:156 accounts/forms.py:189
+#: accounts/forms.py:158 accounts/forms.py:191
 msgid "Profile photo"
 msgstr "প্রোফাইল ছবি"
 
-#: accounts/forms.py:162
+#: accounts/forms.py:164
 msgid "Enter at most 30 skills"
 msgstr "সর্বোচ্চ ৩০টি দক্ষতা দিন"
 
-#: accounts/forms.py:164
+#: accounts/forms.py:166
 msgid "Each skill must be 40 characters or less"
 msgstr "প্রতিটি দক্ষতা ৪০ অক্ষরের মধ্যে হতে হবে"
 
-#: accounts/forms.py:171 accounts/forms.py:195
+#: accounts/forms.py:173 accounts/forms.py:197
 msgid "Image must be smaller than 2 MB"
 msgstr "ছবিটি ২ MB-এর ছোট হতে হবে"
 
-#: accounts/forms.py:173 accounts/forms.py:197
+#: accounts/forms.py:175 accounts/forms.py:199
 msgid "File must be an image"
 msgstr "ফাইলটি একটি ছবি হতে হবে"
 
@@ -112,10 +109,8 @@ msgid "Sondhan: your password was changed"
 msgstr "Sondhan: আপনার পাসওয়ার্ড পরিবর্তন করা হয়েছে"
 
 #: accounts/notifications.py:64
-#, fuzzy
-#| msgid "Confirm your email address"
 msgid "Sondhan: confirm your email address"
-msgstr "আপনার ইমেইল ঠিকানা নিশ্চিত করুন"
+msgstr "সন্ধান: আপনার ইমেইল ঠিকানা নিশ্চিত করুন"
 
 #: accounts/views.py:181
 msgid "You are now logged out"
@@ -134,43 +129,32 @@ msgid "That email is already in use."
 msgstr "এই ইমেইলটি ইতিমধ্যে ব্যবহৃত হচ্ছে।"
 
 #: accounts/views.py:295
-#, fuzzy
-#| msgid "Email address"
 msgid "Email address updated."
-msgstr "ইমেইল ঠিকানা"
+msgstr "ইমেইল ঠিকানা আপডেট হয়েছে।"
 
 #: accounts/views.py:301
-#, fuzzy
-#| msgid "Email address"
 msgid "Email address confirmed."
-msgstr "ইমেইল ঠিকানা"
+msgstr "ইমেইল ঠিকানা নিশ্চিত হয়েছে।"
 
 #: accounts/views.py:311
 msgid "Verification email sent."
 msgstr "যাচাইকরণ ইমেইল পাঠানো হয়েছে।"
 
 #: accounts/views.py:319
-#: venv/lib/python3.12/site-packages/django/core/validators.py:211
-#, fuzzy
-#| msgid "Confirm email address"
 msgid "Enter a valid email address."
-msgstr "ইমেইল ঠিকানা নিশ্চিত করুন"
+msgstr "একটি বৈধ ইমেইল ঠিকানা লিখুন।"
 
 #: accounts/views.py:326
-msgid ""
-"Confirmation sent to the new address. Your current email stays active until "
-"you confirm."
-msgstr ""
+msgid "Confirmation sent to the new address. Your current email stays active until you confirm."
+msgstr "নতুন ঠিকানায় নিশ্চিতকরণ লিংক পাঠানো হয়েছে। নিশ্চিত না করা পর্যন্ত আপনার বর্তমান ইমেইল সক্রিয় থাকবে।"
 
 #: accounts/views.py:340
 msgid "Type DELETE to confirm account deletion."
 msgstr "অ্যাকাউন্ট মোছার নিশ্চিত করতে DELETE লিখুন।"
 
 #: accounts/views.py:345
-#, fuzzy
-#| msgid "Account type"
 msgid "Account deleted."
-msgstr "অ্যাকাউন্টের ধরন"
+msgstr "অ্যাকাউন্ট মুছে ফেলা হয়েছে।"
 
 #: jobs/settings.py:122
 msgid "English"
@@ -185,22 +169,18 @@ msgid "Minimum salary cannot be higher than maximum salary."
 msgstr "সর্বনিম্ন বেতন সর্বোচ্চ বেতনের বেশি হতে পারে না।"
 
 #: jobsapp/forms.py:31
-#, fuzzy
-#| msgid "Application deadline coming up"
 msgid "Application deadline can't be before today."
-msgstr "আবেদনের শেষ তারিখ আসছে"
+msgstr "আবেদনের শেষ তারিখ আজকের আগে হতে পারবে না।"
 
 #: jobsapp/forms.py:38 templates/jobs/create.html:113
 #: templates/jobs/update.html:121
 msgid "Must-have skills"
-msgstr ""
+msgstr "আবশ্যিক দক্ষতা"
 
 #: jobsapp/forms.py:44 templates/jobs/create.html:213
 #: templates/jobs/update.html:221
-#, fuzzy
-#| msgid "Application deadline coming up"
 msgid "Application deadline"
-msgstr "আবেদনের শেষ তারিখ আসছে"
+msgstr "আবেদনের শেষ তারিখ"
 
 #: jobsapp/forms.py:45 templates/jobs/create.html:159
 #: templates/jobs/update.html:167
@@ -231,8 +211,6 @@ msgstr "কোম্পানির প্রোফাইল"
 #: jobsapp/forms.py:50 templates/jobs/create.html:146
 #: templates/jobs/jobs.html:38 templates/jobs/search.html:38
 #: templates/jobs/update.html:154
-#, fuzzy
-#| msgid "Categories"
 msgid "Category"
 msgstr "বিভাগ"
 
@@ -259,11 +237,11 @@ msgstr "পদ সংখ্যা"
 
 #: jobsapp/forms.py:57
 msgid "Optional external apply URL. When set, candidates also see this link."
-msgstr ""
+msgstr "ঐচ্ছিক বাহ্যিক আবেদন লিংক। যুক্ত করলে প্রার্থীরাও এই লিংকটি দেখতে পাবেন।"
 
 #: jobsapp/forms.py:58
 msgid "One screening question per line (optional)."
-msgstr ""
+msgstr "প্রতি লাইনে একটি করে প্রাথমিক যাচাই প্রশ্ন লিখুন (ঐচ্ছিক)।"
 
 #: jobsapp/forms.py:80
 msgid "Select a company"
@@ -327,10 +305,8 @@ msgid "Interview place"
 msgstr "সাক্ষাৎকারের স্থান"
 
 #: jobsapp/forms.py:183 templates/jobs/employer/applied-applicant-view.html:165
-#, fuzzy
-#| msgid "Review applicant"
 msgid "Interview link"
-msgstr "আবেদনকারী দেখুন"
+msgstr "ইন্টারভিউ লিংক"
 
 #: jobsapp/forms.py:199 templates/jobs/company/create.html:93
 #: templates/jobs/company/update.html:100
@@ -420,7 +396,7 @@ msgstr "ইমেইল"
 
 #: jobsapp/forms.py:251 templates/contact.html:22
 msgid "Message"
-msgstr ""
+msgstr "বার্তা"
 
 #: jobsapp/models.py:16 templates/accounts/onboarding.html:24
 #: templates/home.html:201 templates/jobs/create.html:139
@@ -445,43 +421,33 @@ msgstr "ইন্টার্নশিপ"
 
 #: jobsapp/models.py:22 templates/jobs/company/create.html:73
 #: templates/jobs/company/update.html:80
-#, fuzzy
-#| msgid "For employers"
 msgid "1-10 employees"
-msgstr "নিয়োগকর্তাদের জন্য"
+msgstr "১-১০ জন কর্মী"
 
 #: jobsapp/models.py:23 templates/jobs/company/create.html:74
 #: templates/jobs/company/update.html:81
-#, fuzzy
-#| msgid "For employers"
 msgid "11-50 employees"
-msgstr "নিয়োগকর্তাদের জন্য"
+msgstr "১১-৫০ জন কর্মী"
 
 #: jobsapp/models.py:24 templates/jobs/company/create.html:75
 #: templates/jobs/company/update.html:82
-#, fuzzy
-#| msgid "For employers"
 msgid "51-200 employees"
-msgstr "নিয়োগকর্তাদের জন্য"
+msgstr "৫১-২০০ জন কর্মী"
 
 #: jobsapp/models.py:25 templates/jobs/company/create.html:76
 #: templates/jobs/company/update.html:83
-#, fuzzy
-#| msgid "For employers"
 msgid "201-500 employees"
-msgstr "নিয়োগকর্তাদের জন্য"
+msgstr "২০১-৫০০ জন কর্মী"
 
 #: jobsapp/models.py:26 templates/jobs/company/create.html:77
 #: templates/jobs/company/update.html:84
 msgid "501-1000 employees"
-msgstr ""
+msgstr "৫০১-১০০০ জন কর্মী"
 
 #: jobsapp/models.py:27 templates/jobs/company/create.html:78
 #: templates/jobs/company/update.html:85
-#, fuzzy
-#| msgid "For employers"
 msgid "1000+ employees"
-msgstr "নিয়োগকর্তাদের জন্য"
+msgstr "১০০০+ কর্মী"
 
 #: jobsapp/models.py:31 templates/accounts/onboarding.html:28
 #: templates/jobs/create.html:161 templates/jobs/jobs.html:63
@@ -610,59 +576,52 @@ msgid "Withdrawn"
 msgstr "প্রত্যাহার করা হয়েছে"
 
 #: jobsapp/notifications.py:77
-#, fuzzy, python-format
-#| msgid "Your application for %(title)s is now %(status)s."
+#, python-format
 msgid "Sondhan: your application for %(title)s is %(status)s"
-msgstr "%(title)s পদের জন্য আপনার আবেদনের অবস্থা এখন %(status)s।"
+msgstr "সন্ধান: %(title)s পদের জন্য আপনার আবেদনের অবস্থা %(status)s"
 
 #: jobsapp/notifications.py:83
-#, fuzzy, python-format
-#| msgid "Application update"
+#, python-format
 msgid "Application update: %(title)s"
-msgstr "আবেদনের আপডেট"
+msgstr "আবেদনের আপডেট: %(title)s"
 
 #: jobsapp/notifications.py:84
 #, python-format
 msgid "Status is now %(status)s."
-msgstr ""
+msgstr "অবস্থা এখন %(status)s।"
 
 # Email templates (templates/emails/)
 #: jobsapp/notifications.py:99
-#, fuzzy, python-format
-#| msgid "%(name)s applied for %(title)s."
+#, python-format
 msgid "Sondhan: application submitted for %(title)s"
-msgstr "%(name)s %(title)s পদের জন্য আবেদন করেছেন।"
+msgstr "সন্ধান: %(title)s পদের জন্য আবেদন জমা হয়েছে"
 
 # Email templates (templates/emails/)
 #: jobsapp/notifications.py:120
-#, fuzzy, python-format
-#| msgid "%(name)s applied for %(title)s."
+#, python-format
 msgid "Sondhan: new application for %(title)s"
-msgstr "%(name)s %(title)s পদের জন্য আবেদন করেছেন।"
+msgstr "সন্ধান: %(title)s পদের জন্য নতুন আবেদন"
 
 #: jobsapp/notifications.py:123
-#, fuzzy, python-format
-#| msgid "New application received"
+#, python-format
 msgid "New application for %(title)s"
-msgstr "নতুন আবেদন পাওয়া গেছে"
+msgstr "%(title)s পদের জন্য নতুন আবেদন"
 
 # Email templates (templates/emails/)
 #: jobsapp/notifications.py:124
-#, fuzzy, python-format
-#| msgid "%(name)s applied for %(title)s."
+#, python-format
 msgid "%(name)s applied."
-msgstr "%(name)s %(title)s পদের জন্য আবেদন করেছেন।"
+msgstr "%(name)s আবেদন করেছেন।"
 
 #: jobsapp/notifications.py:137
-#, fuzzy, python-format
-#| msgid "The %(title)s position has been filled."
+#, python-format
 msgid "Sondhan: %(title)s is filled"
-msgstr "%(title)s পদটি পূরণ করা হয়েছে।"
+msgstr "সন্ধান: %(title)s পদটি পূরণ হয়েছে"
 
 #: jobsapp/notifications.py:151
 #, python-format
 msgid "Sondhan: deadline approaching for %(title)s"
-msgstr ""
+msgstr "সন্ধান: %(title)s পদের আবেদনের শেষ তারিখ এগিয়ে আসছে"
 
 #: jobsapp/views/company.py:92
 msgid "Company profile created successfully."
@@ -681,10 +640,8 @@ msgid "Thanks, your report was recorded."
 msgstr "ধন্যবাদ, আপনার রিপোর্ট রেকর্ড করা হয়েছে।"
 
 #: jobsapp/views/employee.py:48
-#, fuzzy
-#| msgid "Application update"
 msgid "Application withdrawn."
-msgstr "আবেদনের আপডেট"
+msgstr "আবেদন প্রত্যাহার করা হয়েছে।"
 
 #: jobsapp/views/employee.py:90
 msgid "Saved search created."
@@ -696,21 +653,19 @@ msgstr "সংরক্ষিত খোঁজ মোছা হয়েছে।
 
 #: jobsapp/views/employee.py:126
 msgid "User doesn't exist."
-msgstr ""
+msgstr "ব্যবহারকারী পাওয়া যায়নি।"
 
 #: jobsapp/views/employee.py:132 jobsapp/views/home.py:206
 msgid "Job doesn't exist."
-msgstr ""
+msgstr "চাকরিটি পাওয়া যায়নি।"
 
 #: jobsapp/views/employer.py:214
 msgid "Job updated successfully."
 msgstr "চাকরি সফলভাবে আপডেট হয়েছে।"
 
 #: jobsapp/views/employer.py:287
-#, fuzzy
-#| msgid "Application update"
 msgid "Selected applications updated."
-msgstr "আবেদনের আপডেট"
+msgstr "নির্বাচিত আবেদনগুলো আপডেট করা হয়েছে।"
 
 #: jobsapp/views/employer.py:370
 msgid "Removed from saved candidates."
@@ -727,25 +682,23 @@ msgstr "আমন্ত্রণের জন্য আপনার একটি
 #: jobsapp/views/employer.py:390
 #, python-format
 msgid "Invitation to apply: %(title)s"
-msgstr ""
+msgstr "আবেদনের আমন্ত্রণ: %(title)s"
 
 #: jobsapp/views/employer.py:391
 msgid "You were invited to apply for this position."
-msgstr ""
+msgstr "আপনাকে এই পদের জন্য আবেদন করতে আমন্ত্রণ জানানো হয়েছে।"
 
 #: jobsapp/views/employer.py:394
 msgid "Invitation sent."
 msgstr "আমন্ত্রণ পাঠানো হয়েছে।"
 
 #: jobsapp/views/employer.py:412
-#, fuzzy
-#| msgid "This job is now filled"
 msgid "The job is marked as filled."
-msgstr "এই চাকরিটি এখন পূরণ করা হয়েছে"
+msgstr "চাকরিটি পূরণকৃত হিসেবে চিহ্নিত করা হয়েছে।"
 
 #: jobsapp/views/employer.py:423
 msgid "Job reopened (no longer marked filled)."
-msgstr ""
+msgstr "চাকরিটি পুনরায় খোলা হয়েছে (পূরণকৃত হিসেবে চিহ্নিত নয়)।"
 
 #: jobsapp/views/employer.py:438
 msgid "Job closed."
@@ -784,10 +737,9 @@ msgid "Invalid response"
 msgstr "অবৈধ উত্তর"
 
 #: jobsapp/views/employer.py:600
-#, fuzzy, python-format
-#| msgid "Message about %(title)s"
+#, python-format
 msgid "Message about %(title)s"
-msgstr "প্রার্থীর উদ্দেশে বার্তা"
+msgstr "%(title)s সম্পর্কে বার্তা"
 
 #: jobsapp/views/employer.py:604
 msgid "Message sent to the candidate inside Sondhan."
@@ -795,19 +747,15 @@ msgstr "প্রার্থীর উদ্দেশে বার্তা"
 
 #: jobsapp/views/home.py:268
 msgid "Please fix the errors below and try again."
-msgstr ""
+msgstr "নিচের ত্রুটিগুলো ঠিক করে আবার চেষ্টা করুন।"
 
 #: jobsapp/views/home.py:277
-#, fuzzy
-#| msgid "View all applicants for this job"
 msgid "You already applied for this job."
-msgstr "এই চাকরির সব আবেদনকারী দেখুন"
+msgstr "আপনি ইতিমধ্যে এই চাকরিতে আবেদন করেছেন।"
 
 #: jobsapp/views/home.py:285
-#, fuzzy
-#| msgid "View all applicants for this job"
 msgid "Successfully applied for the job!"
-msgstr "এই চাকরির সব আবেদনকারী দেখুন"
+msgstr "চাকরিতে সফলভাবে আবেদন করা হয়েছে!"
 
 #: jobsapp/views/home.py:296
 msgid "Sign in to save jobs."
@@ -818,10 +766,8 @@ msgid "Only job seekers can save jobs."
 msgstr "শুধু চাকরিপ্রার্থীরা চাকরি সংরক্ষণ করতে পারবেন।"
 
 #: jobsapp/views/home.py:301
-#, fuzzy
-#| msgid "Your application was not selected"
 msgid "No job was selected."
-msgstr "আপনার আবেদন নির্বাচিত হয়নি"
+msgstr "কোনো চাকরি নির্বাচন করা হয়নি।"
 
 #: jobsapp/views/home.py:307
 msgid "Job removed from your favorite list."
@@ -835,14 +781,18 @@ msgstr "চাকরিটি আপনার পছন্দের তালি
 msgid "Too many messages. Please wait a while and try again."
 msgstr "অনেক বেশি বার্তা পাঠানো হয়েছে। কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।"
 
+#: jobsapp/views/home.py:357
+#, python-format
+msgid "%(subject)s: from %(name)s"
+msgstr "%(subject)s: প্রেরক %(name)s"
+
 #: jobsapp/views/home.py:362
 msgid "Thanks, your message was sent."
 msgstr "ধন্যবাদ, আপনার রিপোর্ট রেকর্ড করা হয়েছে।"
 
 #: jobsapp/views/home.py:364
-msgid ""
-"Your message could not be sent right now. Email support@sondhan.test instead."
-msgstr ""
+msgid "Your message could not be sent right now. Email support@sondhan.test instead."
+msgstr "এই মুহূর্তে আপনার বার্তা পাঠানো যায়নি। অনুগ্রহ করে support@sondhan.test ঠিকানায় ইমেইল করুন।"
 
 #: resume_cv/views.py:60
 msgid "Choose an available template and give your resume a name."
@@ -869,14 +819,12 @@ msgid "Default resume updated."
 msgstr "ডিফল্ট রিজিউমি আপডেট হয়েছে।"
 
 #: templates/404.html:3 templates/404.html:6
-#, fuzzy
-#| msgid "Was not you?"
 msgid "Page not found"
-msgstr "আপনি ছিলেন না?"
+msgstr "পৃষ্ঠাটি পাওয়া যায়নি"
 
 #: templates/404.html:7
 msgid "The page you are looking for does not exist or is no longer available."
-msgstr ""
+msgstr "আপনি যে পৃষ্ঠাটি খুঁজছেন তা নেই অথবা আর উপলব্ধ নয়।"
 
 #: templates/404.html:8 templates/500.html:8
 #: templates/registration/password_change_done.html:17
@@ -895,46 +843,31 @@ msgstr "কিছু ভুল হয়েছে"
 
 #: templates/500.html:7
 msgid "An unexpected error occurred. Please try again in a moment."
-msgstr ""
+msgstr "একটি অপ্রত্যাশিত ত্রুটি হয়েছে। অনুগ্রহ করে একটু পরে আবার চেষ্টা করুন।"
 
 #: templates/about_us.html:4 templates/base.html:255
 msgid "About us"
 msgstr "আমাদের সম্পর্কে"
 
 #: templates/about_us.html:15
-#, fuzzy
-#| msgid "Sondhan"
 msgid "About Sondhan"
-msgstr "সন্ধান"
+msgstr "সন্ধান সম্পর্কে"
 
 #: templates/about_us.html:16
-msgid ""
-"Skill-first hiring: Sondhan helps candidates find roles that match their "
-"skills and helps employers hire with less friction."
-msgstr ""
-"দক্ষতাভিত্তিক নিয়োগ: Sondhan প্রার্থীদের তাদের দক্ষতার সঙ্গে মেলে এমন পদ খুঁজতে "
-"সাহায্য করে এবং নিয়োগকর্তাদের কম ঝামেলায় নিয়োগ করতে সাহায্য করে।"
+msgid "Skill-first hiring: Sondhan helps candidates find roles that match their skills and helps employers hire with less friction."
+msgstr "দক্ষতাভিত্তিক নিয়োগ: Sondhan প্রার্থীদের তাদের দক্ষতার সঙ্গে মেলে এমন পদ খুঁজতে সাহায্য করে এবং নিয়োগকর্তাদের কম ঝামেলায় নিয়োগ করতে সাহায্য করে।"
 
 #: templates/about_us.html:20
 msgid "Who we are"
 msgstr "আমরা কারা"
 
 #: templates/about_us.html:21
-msgid ""
-"Sondhan is a job portal built around one idea: the skills a person has "
-"should matter more than the format of their CV. Employers describe the "
-"skills a role needs, candidates keep those skills on one profile, and both "
-"sides can see how well they fit before anyone writes a cover letter."
-msgstr ""
-"Sondhan একটি চাকরির পোর্টাল যা একটি ধারণার উপর গড়া: একটি মানুষের দক্ষতা তার CV-"
-"এর ফরম্যাটের চেয়ে বেশি গুরুত্বপূর্ণ হওয়া উচিত। নিয়োগকর্তারা একটি পদের জন্য প্রয়োজনীয় "
-"দক্ষতা বর্ণনা করেন, প্রার্থীরা সেই দক্ষতাগুলো একটি প্রোফাইলে রাখেন, এবং কেউ কভার "
-"লেটার লেখার আগেই উভয় পক্ষ দেখতে পারেন কতটা মানানসই হচ্ছে।"
+msgid "Sondhan is a job portal built around one idea: the skills a person has should matter more than the format of their CV. Employers describe the skills a role needs, candidates keep those skills on one profile, and both sides can see how well they fit before anyone writes a cover letter."
+msgstr "Sondhan একটি চাকরির পোর্টাল যা একটি ধারণার উপর গড়া: একটি মানুষের দক্ষতা তার CV-এর ফরম্যাটের চেয়ে বেশি গুরুত্বপূর্ণ হওয়া উচিত। নিয়োগকর্তারা একটি পদের জন্য প্রয়োজনীয় দক্ষতা বর্ণনা করেন, প্রার্থীরা সেই দক্ষতাগুলো একটি প্রোফাইলে রাখেন, এবং কেউ কভার লেটার লেখার আগেই উভয় পক্ষ দেখতে পারেন কতটা মানানসই হচ্ছে।"
 
 #: templates/about_us.html:22
 #, python-format
-msgid ""
-"Today there are %(jobs)s open jobs from %(companies)s companies on Sondhan."
+msgid "Today there are %(jobs)s open jobs from %(companies)s companies on Sondhan."
 msgstr "আজ Sondhan-এ %(companies)sটি কোম্পানির %(jobs)sটি খোলা চাকরি আছে।"
 
 #: templates/about_us.html:26
@@ -942,126 +875,68 @@ msgid "Our mission"
 msgstr "আমাদের লক্ষ্য"
 
 #: templates/about_us.html:27
-msgid ""
-"We connect people with clear job opportunities and give employers a "
-"straightforward way to post openings, review applicants, and keep hiring "
-"organized."
-msgstr ""
-"আমরা মানুষকে স্পষ্ট চাকরির সুযোগের সঙ্গে যুক্ত করি এবং নিয়োগকর্তাদের পদ পোস্ট করা, "
-"আবেদনকারী পর্যালোচনা করা ও নিয়োগ গোছানো রাখার সহজ উপায় দিই।"
+msgid "We connect people with clear job opportunities and give employers a straightforward way to post openings, review applicants, and keep hiring organized."
+msgstr "আমরা মানুষকে স্পষ্ট চাকরির সুযোগের সঙ্গে যুক্ত করি এবং নিয়োগকর্তাদের পদ পোস্ট করা, আবেদনকারী পর্যালোচনা করা ও নিয়োগ গোছানো রাখার সহজ উপায় দিই।"
 
 #: templates/about_us.html:31
 msgid "What candidates get"
 msgstr "প্রার্থীরা যা পান"
 
 #: templates/about_us.html:33
-#, fuzzy
-#| msgid ""
-#| "Search jobs by title or location, apply online and follow the status of "
-#| "your application."
-msgid ""
-"Search jobs by title, keyword, company, location and skills, then apply in a "
-"few steps."
-msgstr ""
-"পদের নাম বা স্থান দিয়ে চাকরি খুঁজুন, অনলাইনে আবেদন করুন এবং আবেদনের অবস্থা দেখুন।"
+msgid "Search jobs by title, keyword, company, location and skills, then apply in a few steps."
+msgstr "পদের নাম, কীওয়ার্ড, কোম্পানি, অবস্থান ও দক্ষতা অনুযায়ী চাকরি খুঁজুন, তারপর কয়েকটি ধাপে আবেদন করুন।"
 
 #: templates/about_us.html:34
-msgid ""
-"A match percentage on job cards and job pages, so you can see which skills "
-"you already have and which are missing."
-msgstr ""
-"চাকরির কার্ড ও পৃষ্ঠায় একটি মিলের শতাংশ, যাতে আপনি দেখতে পারেন কোন দক্ষতা আপনার "
-"ইতিমধ্যে আছে এবং কোনটি নেই।"
+msgid "A match percentage on job cards and job pages, so you can see which skills you already have and which are missing."
+msgstr "চাকরির কার্ড ও পৃষ্ঠায় একটি মিলের শতাংশ, যাতে আপনি দেখতে পারেন কোন দক্ষতা আপনার ইতিমধ্যে আছে এবং কোনটি নেই।"
 
 #: templates/about_us.html:35
-#, fuzzy
-#| msgid ""
-#| "Add your skills to your profile one time and they are used for every "
-#| "application you send."
-msgid ""
-"One profile with your skills, phone, summary, experience and education, "
-"reused for every application."
-msgstr "প্রোফাইলে একবার দক্ষতা যোগ করুন, প্রতিটি আবেদনে সেগুলো ব্যবহার হবে।"
+msgid "One profile with your skills, phone, summary, experience and education, reused for every application."
+msgstr "আপনার দক্ষতা, ফোন, সারসংক্ষেপ, অভিজ্ঞতা ও শিক্ষাগত যোগ্যতা নিয়ে একটি প্রোফাইল, যা প্রতিটি আবেদনে ব্যবহার হবে।"
 
 #: templates/about_us.html:36
-msgid ""
-"Status updates by email and in your applications list, from pending through "
-"shortlisted, interview and offer."
-msgstr ""
-"ইমেইলে এবং আপনার আবেদনের তালিকায় অবস্থার আপডেট, অপেক্ষমাণ থেকে সংক্ষিপ্ত তালিকা, "
-"সাক্ষাৎকার ও প্রস্তাব পর্যন্ত।"
+msgid "Status updates by email and in your applications list, from pending through shortlisted, interview and offer."
+msgstr "ইমেইলে এবং আপনার আবেদনের তালিকায় অবস্থার আপডেট, অপেক্ষমাণ থেকে সংক্ষিপ্ত তালিকা, সাক্ষাৎকার ও প্রস্তাব পর্যন্ত।"
 
 #: templates/about_us.html:41
-#, fuzzy
-#| msgid "For employers"
 msgid "What employers get"
-msgstr "নিয়োগকর্তাদের জন্য"
+msgstr "নিয়োগকর্তারা যা পান"
 
 #: templates/about_us.html:43
-msgid ""
-"Post jobs, manage company profiles, and track applicants as an employer."
-msgstr ""
-"একজন নিয়োগকর্তা হিসেবে চাকরি পোস্ট করুন, কোম্পানির প্রোফাইল পরিচালনা করুন এবং "
-"আবেদনকারীদের ট্র্যাক করুন।"
+msgid "Post jobs, manage company profiles, and track applicants as an employer."
+msgstr "একজন নিয়োগকর্তা হিসেবে চাকরি পোস্ট করুন, কোম্পানির প্রোফাইল পরিচালনা করুন এবং আবেদনকারীদের ট্র্যাক করুন।"
 
 #: templates/about_us.html:44
-msgid ""
-"Applicants ranked by skill match, with their cover note, resume and phone "
-"number on the applicant page."
-msgstr ""
-"দক্ষতার মিল অনুযায়ী সাজানো আবেদনকারীরা, আবেদনকারীর পৃষ্ঠায় তাদের কভার নোট, "
-"রিজিউমি ও ফোন নম্বরসহ।"
+msgid "Applicants ranked by skill match, with their cover note, resume and phone number on the applicant page."
+msgstr "দক্ষতার মিল অনুযায়ী সাজানো আবেদনকারীরা, আবেদনকারীর পৃষ্ঠায় তাদের কভার নোট, রিজিউমি ও ফোন নম্বরসহ।"
 
 #: templates/about_us.html:45
-msgid ""
-"Simple hiring stages, internal notes kept separate from the message sent to "
-"the candidate, and bulk actions for larger rounds."
-msgstr ""
-"সহজ নিয়োগের ধাপসমূহ, প্রার্থীকে পাঠানো বার্তা থেকে আলাদা রাখা অভ্যন্তরীণ নোট, এবং "
-"বড় রাউন্ডের জন্য একসাথে অনেক কাজ।"
+msgid "Simple hiring stages, internal notes kept separate from the message sent to the candidate, and bulk actions for larger rounds."
+msgstr "সহজ নিয়োগের ধাপসমূহ, প্রার্থীকে পাঠানো বার্তা থেকে আলাদা রাখা অভ্যন্তরীণ নোট, এবং বড় রাউন্ডের জন্য একসাথে অনেক কাজ।"
 
 #: templates/about_us.html:50
-#, fuzzy
-#| msgid "Skill match"
 msgid "How skill matching works"
-msgstr "দক্ষতার মিল"
+msgstr "দক্ষতার মিল কীভাবে কাজ করে"
 
 #: templates/about_us.html:51
-msgid ""
-"An employer lists the skills a job needs as tags. Your profile skills are "
-"compared with those tags, ignoring case and common aliases such as JS for "
-"JavaScript, to produce a match percentage plus the matched and missing "
-"skills. The score is an honest, simple overlap: it helps both sides triage, "
-"and the employer still reads the full application before deciding."
-msgstr ""
-"একজন নিয়োগকর্তা একটি চাকরির জন্য প্রয়োজনীয় দক্ষতাগুলো ট্যাগ হিসেবে তালিকাভুক্ত করেন। "
-"আপনার প্রোফাইলের দক্ষতা সেই ট্যাগগুলোর সঙ্গে তুলনা করা হয়, বড়-ছোট হাতের পার্থক্য এবং "
-"JavaScript-এর জন্য JS-এর মতো সাধারণ বিকল্প নাম উপেক্ষা করে, একটি মিলের শতাংশসহ "
-"মিলেছে ও ঘাটতি থাকা দক্ষতাগুলো দেখানো হয়। এই স্কোর একটি সৎ, সহজ মিল: এটি উভয় "
-"পক্ষকে যাচাই করতে সাহায্য করে, এবং নিয়োগকর্তা সিদ্ধান্তের আগে পুরো আবেদনটি পড়েন।"
+msgid "An employer lists the skills a job needs as tags. Your profile skills are compared with those tags, ignoring case and common aliases such as JS for JavaScript, to produce a match percentage plus the matched and missing skills. The score is an honest, simple overlap: it helps both sides triage, and the employer still reads the full application before deciding."
+msgstr "একজন নিয়োগকর্তা একটি চাকরির জন্য প্রয়োজনীয় দক্ষতাগুলো ট্যাগ হিসেবে তালিকাভুক্ত করেন। আপনার প্রোফাইলের দক্ষতা সেই ট্যাগগুলোর সঙ্গে তুলনা করা হয়, বড়-ছোট হাতের পার্থক্য এবং JavaScript-এর জন্য JS-এর মতো সাধারণ বিকল্প নাম উপেক্ষা করে, একটি মিলের শতাংশসহ মিলেছে ও ঘাটতি থাকা দক্ষতাগুলো দেখানো হয়। এই স্কোর একটি সৎ, সহজ মিল: এটি উভয় পক্ষকে যাচাই করতে সাহায্য করে, এবং নিয়োগকর্তা সিদ্ধান্তের আগে পুরো আবেদনটি পড়েন।"
 
 #: templates/about_us.html:55
 msgid "What you can do here"
 msgstr "এখানে আপনি যা করতে পারেন"
 
 #: templates/about_us.html:57
-#, fuzzy
-#| msgid ""
-#| "Search jobs by title or location, apply online and follow the status of "
-#| "your application."
 msgid "Search jobs by title and location, then apply in a few steps."
-msgstr ""
-"পদের নাম বা স্থান দিয়ে চাকরি খুঁজুন, অনলাইনে আবেদন করুন এবং আবেদনের অবস্থা দেখুন।"
+msgstr "পদের নাম ও অবস্থান দিয়ে চাকরি খুঁজুন, তারপর কয়েকটি ধাপে আবেদন করুন।"
 
 #: templates/about_us.html:58
 msgid "Build and export a resume with the resume templates."
 msgstr "রিজিউমি টেমপ্লেট দিয়ে একটি রিজিউমি তৈরি ও এক্সপোর্ট করুন।"
 
 #: templates/about_us.html:59
-#, fuzzy
-#| msgid "Track every application from your dashboard."
 msgid "Save favorites and follow application status from your dashboard."
-msgstr "ড্যাশবোর্ড থেকে প্রতিটি আবেদনের অবস্থা দেখুন।"
+msgstr "পছন্দের চাকরি সংরক্ষণ করুন এবং ড্যাশবোর্ড থেকে আবেদনের অবস্থা দেখুন।"
 
 #: templates/about_us.html:64
 msgid "Ready to explore open roles or start hiring?"
@@ -1069,39 +944,33 @@ msgstr "খোলা পদগুলো দেখতে বা নিয়ো�
 
 #: templates/accounts/account-settings.html:3
 #: templates/accounts/account-settings.html:6
-#, fuzzy
-#| msgid "Account email"
 msgid "Account settings"
-msgstr "অ্যাকাউন্টের ইমেইল"
+msgstr "অ্যাকাউন্ট সেটিংস"
 
 #: templates/accounts/account-settings.html:7
 #, python-format
 msgid "Signed in as %(email)s."
-msgstr ""
+msgstr "%(email)s হিসেবে সাইন ইন করা আছে।"
 
 #: templates/accounts/account-settings.html:8
 msgid "Email verified."
-msgstr ""
+msgstr "ইমেইল যাচাইকৃত।"
 
 #: templates/accounts/account-settings.html:8
 msgid "Email not verified yet."
-msgstr ""
+msgstr "ইমেইল এখনও যাচাই করা হয়নি।"
 
 #: templates/accounts/account-settings.html:9
 msgid "Resend verification email"
 msgstr "যাচাইকরণ ইমেইল আবার পাঠান"
 
 #: templates/accounts/account-settings.html:10
-#, fuzzy
-#| msgid "Check your email"
 msgid "Change email"
-msgstr "আপনার ইমেইল দেখুন"
+msgstr "ইমেইল পরিবর্তন করুন"
 
 #: templates/accounts/account-settings.html:11
-msgid ""
-"We send a confirmation link to the new address. Your current email stays "
-"active until you confirm."
-msgstr ""
+msgid "We send a confirmation link to the new address. Your current email stays active until you confirm."
+msgstr "আমরা নতুন ঠিকানায় একটি নিশ্চিতকরণ লিংক পাঠাব। নিশ্চিত না করা পর্যন্ত আপনার বর্তমান ইমেইল সক্রিয় থাকবে।"
 
 #: templates/accounts/account-settings.html:13
 msgid "New email"
@@ -1117,14 +986,12 @@ msgid "Delete account"
 msgstr "অ্যাকাউন্ট মুছুন"
 
 #: templates/accounts/account-settings.html:17
-msgid ""
-"Deleting your account also deletes your profile, applications, saved jobs "
-"and resumes. This cannot be undone. Type DELETE to confirm."
-msgstr ""
+msgid "Deleting your account also deletes your profile, applications, saved jobs and resumes. This cannot be undone. Type DELETE to confirm."
+msgstr "আপনার অ্যাকাউন্ট মুছে ফেললে প্রোফাইল, আবেদন, সংরক্ষিত চাকরি ও রেজুমেও মুছে যাবে। এটি আর ফিরিয়ে আনা যাবে না। নিশ্চিত করতে DELETE লিখুন।"
 
 #: templates/accounts/account-settings.html:19
 msgid "Type DELETE"
-msgstr ""
+msgstr "DELETE লিখুন"
 
 #: templates/accounts/login.html:16 templates/accounts/register.html:121
 #: templates/base.html:275
@@ -1141,10 +1008,8 @@ msgstr "স্বাগতম। চালিয়ে যেতে আপনা
 #: templates/registration/password_change_form.html:65
 #: templates/registration/password_reset_confirm.html:36
 #: templates/registration/password_reset_confirm.html:73
-#, fuzzy
-#| msgid "Set new password"
 msgid "Show password"
-msgstr "নতুন পাসওয়ার্ড সেট করুন"
+msgstr "পাসওয়ার্ড দেখুন"
 
 #: templates/accounts/login.html:59
 #: templates/registration/password_reset_complete.html:17
@@ -1162,46 +1027,37 @@ msgstr "নতুন?"
 
 #: templates/accounts/login.html:66
 msgid "Register as candidate"
-msgstr ""
+msgstr "প্রার্থী হিসেবে নিবন্ধন করুন"
 
 #: templates/accounts/login.html:66
-#: venv/lib/python3.12/site-packages/django/utils/text.py:299
 msgid "or"
-msgstr ""
+msgstr "অথবা"
 
 #: templates/accounts/login.html:66
-#, fuzzy
-#| msgid "For employers"
 msgid "Register as employer"
-msgstr "নিয়োগকর্তাদের জন্য"
+msgstr "নিয়োগকর্তা হিসেবে নিবন্ধন করুন"
 
 #: templates/accounts/login.html:85 templates/accounts/register.html:147
 #: templates/registration/password_change_form.html:65
 #: templates/registration/password_reset_confirm.html:73
-#, fuzzy
-#| msgid "Change password"
 msgid "Hide password"
-msgstr "পাসওয়ার্ড পরিবর্তন করুন"
+msgstr "পাসওয়ার্ড লুকান"
 
 #: templates/accounts/onboarding.html:3 templates/accounts/onboarding.html:6
-#, fuzzy
-#| msgid "List your skills on your profile."
 msgid "Set up your profile"
-msgstr "প্রোফাইলে আপনার দক্ষতা লিখুন।"
+msgstr "আপনার প্রোফাইল সাজান"
 
 #: templates/accounts/onboarding.html:7
 msgid "Three quick steps so employers can match your skills."
-msgstr ""
+msgstr "তিনটি সহজ ধাপ, যাতে নিয়োগকর্তারা আপনার দক্ষতার সাথে মেলাতে পারেন।"
 
 #: templates/accounts/onboarding.html:10
-#, fuzzy
-#| msgid "your skills"
 msgid "Step 1: Your skills"
-msgstr "আপনার দক্ষতার সাথে মানানসই চাকরি"
+msgstr "ধাপ ১: আপনার দক্ষতা"
 
 #: templates/accounts/onboarding.html:12
 msgid "python, django, sql"
-msgstr ""
+msgstr "python, django, sql"
 
 #: templates/accounts/onboarding.html:13
 #: templates/jobs/employer/applied-applicant-view.html:84
@@ -1227,7 +1083,7 @@ msgstr "রিজিউমি তৈরি করুন"
 
 #: templates/accounts/onboarding.html:18
 msgid "or upload a PDF when you apply."
-msgstr ""
+msgstr "অথবা আবেদন করার সময় একটি PDF আপলোড করুন।"
 
 #: templates/accounts/onboarding.html:19
 msgid "Step 3: Job preferences"
@@ -1235,19 +1091,19 @@ msgstr "ধাপ ৩: চাকরির পছন্দ"
 
 #: templates/accounts/onboarding.html:20
 msgid "Preferred location"
-msgstr ""
+msgstr "পছন্দের অবস্থান"
 
 #: templates/accounts/onboarding.html:22
 msgid "Preferred type"
-msgstr ""
+msgstr "পছন্দের ধরন"
 
 #: templates/accounts/onboarding.html:24 templates/accounts/onboarding.html:28
 msgid "Any"
-msgstr ""
+msgstr "যেকোনো"
 
 #: templates/accounts/onboarding.html:26
 msgid "Preferred workplace"
-msgstr ""
+msgstr "পছন্দের কর্মস্থল"
 
 #: templates/accounts/onboarding.html:30
 msgid "Save and continue"
@@ -1277,24 +1133,24 @@ msgstr "লিঙ্গ"
 
 #: templates/accounts/register.html:100
 msgid "At least 8 characters"
-msgstr ""
+msgstr "কমপক্ষে ৮ অক্ষর"
 
 #: templates/accounts/register.html:101
 msgid "One uppercase letter"
-msgstr ""
+msgstr "একটি বড় হাতের অক্ষর"
 
 #: templates/accounts/register.html:102
 msgid "One lowercase letter"
-msgstr ""
+msgstr "একটি ছোট হাতের অক্ষর"
 
 #: templates/accounts/register.html:103
 msgid "One number"
-msgstr ""
+msgstr "একটি সংখ্যা"
 
 #: templates/accounts/register.html:104
 #, python-format
 msgid "One symbol (!@#$%% etc.)"
-msgstr ""
+msgstr "একটি বিশেষ চিহ্ন (!@#$%% ইত্যাদি)"
 
 #: templates/accounts/register.html:115 templates/base.html:263
 #: templates/base.html:274 templates/home.html:275
@@ -1303,7 +1159,7 @@ msgstr "অ্যাকাউন্ট তৈরি করুন"
 
 #: templates/accounts/register.html:120
 msgid "Already registered?"
-msgstr ""
+msgstr "ইতিমধ্যে নিবন্ধিত?"
 
 #: templates/base.html:10 templates/base.html:246 templates/base.html:286
 #: templates/emails/application_status.html:3
@@ -1316,16 +1172,8 @@ msgid "Sondhan"
 msgstr "সন্ধান"
 
 #: templates/base.html:15
-#, fuzzy
-#| msgid ""
-#| "Skill-first hiring. Employers post openings and review applicants; job "
-#| "seekers search and apply."
-msgid ""
-"Sondhan: skill-first hiring. Employers post jobs and review applicants, job "
-"seekers search and apply."
-msgstr ""
-"দক্ষতাভিত্তিক নিয়োগ। নিয়োগকর্তারা চাকরি দেন ও আবেদনকারী যাচাই করেন; "
-"চাকরিপ্রার্থীরা খোঁজেন ও আবেদন করেন।"
+msgid "Sondhan: skill-first hiring. Employers post jobs and review applicants, job seekers search and apply."
+msgstr "সন্ধান: দক্ষতাভিত্তিক নিয়োগ। নিয়োগকর্তারা চাকরি প্রকাশ করেন ও আবেদনকারী যাচাই করেন, আর চাকরিপ্রার্থীরা খোঁজেন ও আবেদন করেন।"
 
 #: templates/base.html:47
 msgid "Main menu"
@@ -1416,12 +1264,8 @@ msgid "Close"
 msgstr "বন্ধ করুন"
 
 #: templates/base.html:248
-msgid ""
-"Skill-first hiring. Employers post openings and review applicants; job "
-"seekers search and apply."
-msgstr ""
-"দক্ষতাভিত্তিক নিয়োগ। নিয়োগকর্তারা চাকরি দেন ও আবেদনকারী যাচাই করেন; "
-"চাকরিপ্রার্থীরা খোঁজেন ও আবেদন করেন।"
+msgid "Skill-first hiring. Employers post openings and review applicants; job seekers search and apply."
+msgstr "দক্ষতাভিত্তিক নিয়োগ। নিয়োগকর্তারা চাকরি দেন ও আবেদনকারী যাচাই করেন; চাকরিপ্রার্থীরা খোঁজেন ও আবেদন করেন।"
 
 #: templates/base.html:250 templates/base.html:251
 msgid "Explore"
@@ -1438,21 +1282,15 @@ msgid "Contact"
 msgstr "যোগাযোগ"
 
 #: templates/base.html:260 templates/base.html:261
-#, fuzzy
-#| msgid "See our job offers"
 msgid "For job seekers"
 msgstr "চাকরিপ্রার্থীদের জন্য"
 
 #: templates/base.html:266 templates/jobs/employee/my-applications.html:5
 #: templates/jobs/employee/my-applications.html:18
-#, fuzzy
-#| msgid "My Applications"
 msgid "My applications"
 msgstr "আমার আবেদনসমূহ"
 
 #: templates/base.html:267
-#, fuzzy
-#| msgid "Save job"
 msgid "Saved jobs"
 msgstr "সংরক্ষিত চাকরি"
 
@@ -1470,13 +1308,11 @@ msgstr "যোগাযোগ করুন"
 
 #: templates/contact.html:10
 msgid "Write to us and we will reply to your email address."
-msgstr ""
+msgstr "আমাদের লিখুন, আমরা আপনার ইমেইল ঠিকানায় উত্তর দেব।"
 
 #: templates/contact.html:29
-#, fuzzy
-#| msgid "Send reset link"
 msgid "Send message"
-msgstr "রিসেট লিংক পাঠান"
+msgstr "বার্তা পাঠান"
 
 #: templates/contact.html:31
 msgid "Or email"
@@ -1521,34 +1357,18 @@ msgstr "হ্যালো %(name)s,"
 
 #: templates/emails/application_status.html:14
 #, python-format
-msgid ""
-"Good news. Your application for <span style=\"font-weight:600;color:#14231C;"
-"\">%(title)s</span> at %(company)s was accepted. The employer will contact "
-"you about the next steps."
-msgstr ""
-"সুখবর। <span style=\"font-weight:600;color:#14231C;\">%(title)s</span>, "
-"%(company)s-এ আপনার আবেদন গৃহীত হয়েছে। পরবর্তী ধাপ সম্পর্কে নিয়োগকর্তা আপনার সঙ্গে "
-"যোগাযোগ করবেন।"
+msgid "Good news. Your application for <span style=\"font-weight:600;color:#14231C;\">%(title)s</span> at %(company)s was accepted. The employer will contact you about the next steps."
+msgstr "সুখবর। <span style=\"font-weight:600;color:#14231C;\">%(title)s</span>, %(company)s-এ আপনার আবেদন গৃহীত হয়েছে। পরবর্তী ধাপ সম্পর্কে নিয়োগকর্তা আপনার সঙ্গে যোগাযোগ করবেন।"
 
 #: templates/emails/application_status.html:18
 #, python-format
-msgid ""
-"Thank you for applying for <span style=\"font-weight:600;color:#14231C;"
-"\">%(title)s</span> at %(company)s. The employer has decided not to move "
-"forward with your application this time."
-msgstr ""
-"<span style=\"font-weight:600;color:#14231C;\">%(title)s</span> পদের জন্য "
-"%(company)s-এ আবেদন করার জন্য ধন্যবাদ। নিয়োগকর্তা এইবার আপনার আবেদন এগিয়ে "
-"নেওয়ার সিদ্ধান্ত নেননি।"
+msgid "Thank you for applying for <span style=\"font-weight:600;color:#14231C;\">%(title)s</span> at %(company)s. The employer has decided not to move forward with your application this time."
+msgstr "<span style=\"font-weight:600;color:#14231C;\">%(title)s</span> পদের জন্য %(company)s-এ আবেদন করার জন্য ধন্যবাদ। নিয়োগকর্তা এইবার আপনার আবেদন এগিয়ে নেওয়ার সিদ্ধান্ত নেননি।"
 
 #: templates/emails/application_status.html:22
 #, python-format
-msgid ""
-"The status of your application for <span style=\"font-weight:600;color:"
-"#14231C;\">%(title)s</span> at %(company)s is now %(status)s."
-msgstr ""
-"<span style=\"font-weight:600;color:#14231C;\">%(title)s</span>, %(company)s-"
-"এ আপনার আবেদনের অবস্থা এখন %(status)s।"
+msgid "The status of your application for <span style=\"font-weight:600;color:#14231C;\">%(title)s</span> at %(company)s is now %(status)s."
+msgstr "<span style=\"font-weight:600;color:#14231C;\">%(title)s</span>, %(company)s-এ আপনার আবেদনের অবস্থা এখন %(status)s।"
 
 #: templates/emails/application_status.html:27
 #: templates/emails/application_submitted.html:17
@@ -1587,12 +1407,8 @@ msgid "View my applications"
 msgstr "আমার আবেদনসমূহ দেখুন"
 
 #: templates/emails/application_status.html:56
-msgid ""
-"You are receiving this because you applied on Sondhan. This is an automated "
-"message, please do not reply."
-msgstr ""
-"আপনি Sondhan-এ আবেদন করেছিলেন বলে এই ইমেইলটি পাচ্ছেন। এটি একটি স্বয়ংক্রিয় "
-"বার্তা, অনুগ্রহ করে উত্তর দেবেন না।"
+msgid "You are receiving this because you applied on Sondhan. This is an automated message, please do not reply."
+msgstr "আপনি Sondhan-এ আবেদন করেছিলেন বলে এই ইমেইলটি পাচ্ছেন। এটি একটি স্বয়ংক্রিয় বার্তা, অনুগ্রহ করে উত্তর দেবেন না।"
 
 #: templates/emails/application_submitted.html:3
 #: templates/emails/application_submitted.html:7
@@ -1610,13 +1426,8 @@ msgstr "আবেদন"
 
 #: templates/emails/application_submitted.html:13
 #, python-format
-msgid ""
-"Your application for <span style=\"font-weight:600;color:#14231C;"
-"\">%(title)s</span> at %(company)s has been submitted. The employer can now "
-"review it."
-msgstr ""
-"<span style=\"font-weight:600;color:#14231C;\">%(title)s</span>, %(company)s-"
-"এ আপনার আবেদন জমা দেওয়া হয়েছে। নিয়োগকর্তা এখন এটি দেখতে পারবেন।"
+msgid "Your application for <span style=\"font-weight:600;color:#14231C;\">%(title)s</span> at %(company)s has been submitted. The employer can now review it."
+msgstr "<span style=\"font-weight:600;color:#14231C;\">%(title)s</span>, %(company)s-এ আপনার আবেদন জমা দেওয়া হয়েছে। নিয়োগকর্তা এখন এটি দেখতে পারবেন।"
 
 #: templates/emails/application_submitted.html:27
 #, python-format
@@ -1669,13 +1480,8 @@ msgstr "শেষ তারিখের স্মরণ"
 
 #: templates/emails/deadline_reminder.html:13
 #, python-format
-msgid ""
-"Applications for <span style=\"font-weight:600;color:#14231C;\">%(title)s</"
-"span> at %(company)s close soon. If you are interested, apply before the "
-"deadline."
-msgstr ""
-"<span style=\"font-weight:600;color:#14231C;\">%(title)s</span>, %(company)s-"
-"এর এই পদের আবেদন শীঘ্রই বন্ধ হবে। আগ্রহী হলে শেষ তারিখের আগেই আবেদন করুন।"
+msgid "Applications for <span style=\"font-weight:600;color:#14231C;\">%(title)s</span> at %(company)s close soon. If you are interested, apply before the deadline."
+msgstr "<span style=\"font-weight:600;color:#14231C;\">%(title)s</span>, %(company)s-এর এই পদের আবেদন শীঘ্রই বন্ধ হবে। আগ্রহী হলে শেষ তারিখের আগেই আবেদন করুন।"
 
 #: templates/emails/deadline_reminder.html:25 templates/jobs/details.html:44
 #: templates/jobs/employer/dashboard.html:101
@@ -1708,15 +1514,8 @@ msgstr "%(title)s পদটি পূরণ করা হয়েছে।"
 
 #: templates/emails/job_filled.html:13
 #, python-format
-msgid ""
-"The employer has filled the <span style=\"font-weight:600;color:#14231C;"
-"\">%(title)s</span> position at %(company)s, so this job is now closed to "
-"new applications. Thank you for applying. Your other applications are not "
-"affected."
-msgstr ""
-"নিয়োগকর্তা <span style=\"font-weight:600;color:#14231C;\">%(title)s</span>, "
-"%(company)s পদটি পূরণ করেছেন, তাই এই চাকরিতে নতুন আবেদন বন্ধ। আবেদন করার জন্য "
-"ধন্যবাদ। আপনার অন্যান্য আবেদনে কোনো প্রভাব পড়বে না।"
+msgid "The employer has filled the <span style=\"font-weight:600;color:#14231C;\">%(title)s</span> position at %(company)s, so this job is now closed to new applications. Thank you for applying. Your other applications are not affected."
+msgstr "নিয়োগকর্তা <span style=\"font-weight:600;color:#14231C;\">%(title)s</span>, %(company)s পদটি পূরণ করেছেন, তাই এই চাকরিতে নতুন আবেদন বন্ধ। আবেদন করার জন্য ধন্যবাদ। আপনার অন্যান্য আবেদনে কোনো প্রভাব পড়বে না।"
 
 #: templates/emails/job_filled.html:29
 msgid "Browse open jobs"
@@ -1734,22 +1533,13 @@ msgid "%(name)s applied for %(title)s."
 msgstr "%(name)s %(title)s পদের জন্য আবেদন করেছেন।"
 
 #: templates/emails/new_application.html:6
-#, fuzzy
-#| msgid "View my applications"
 msgid "New application"
-msgstr "আমার আবেদনসমূহ দেখুন"
+msgstr "নতুন আবেদন"
 
 #: templates/emails/new_application.html:13
 #, python-format
-msgid ""
-"<span style=\"font-weight:600;color:#14231C;\">%(person)s</span> applied for "
-"<span style=\"font-weight:600;color:#14231C;\">%(title)s</span>. Review the "
-"application and respond when you are ready. The applicant is emailed "
-"automatically."
-msgstr ""
-"<span style=\"font-weight:600;color:#14231C;\">%(person)s</span> <span "
-"style=\"font-weight:600;color:#14231C;\">%(title)s</span> পদের জন্য আবেদন "
-"করেছেন। আবেদনটি দেখে প্রস্তুত হলে উত্তর দিন। আবেদনকারী স্বয়ংক্রিয় ইমেইল পাবেন।"
+msgid "<span style=\"font-weight:600;color:#14231C;\">%(person)s</span> applied for <span style=\"font-weight:600;color:#14231C;\">%(title)s</span>. Review the application and respond when you are ready. The applicant is emailed automatically."
+msgstr "<span style=\"font-weight:600;color:#14231C;\">%(person)s</span> <span style=\"font-weight:600;color:#14231C;\">%(title)s</span> পদের জন্য আবেদন করেছেন। আবেদনটি দেখে প্রস্তুত হলে উত্তর দিন। আবেদনকারী স্বয়ংক্রিয় ইমেইল পাবেন।"
 
 #: templates/emails/new_application.html:17
 msgid "Applicant"
@@ -1784,12 +1574,8 @@ msgstr "নিরাপত্তা"
 
 #: templates/emails/password_changed.html:13
 #: templates/emails/password_changed.txt:3
-msgid ""
-"The password on your Sondhan account was just changed. If you did this, no "
-"further action is needed. Sign in with your new password from now on."
-msgstr ""
-"আপনার Sondhan অ্যাকাউন্টের পাসওয়ার্ড এখনই পরিবর্তন করা হয়েছে। আপনি এটি করে থাকলে "
-"আর কিছু করার নেই। এখন থেকে নতুন পাসওয়ার্ড দিয়ে সাইন ইন করুন।"
+msgid "The password on your Sondhan account was just changed. If you did this, no further action is needed. Sign in with your new password from now on."
+msgstr "আপনার Sondhan অ্যাকাউন্টের পাসওয়ার্ড এখনই পরিবর্তন করা হয়েছে। আপনি এটি করে থাকলে আর কিছু করার নেই। এখন থেকে নতুন পাসওয়ার্ড দিয়ে সাইন ইন করুন।"
 
 #: templates/emails/password_changed.html:17
 #: templates/emails/password_changed.txt:5
@@ -1810,12 +1596,8 @@ msgstr "আপনি ছিলেন না?"
 
 #: templates/emails/password_changed.html:28
 #: templates/emails/password_changed.txt:8
-msgid ""
-"If you did not change your password, contact us straight away at the address "
-"below and we will help you secure your account."
-msgstr ""
-"আপনি পাসওয়ার্ড পরিবর্তন না করে থাকলে নিচের ঠিকানায় এখনই আমাদের সঙ্গে যোগাযোগ "
-"করুন; আপনার অ্যাকাউন্ট নিরাপদ রাখতে আমরা সাহায্য করব।"
+msgid "If you did not change your password, contact us straight away at the address below and we will help you secure your account."
+msgstr "আপনি পাসওয়ার্ড পরিবর্তন না করে থাকলে নিচের ঠিকানায় এখনই আমাদের সঙ্গে যোগাযোগ করুন; আপনার অ্যাকাউন্ট নিরাপদ রাখতে আমরা সাহায্য করব।"
 
 #: templates/emails/password_changed.html:35
 #: templates/emails/password_changed.txt:11
@@ -1835,22 +1617,14 @@ msgstr "আপনার Sondhan অ্যাকাউন্টের জন্�
 
 #: templates/emails/password_reset.html:13
 #: templates/emails/password_reset.txt:3
-msgid ""
-"Someone requested a new password for your Sondhan account. Choose a new "
-"password below. For your security, this link can be used once only."
-msgstr ""
-"কেউ আপনার Sondhan অ্যাকাউন্টের নতুন পাসওয়ার্ড চেয়েছে। নিচে নতুন পাসওয়ার্ড বেছে "
-"নিন। নিরাপত্তার জন্য এই লিংকটি একবারই ব্যবহার করা যাবে।"
+msgid "Someone requested a new password for your Sondhan account. Choose a new password below. For your security, this link can be used once only."
+msgstr "কেউ আপনার Sondhan অ্যাকাউন্টের নতুন পাসওয়ার্ড চেয়েছে। নিচে নতুন পাসওয়ার্ড বেছে নিন। নিরাপত্তার জন্য এই লিংকটি একবারই ব্যবহার করা যাবে।"
 
 #: templates/emails/password_reset.html:23
 #: templates/emails/password_reset.txt:10
 #, python-format
-msgid ""
-"This link expires in %(days)s days. If you did not request a password reset, "
-"ignore this email. Your password stays the same."
-msgstr ""
-"এই লিংকটির মেয়াদ %(days)s দিন। আপনি পাসওয়ার্ড রিসেটের অনুরোধ না করে থাকলে এই "
-"ইমেইলটি উপেক্ষা করুন। আপনার পাসওয়ার্ড অপরিবর্তিত থাকবে।"
+msgid "This link expires in %(days)s days. If you did not request a password reset, ignore this email. Your password stays the same."
+msgstr "এই লিংকটির মেয়াদ %(days)s দিন। আপনি পাসওয়ার্ড রিসেটের অনুরোধ না করে থাকলে এই ইমেইলটি উপেক্ষা করুন। আপনার পাসওয়ার্ড অপরিবর্তিত থাকবে।"
 
 #: templates/emails/password_reset.html:30
 #: templates/emails/password_reset.txt:7
@@ -1882,27 +1656,17 @@ msgid "Account"
 msgstr "অ্যাকাউন্ট"
 
 #: templates/emails/verify_email.html:13
-msgid ""
-"Welcome to Sondhan. Confirm this email address to finish creating your "
-"account. Once confirmed, you can sign in any time with your email and "
-"password."
-msgstr ""
-"Sondhan-এ স্বাগতম। আপনার অ্যাকাউন্ট তৈরি শেষ করতে এই ইমেইল ঠিকানাটি নিশ্চিত করুন। "
-"নিশ্চিত হলে যেকোনো সময় ইমেইল ও পাসওয়ার্ড দিয়ে সাইন ইন করতে পারবেন।"
+msgid "Welcome to Sondhan. Confirm this email address to finish creating your account. Once confirmed, you can sign in any time with your email and password."
+msgstr "Sondhan-এ স্বাগতম। আপনার অ্যাকাউন্ট তৈরি শেষ করতে এই ইমেইল ঠিকানাটি নিশ্চিত করুন। নিশ্চিত হলে যেকোনো সময় ইমেইল ও পাসওয়ার্ড দিয়ে সাইন ইন করতে পারবেন।"
 
 #: templates/emails/verify_email.html:17
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1999
 msgid "Email address"
 msgstr "ইমেইল ঠিকানা"
 
 #: templates/emails/verify_email.html:27
 #, python-format
-msgid ""
-"This link expires in %(hours)s hours. If you did not create a Sondhan "
-"account, you can ignore this email."
-msgstr ""
-"এই লিংকটির মেয়াদ %(hours)s ঘণ্টা। আপনি Sondhan অ্যাকাউন্ট তৈরি না করে থাকলে এই "
-"ইমেইলটি উপেক্ষা করতে পারেন।"
+msgid "This link expires in %(hours)s hours. If you did not create a Sondhan account, you can ignore this email."
+msgstr "এই লিংকটির মেয়াদ %(hours)s ঘণ্টা। আপনি Sondhan অ্যাকাউন্ট তৈরি না করে থাকলে এই ইমেইলটি উপেক্ষা করতে পারেন।"
 
 #: templates/emails/verify_email.html:34
 msgid "Confirm email address"
@@ -1910,71 +1674,51 @@ msgstr "ইমেইল ঠিকানা নিশ্চিত করুন"
 
 #: templates/faq.html:10
 msgid "Frequently asked questions"
-msgstr ""
+msgstr "সচরাচর জিজ্ঞাসিত প্রশ্ন"
 
 #: templates/faq.html:11
 msgid "Quick answers about applying, posting jobs and how Sondhan works."
-msgstr ""
-"আবেদন করা, চাকরি পোস্ট করা এবং Sondhan কীভাবে কাজ করে সে সম্পর্কে দ্রুত উত্তর।"
+msgstr "আবেদন করা, চাকরি পোস্ট করা এবং Sondhan কীভাবে কাজ করে সে সম্পর্কে দ্রুত উত্তর।"
 
 #: templates/faq.html:15
-#, fuzzy
-#| msgid "View all applicants for this job"
 msgid "How do I apply for a job?"
-msgstr "এই চাকরির সব আবেদনকারী দেখুন"
+msgstr "আমি কীভাবে একটি চাকরিতে আবেদন করব?"
 
 #: templates/faq.html:16
-msgid ""
-"Create a candidate account, add your skills, then open a job and use the "
-"apply form."
-msgstr ""
+msgid "Create a candidate account, add your skills, then open a job and use the apply form."
+msgstr "একটি প্রার্থী অ্যাকাউন্ট তৈরি করুন, আপনার দক্ষতা যোগ করুন, তারপর কোনো চাকরি খুলে আবেদন ফর্ম ব্যবহার করুন।"
 
 #: templates/faq.html:20
 msgid "How does skill matching work?"
-msgstr ""
+msgstr "দক্ষতার মিল কীভাবে কাজ করে?"
 
 #: templates/faq.html:21
-#, fuzzy
-#| msgid ""
-#| "Employers list the skills a job needs. Every applicant gets a match "
-#| "score, so the best fits come first."
-msgid ""
-"Employers list the skills a job needs. Your profile skills are compared to "
-"show a match percentage."
-msgstr ""
-"নিয়োগকর্তা চাকরির জন্য প্রয়োজনীয় দক্ষতা দেন। প্রতিটি আবেদনকারী একটি মিলের স্কোর "
-"পান, তাই সবচেয়ে মানানসইরা আগে দেখা যায়।"
+msgid "Employers list the skills a job needs. Your profile skills are compared to show a match percentage."
+msgstr "নিয়োগকর্তারা চাকরির প্রয়োজনীয় দক্ষতা তালিকাভুক্ত করেন। আপনার প্রোফাইলের দক্ষতার সাথে তুলনা করে মিলের শতাংশ দেখানো হয়।"
 
 #: templates/faq.html:25
 msgid "How do I post a job?"
 msgstr "চাকরি পোস্ট করুন"
 
 #: templates/faq.html:26
-msgid ""
-"Create an employer account, add a company profile, then post the job from "
-"your dashboard."
-msgstr ""
+msgid "Create an employer account, add a company profile, then post the job from your dashboard."
+msgstr "একটি নিয়োগকর্তা অ্যাকাউন্ট তৈরি করুন, কোম্পানির প্রোফাইল যোগ করুন, তারপর ড্যাশবোর্ড থেকে চাকরি পোস্ট করুন।"
 
 #: templates/faq.html:30
 msgid "How will I know my application status changed?"
-msgstr ""
+msgstr "আমার আবেদনের অবস্থা বদলালে আমি কীভাবে জানব?"
 
 #: templates/faq.html:31
-#, fuzzy
-#| msgid "We email you when the status changes."
 msgid "We email you and show the status in My applications."
-msgstr "অবস্থা বদলালে আমরা আপনাকে ইমেইল করব।"
+msgstr "আমরা আপনাকে ইমেইল করি এবং 'আমার আবেদনসমূহ' পাতায় অবস্থা দেখাই।"
 
 #: templates/faq.html:35
 msgid "Can I build or upload a resume?"
 msgstr "আমি কি রিজিউমি তৈরি বা আপলোড করতে পারি?"
 
 #: templates/faq.html:36
-msgid ""
-"Yes. Build one from a template, or upload a PDF when you apply for a job."
-msgstr ""
-"হ্যাঁ। একটি টেমপ্লেট থেকে তৈরি করুন, অথবা চাকরিতে আবেদন করার সময় একটি PDF আপলোড "
-"করুন।"
+msgid "Yes. Build one from a template, or upload a PDF when you apply for a job."
+msgstr "হ্যাঁ। একটি টেমপ্লেট থেকে তৈরি করুন, অথবা চাকরিতে আবেদন করার সময় একটি PDF আপলোড করুন।"
 
 #: templates/faq.html:40
 msgid "Still have questions?"
@@ -1997,11 +1741,8 @@ msgid "your skills"
 msgstr "আপনার দক্ষতার সাথে মানানসই চাকরি"
 
 #: templates/home.html:19
-msgid ""
-"Search jobs by title or location, apply online and follow the status of your "
-"application."
-msgstr ""
-"পদের নাম বা স্থান দিয়ে চাকরি খুঁজুন, অনলাইনে আবেদন করুন এবং আবেদনের অবস্থা দেখুন।"
+msgid "Search jobs by title or location, apply online and follow the status of your application."
+msgstr "পদের নাম বা স্থান দিয়ে চাকরি খুঁজুন, অনলাইনে আবেদন করুন এবং আবেদনের অবস্থা দেখুন।"
 
 #: templates/home.html:23 templates/home.html:24
 msgid "Job title, keyword, company"
@@ -2020,16 +1761,12 @@ msgid "Candidates"
 msgstr "কর্মপ্রার্থীরা"
 
 #: templates/home.html:103
-#, fuzzy
-#| msgid "New This Month"
 msgid "New this month"
 msgstr "এই মাসে নতুন"
 
 #: templates/home.html:104
-#, fuzzy
-#| msgid "open jobs"
 msgid "Open jobs"
-msgstr "টি খোলা চাকরি"
+msgstr "খোলা চাকরি"
 
 #: templates/home.html:115
 msgid "What this portal"
@@ -2044,12 +1781,8 @@ msgid "Three things job seekers and employers get here."
 msgstr "চাকরিপ্রার্থী ও নিয়োগকর্তারা এখানে তিনটি সুবিধা পান।"
 
 #: templates/home.html:125
-msgid ""
-"Employers list the skills a job needs. Every applicant gets a match score, "
-"so the best fits come first."
-msgstr ""
-"নিয়োগকর্তা চাকরির জন্য প্রয়োজনীয় দক্ষতা দেন। প্রতিটি আবেদনকারী একটি মিলের স্কোর "
-"পান, তাই সবচেয়ে মানানসইরা আগে দেখা যায়।"
+msgid "Employers list the skills a job needs. Every applicant gets a match score, so the best fits come first."
+msgstr "নিয়োগকর্তা চাকরির জন্য প্রয়োজনীয় দক্ষতা দেন। প্রতিটি আবেদনকারী একটি মিলের স্কোর পান, তাই সবচেয়ে মানানসইরা আগে দেখা যায়।"
 
 #: templates/home.html:126 templates/home.html:137 templates/home.html:148
 msgid "Learn More"
@@ -2060,9 +1793,7 @@ msgid "Status updates"
 msgstr "অবস্থার খবর"
 
 #: templates/home.html:136
-msgid ""
-"When an employer accepts or rejects an application, the applicant gets an "
-"email about it."
+msgid "When an employer accepts or rejects an application, the applicant gets an email about it."
 msgstr "নিয়োগকর্তা কোনো আবেদন গ্রহণ বা বাতিল করলে আবেদনকারী ইমেইলে জানতে পারেন।"
 
 #: templates/home.html:146
@@ -2070,9 +1801,7 @@ msgid "Your skills, once"
 msgstr "দক্ষতা একবারই"
 
 #: templates/home.html:147
-msgid ""
-"Add your skills to your profile one time and they are used for every "
-"application you send."
+msgid "Add your skills to your profile one time and they are used for every application you send."
 msgstr "প্রোফাইলে একবার দক্ষতা যোগ করুন, প্রতিটি আবেদনে সেগুলো ব্যবহার হবে।"
 
 #: templates/home.html:160
@@ -2103,10 +1832,8 @@ msgid "Recommended for you"
 msgstr "আপনার জন্য প্রস্তাবিত"
 
 #: templates/home.html:227
-#, fuzzy
-#| msgid "Skill match"
 msgid "match"
-msgstr "দক্ষতার মিল"
+msgstr "মিল"
 
 #: templates/home.html:237
 msgid "Posted This Month"
@@ -2158,15 +1885,15 @@ msgstr "অনলাইনে আবেদন করুন এবং আবে�
 
 #: templates/home.html:356
 msgid "Start"
-msgstr ""
+msgstr "শুরু করুন"
 
 #: templates/home.html:356
 msgid "Your Journey"
-msgstr ""
+msgstr "আপনার যাত্রা"
 
 #: templates/home.html:356
 msgid "With Us"
-msgstr ""
+msgstr "আমাদের সাথে"
 
 #: templates/home.html:357
 msgid "Find the job that suits you."
@@ -2194,11 +1921,11 @@ msgstr "ড্যাশবোর্ডে ফিরুন"
 
 #: templates/jobs/company/create.html:20
 msgid "Create company profile"
-msgstr ""
+msgstr "কোম্পানির প্রোফাইল তৈরি করুন"
 
 #: templates/jobs/company/create.html:21
 msgid "Add the details candidates will see on your public company page."
-msgstr ""
+msgstr "প্রার্থীরা আপনার পাবলিক কোম্পানি পাতায় যে তথ্যগুলো দেখবেন তা যোগ করুন।"
 
 #: templates/jobs/company/create.html:38 templates/jobs/company/update.html:45
 msgid "Company name *"
@@ -2207,24 +1934,24 @@ msgstr "কোম্পানি"
 #: templates/jobs/company/create.html:50 templates/jobs/company/detail.html:121
 #: templates/jobs/company/update.html:57 templates/jobs/details.html:197
 msgid "Website"
-msgstr ""
+msgstr "ওয়েবসাইট"
 
 #: templates/jobs/company/create.html:53 templates/jobs/company/update.html:60
 msgid "https://example.com"
-msgstr ""
+msgstr "https://example.com"
 
 #: templates/jobs/company/create.html:59
 msgid "Max 5MB. Square images work best."
-msgstr ""
+msgstr "সর্বোচ্চ ৫ মেগাবাইট। বর্গাকার ছবি সবচেয়ে ভালো দেখায়।"
 
 #: templates/jobs/company/create.html:66 templates/jobs/company/list.html:26
 #: templates/jobs/company/update.html:73
 msgid "e.g. Technology"
-msgstr ""
+msgstr "যেমন: প্রযুক্তি"
 
 #: templates/jobs/company/create.html:72 templates/jobs/company/update.html:79
 msgid "Select size"
-msgstr ""
+msgstr "আকার নির্বাচন করুন"
 
 #: templates/jobs/company/create.html:83 templates/jobs/company/detail.html:62
 #: templates/jobs/company/update.html:90
@@ -2233,12 +1960,12 @@ msgstr "সংস্কৃতি ও সুবিধা"
 
 #: templates/jobs/company/create.html:86 templates/jobs/company/update.html:93
 msgid "Benefits, work style, and what makes your team a good place to join."
-msgstr ""
+msgstr "সুযোগ-সুবিধা, কাজের ধরন এবং কেন আপনার দলে যোগ দেওয়া ভালো সিদ্ধান্ত।"
 
 #: templates/jobs/company/create.html:116
 #: templates/jobs/company/update.html:123
 msgid "Verified and featured badges are granted by an admin."
-msgstr ""
+msgstr "যাচাইকৃত ও বিশেষায়িত ব্যাজ অ্যাডমিন কর্তৃক প্রদান করা হয়।"
 
 #: templates/jobs/company/create.html:118
 #: templates/jobs/employer/dashboard.html:26
@@ -2262,17 +1989,15 @@ msgstr "সব কোম্পানি"
 #: templates/jobs/company/list.html:59
 #: templates/jobs/employer/dashboard.html:61
 msgid "Featured"
-msgstr ""
+msgstr "বিশেষায়িত"
 
 #: templates/jobs/company/detail.html:34
 msgid "Verified"
-msgstr ""
+msgstr "যাচাইকৃত"
 
 #: templates/jobs/company/detail.html:55
-#, fuzzy
-#| msgid "About Us"
 msgid "About"
-msgstr "আমাদের সম্পর্কে"
+msgstr "সম্পর্কে"
 
 #: templates/jobs/company/detail.html:91
 msgid "No open positions at the moment."
@@ -2285,14 +2010,12 @@ msgstr "কোম্পানির তথ্য"
 #: templates/jobs/company/detail.html:107
 #: templates/jobs/employer/dashboard.html:46
 msgid "Size"
-msgstr ""
+msgstr "আকার"
 
 #: templates/jobs/company/detail.html:130
 #: templates/jobs/employee/edit-profile.html:4
 #: templates/jobs/employee/edit-profile.html:17
 #: templates/jobs/employer/edit-profile.html:20
-#, fuzzy
-#| msgid "Edit Profile"
 msgid "Edit profile"
 msgstr "প্রোফাইল সম্পাদনা"
 
@@ -2302,35 +2025,31 @@ msgstr "বিশেষ কোম্পানি"
 
 #: templates/jobs/company/featured.html:21
 msgid "Highlighted employers currently hiring on the platform."
-msgstr ""
+msgstr "প্ল্যাটফর্মে বর্তমানে নিয়োগ দিচ্ছে এমন উল্লেখযোগ্য নিয়োগকর্তারা।"
 
 #: templates/jobs/company/featured.html:52 templates/jobs/company/list.html:66
 msgid "No description provided yet."
-msgstr ""
+msgstr "এখনও কোনো বিবরণ দেওয়া হয়নি।"
 
 #: templates/jobs/company/featured.html:55 templates/jobs/company/list.html:69
-#, fuzzy
-#| msgid "Edit Profile"
 msgid "View profile"
-msgstr "প্রোফাইল সম্পাদনা"
+msgstr "প্রোফাইল দেখুন"
 
 #: templates/jobs/company/featured.html:61
 msgid "No featured companies yet"
-msgstr ""
+msgstr "এখনও কোনো বিশেষায়িত কোম্পানি নেই"
 
 #: templates/jobs/company/featured.html:62
 msgid "Check the full company directory instead."
-msgstr ""
+msgstr "এর পরিবর্তে সম্পূর্ণ কোম্পানি তালিকা দেখুন।"
 
 #: templates/jobs/company/featured.html:63
-#, fuzzy
-#| msgid "Browse open jobs"
 msgid "Browse companies"
-msgstr "খালি পদগুলো দেখুন"
+msgstr "কোম্পানিসমূহ দেখুন"
 
 #: templates/jobs/company/featured.html:68
 msgid "Featured companies pagination"
-msgstr ""
+msgstr "বিশেষায়িত কোম্পানিসমূহের পৃষ্ঠা"
 
 #: templates/jobs/company/featured.html:72
 #: templates/jobs/company/featured.html:75 templates/jobs/company/list.html:86
@@ -2346,7 +2065,7 @@ msgstr ""
 #: templates/jobs/jobs.html:193 templates/jobs/search.html:186
 #: templates/jobs/search.html:189
 msgid "&laquo;"
-msgstr ""
+msgstr "&laquo;"
 
 #: templates/jobs/company/featured.html:85 templates/jobs/company/list.html:105
 #: templates/jobs/employee/my-applications.html:106
@@ -2355,7 +2074,7 @@ msgstr ""
 #: templates/jobs/employer/dashboard.html:187 templates/jobs/jobs.html:203
 #: templates/jobs/search.html:205
 msgid "&hellip;"
-msgstr ""
+msgstr "&hellip;"
 
 #: templates/jobs/company/featured.html:90
 #: templates/jobs/company/featured.html:93 templates/jobs/company/list.html:111
@@ -2371,11 +2090,11 @@ msgstr ""
 #: templates/jobs/jobs.html:211 templates/jobs/search.html:211
 #: templates/jobs/search.html:214
 msgid "&raquo;"
-msgstr ""
+msgstr "&raquo;"
 
 #: templates/jobs/company/list.html:18
 msgid "Browse employers and open roles across industries."
-msgstr ""
+msgstr "বিভিন্ন খাতের নিয়োগকর্তা ও খোলা পদগুলো দেখুন।"
 
 #: templates/jobs/company/list.html:31
 #: templates/jobs/employer/candidates.html:11 templates/jobs/jobs.html:108
@@ -2403,26 +2122,24 @@ msgid "Back to company"
 msgstr "হোমে ফিরুন"
 
 #: templates/jobs/company/update.html:20
-#, fuzzy
-#| msgid "Edit Profile"
 msgid "Edit company profile"
-msgstr "প্রোফাইল সম্পাদনা"
+msgstr "কোম্পানি প্রোফাইল সম্পাদনা"
 
 #: templates/jobs/company/update.html:21
 msgid "Update the information shown on your public company page."
-msgstr ""
+msgstr "আপনার পাবলিক কোম্পানি পাতায় প্রদর্শিত তথ্য হালনাগাদ করুন।"
 
 #: templates/jobs/company/update.html:36
 msgid "Current logo"
-msgstr ""
+msgstr "বর্তমান লোগো"
 
 #: templates/jobs/company/update.html:64
 msgid "Replace logo"
-msgstr ""
+msgstr "লোগো পরিবর্তন করুন"
 
 #: templates/jobs/company/update.html:66
 msgid "Leave empty to keep the current logo. Max 5MB."
-msgstr ""
+msgstr "বর্তমান লোগো রাখতে চাইলে খালি রাখুন। সর্বোচ্চ ৫ মেগাবাইট।"
 
 #: templates/jobs/company/update.html:125
 #: templates/jobs/employee/edit-profile.html:67
@@ -2435,10 +2152,8 @@ msgid "Add a new position"
 msgstr "নতুন পদ যোগ করুন"
 
 #: templates/jobs/create.html:21
-msgid ""
-"Share accurate role details so candidates know what you need and how to "
-"apply."
-msgstr ""
+msgid "Share accurate role details so candidates know what you need and how to apply."
+msgstr "সঠিক পদের বিবরণ দিন যাতে প্রার্থীরা বুঝতে পারেন কী প্রয়োজন এবং কীভাবে আবেদন করতে হবে।"
 
 #: templates/jobs/create.html:48 templates/jobs/update.html:44
 msgid "Job details"
@@ -2446,7 +2161,7 @@ msgstr "পদের বিবরণ"
 
 #: templates/jobs/create.html:49
 msgid "Describe the role, requirements, and when applications close."
-msgstr ""
+msgstr "পদের বিবরণ, যোগ্যতা এবং আবেদনের শেষ সময় লিখুন।"
 
 #: templates/jobs/create.html:55 templates/jobs/employer/analytics.html:30
 #: templates/jobs/employer/dashboard.html:98 templates/jobs/update.html:51
@@ -2455,7 +2170,7 @@ msgstr "পদের নাম"
 
 #: templates/jobs/create.html:57 templates/jobs/update.html:53
 msgid "e.g. Senior Frontend Engineer"
-msgstr ""
+msgstr "যেমন: সিনিয়র ফ্রন্টএন্ড ইঞ্জিনিয়ার"
 
 #: templates/jobs/create.html:62 templates/jobs/update.html:58
 msgid "Job description"
@@ -2473,60 +2188,54 @@ msgstr "যোগ্যতা"
 
 #: templates/jobs/create.html:80 templates/jobs/update.html:76
 msgid "(optional if negotiable)"
-msgstr ""
+msgstr "(আলোচনা সাপেক্ষ হলে ঐচ্ছিক)"
 
 #: templates/jobs/create.html:82 templates/jobs/create.html:96
 #: templates/jobs/update.html:78 templates/jobs/update.html:105
 msgid "e.g. 50000"
-msgstr ""
+msgstr "যেমন: ৫০০০০"
 
 #: templates/jobs/create.html:87 templates/jobs/create.html:94
 #: templates/jobs/create.html:219 templates/jobs/update.html:83
 #: templates/jobs/update.html:96 templates/jobs/update.html:103
 msgid "(optional)"
-msgstr ""
+msgstr "(ঐচ্ছিক)"
 
 #: templates/jobs/create.html:89 templates/jobs/update.html:98
 msgid "e.g. 30000"
-msgstr ""
+msgstr "যেমন: ৩০০০০"
 
 #: templates/jobs/create.html:101 templates/jobs/update.html:110
-#, fuzzy
-#| msgid "your skills"
 msgid "Required skills"
-msgstr "আপনার দক্ষতার সাথে মানানসই চাকরি"
+msgstr "প্রয়োজনীয় দক্ষতা"
 
 #: templates/jobs/create.html:103 templates/jobs/update.html:112
 msgid "Select skills"
-msgstr ""
+msgstr "দক্ষতা নির্বাচন করুন"
 
 #: templates/jobs/create.html:113 templates/jobs/update.html:121
 msgid "subset of required skills, optional"
-msgstr ""
+msgstr "প্রয়োজনীয় দক্ষতার অংশ, ঐচ্ছিক"
 
 #: templates/jobs/create.html:114 templates/jobs/update.html:122
 msgid "Select must-have skills"
-msgstr ""
+msgstr "আবশ্যিক দক্ষতা নির্বাচন করুন"
 
 #: templates/jobs/create.html:122 templates/jobs/update.html:130
 msgid "Minimum years of experience"
-msgstr ""
+msgstr "সর্বনিম্ন অভিজ্ঞতার বছর"
 
 #: templates/jobs/create.html:122 templates/jobs/update.html:130
-#, fuzzy
-#| msgid "Location"
 msgid "optional"
-msgstr "অবস্থান"
+msgstr "ঐচ্ছিক"
 
 #: templates/jobs/create.html:124 templates/jobs/update.html:132
-#, fuzzy
-#| msgid "e.g. Dhaka"
 msgid "e.g. 2"
-msgstr "যেমন: ঢাকা"
+msgstr "যেমন: ২"
 
 #: templates/jobs/create.html:131 templates/jobs/update.html:139
 msgid "e.g. Dhaka, Bangladesh"
-msgstr ""
+msgstr "যেমন: ঢাকা, বাংলাদেশ"
 
 #: templates/jobs/create.html:137 templates/jobs/update.html:145
 msgid "Employment type"
@@ -2534,50 +2243,48 @@ msgstr "নিয়োগের ধরন"
 
 #: templates/jobs/create.html:186 templates/jobs/update.html:194
 msgid "BDT"
-msgstr ""
+msgstr "টাকা"
 
 #: templates/jobs/create.html:187 templates/jobs/update.html:195
 msgid "USD"
-msgstr ""
+msgstr "USD"
 
 #: templates/jobs/create.html:188 templates/jobs/update.html:196
 msgid "EUR"
-msgstr ""
+msgstr "EUR"
 
 #: templates/jobs/create.html:189 templates/jobs/update.html:197
 msgid "GBP"
-msgstr ""
+msgstr "GBP"
 
 #: templates/jobs/create.html:190 templates/jobs/update.html:198
 msgid "INR"
-msgstr ""
+msgstr "INR"
 
 #: templates/jobs/create.html:219 templates/jobs/update.html:83
 msgid "External apply link"
-msgstr ""
+msgstr "বাহ্যিক আবেদন লিংক"
 
 #: templates/jobs/create.html:221 templates/jobs/update.html:85
 msgid "https://example.com/apply"
-msgstr ""
+msgstr "https://example.com/apply"
 
 #: templates/jobs/create.html:226 templates/jobs/details.html:124
 #: templates/jobs/update.html:90
 msgid "Screening questions"
-msgstr ""
+msgstr "প্রাথমিক যাচাই প্রশ্ন"
 
 #: templates/jobs/create.html:226 templates/jobs/update.html:90
 msgid "(one per line, optional)"
-msgstr ""
+msgstr "(প্রতি লাইনে একটি, ঐচ্ছিক)"
 
 #: templates/jobs/create.html:238
 msgid "Choose which company profile this position belongs to."
 msgstr "এই পদের জন্য কোন কোম্পানির প্রোফাইল ব্যবহার হবে তা বেছে নিন।"
 
 #: templates/jobs/create.html:251
-#, fuzzy
-#| msgid "Track every application from your dashboard."
 msgid "You can edit this listing later from your dashboard."
-msgstr "ড্যাশবোর্ড থেকে প্রতিটি আবেদনের অবস্থা দেখুন।"
+msgstr "আপনি পরে ড্যাশবোর্ড থেকে এই বিজ্ঞপ্তিটি সম্পাদনা করতে পারবেন।"
 
 #: templates/jobs/create.html:253
 msgid "Save job"
@@ -2589,7 +2296,7 @@ msgstr "চাকরির তালিকায় ফিরুন"
 
 #: templates/jobs/details.html:28
 msgid "at"
-msgstr ""
+msgstr "প্রতিষ্ঠান:"
 
 #: templates/jobs/details.html:69
 #: templates/jobs/employer/applied-applicant-view.html:103
@@ -2607,31 +2314,27 @@ msgstr "ইতিমধ্যে আবেদন করা হয়েছে"
 
 #: templates/jobs/details.html:111
 msgid "Cover note (optional)"
-msgstr ""
+msgstr "কভার নোট (ঐচ্ছিক)"
 
 #: templates/jobs/details.html:115
 msgid "Choose a built resume (optional)"
-msgstr ""
+msgstr "তৈরি করা রেজুমে বেছে নিন (ঐচ্ছিক)"
 
 #: templates/jobs/details.html:119
 msgid "Or upload a PDF resume (optional)"
-msgstr ""
+msgstr "অথবা একটি PDF রেজুমে আপলোড করুন (ঐচ্ছিক)"
 
 #: templates/jobs/details.html:129 templates/jobs/details.html:205
-#, fuzzy
-#| msgid "View all applicants for this job"
 msgid "Apply for this job"
-msgstr "এই চাকরির সব আবেদনকারী দেখুন"
+msgstr "এই চাকরিতে আবেদন করুন"
 
 #: templates/jobs/details.html:130
 msgid "Your phone and profile details are shared with the employer."
-msgstr ""
+msgstr "আপনার ফোন নম্বর ও প্রোফাইলের তথ্য নিয়োগকর্তার সাথে শেয়ার করা হবে।"
 
 #: templates/jobs/details.html:139
-#, fuzzy
-#| msgid "Skill match"
 msgid "Your skill match"
-msgstr "দক্ষতার মিল"
+msgstr "আপনার দক্ষতার মিল"
 
 #: templates/jobs/details.html:141
 msgid "Matched:"
@@ -2642,10 +2345,8 @@ msgid "Missing:"
 msgstr "ঘাটতি:"
 
 #: templates/jobs/details.html:147
-#, fuzzy
-#| msgid "What this portal"
 msgid "Share this job"
-msgstr "এই পোর্টাল কী"
+msgstr "এই চাকরিটি শেয়ার করুন"
 
 #: templates/jobs/details.html:149
 msgid "Copy link"
@@ -2653,11 +2354,11 @@ msgstr "লিঙ্ক কপি করুন"
 
 #: templates/jobs/details.html:150
 msgid "WhatsApp"
-msgstr ""
+msgstr "হোয়াটসঅ্যাপ"
 
 #: templates/jobs/details.html:152
 msgid "Print / save PDF"
-msgstr ""
+msgstr "প্রিন্ট / PDF সংরক্ষণ"
 
 #: templates/jobs/details.html:159
 msgid "Report this job"
@@ -2665,7 +2366,7 @@ msgstr "এই চাকরি রিপোর্ট করুন"
 
 #: templates/jobs/details.html:160
 msgid "Reason (for example, wrong details)"
-msgstr ""
+msgstr "কারণ (যেমন: ভুল তথ্য)"
 
 #: templates/jobs/details.html:161
 msgid "Report"
@@ -2681,7 +2382,7 @@ msgstr "আবেদন করুন"
 
 #: templates/jobs/details.html:208
 msgid "You are signed in as an employer. Job seekers apply to this position."
-msgstr ""
+msgstr "আপনি নিয়োগকর্তা হিসেবে সাইন ইন করেছেন। চাকরিপ্রার্থীরা এই পদে আবেদন করেন।"
 
 #: templates/jobs/details.html:210
 msgid "Sign in to apply"
@@ -2689,7 +2390,7 @@ msgstr "আবেদন করতে সাইন ইন করুন"
 
 #: templates/jobs/employee/_tabs.html:3
 msgid "Employee dashboard sections"
-msgstr ""
+msgstr "প্রার্থী ড্যাশবোর্ড বিভাগসমূহ"
 
 #: templates/jobs/employee/_tabs.html:10
 msgid "Resumes"
@@ -2697,16 +2398,12 @@ msgstr "আমার রিজিউমিগুলো"
 
 #: templates/jobs/employee/_tabs.html:18
 #: templates/jobs/employer/analytics.html:31
-#, fuzzy
-#| msgid "Application"
 msgid "Applications"
-msgstr "আবেদন"
+msgstr "আবেদনসমূহ"
 
 #: templates/jobs/employee/_tabs.html:34
-#, fuzzy
-#| msgid "Edit Profile"
 msgid "Profile"
-msgstr "প্রোফাইল সম্পাদনা"
+msgstr "প্রোফাইল"
 
 #: templates/jobs/employee/_tabs.html:40
 #: templates/jobs/employee/notifications.html:3
@@ -2716,22 +2413,20 @@ msgstr "বিজ্ঞপ্তি"
 
 #: templates/jobs/employee/_tabs.html:46
 msgid "Job alerts"
-msgstr ""
+msgstr "চাকরির সতর্কবার্তা"
 
 #: templates/jobs/employee/edit-profile.html:18
-#, fuzzy
-#| msgid "The employer reviews your application."
 msgid "Keep your details up to date for employers reviewing your applications."
-msgstr "নিয়োগকর্তা আপনার আবেদন পর্যালোচনা করেন।"
+msgstr "নিয়োগকর্তারা যেন আপনার আবেদন ভালোভাবে পর্যালোচনা করতে পারেন, সেজন্য তথ্য হালনাগাদ রাখুন।"
 
 #: templates/jobs/employee/favorites.html:18
 msgid "Jobs you saved to review later."
-msgstr ""
+msgstr "পরে দেখার জন্য সংরক্ষিত চাকরিসমূহ।"
 
 #: templates/jobs/employee/favorites.html:49
 #: templates/jobs/employee/favorites.html:51
 msgid "Remove from favourites"
-msgstr ""
+msgstr "পছন্দের তালিকা থেকে সরান"
 
 #: templates/jobs/employee/favorites.html:60
 msgid "No favorites yet"
@@ -2739,18 +2434,16 @@ msgstr "পছন্দসমূহ"
 
 #: templates/jobs/employee/favorites.html:61
 msgid "Save jobs from the listings page to keep them here."
-msgstr ""
+msgstr "এখানে রাখতে চাকরির তালিকা পৃষ্ঠা থেকে চাকরি সংরক্ষণ করুন।"
 
 #: templates/jobs/employee/my-applications.html:19
 msgid "Track every role you have applied to and filter by status."
-msgstr ""
+msgstr "আপনার আবেদন করা প্রতিটি পদ অনুসরণ করুন এবং অবস্থা অনুযায়ী ফিল্টার করুন।"
 
 #: templates/jobs/employee/my-applications.html:24
 #: templates/jobs/employer/all-applicants.html:27
-#, fuzzy
-#| msgid "Application status updated"
 msgid "Application status"
-msgstr "আবেদনের অবস্থা আপডেট হয়েছে"
+msgstr "আবেদনের অবস্থা"
 
 #: templates/jobs/employee/my-applications.html:26
 #: templates/jobs/employer/all-applicants.html:29
@@ -2765,29 +2458,23 @@ msgstr "ফিল্টার করুন"
 #: templates/jobs/employee/my-applications.html:55
 #: templates/jobs/employer/dashboard.html:118
 msgid "Filled"
-msgstr ""
+msgstr "পূরণকৃত"
 
 #: templates/jobs/employee/my-applications.html:63
 msgid "Employer message:"
 msgstr "নিয়োগকর্তার বার্তা:"
 
 #: templates/jobs/employee/my-applications.html:65
-#, fuzzy
-#| msgid "View my applications"
 msgid "Withdraw application"
-msgstr "আমার আবেদনসমূহ দেখুন"
+msgstr "আবেদন প্রত্যাহার করুন"
 
 #: templates/jobs/employee/my-applications.html:78
-#, fuzzy
-#| msgid "New application received"
 msgid "No applications found"
-msgstr "নতুন আবেদন পাওয়া গেছে"
+msgstr "কোনো আবেদন পাওয়া যায়নি"
 
 #: templates/jobs/employee/my-applications.html:85
-#, fuzzy
-#| msgid "Application update"
 msgid "Applications pagination"
-msgstr "আবেদনের আপডেট"
+msgstr "আবেদনসমূহের পৃষ্ঠা"
 
 #: templates/jobs/employee/notifications.html:8
 msgid "Mark all as read"
@@ -2808,7 +2495,7 @@ msgstr "সংরক্ষিত খোঁজ ও চাকরির অ্য�
 
 #: templates/jobs/employee/saved-searches.html:8
 msgid "We email a daily digest of new jobs matching each saved search."
-msgstr ""
+msgstr "প্রতিটি সংরক্ষিত অনুসন্ধানের সাথে মিলে যাওয়া নতুন চাকরির দৈনিক সারসংক্ষেপ আমরা ইমেইল করি।"
 
 #: templates/jobs/employee/saved-searches.html:10
 msgid "Keywords"
@@ -2821,7 +2508,6 @@ msgstr "খোঁজ সংরক্ষণ করুন"
 #: templates/jobs/employee/saved-searches.html:15
 #: templates/jobs/employer/dashboard.html:73
 #: templates/jobs/employer/dashboard.html:151
-#: venv/lib/python3.12/site-packages/django/forms/formsets.py:499
 msgid "Delete"
 msgstr "মুছুন"
 
@@ -2847,31 +2533,27 @@ msgstr "সব চাকরি"
 
 #: templates/jobs/employer/all-applicants.html:52
 msgid "Sort"
-msgstr ""
+msgstr "সাজান"
 
 #: templates/jobs/employer/all-applicants.html:54
 msgid "Newest first"
-msgstr ""
+msgstr "নতুন আগে"
 
 #: templates/jobs/employer/all-applicants.html:55
 msgid "Oldest first"
-msgstr ""
+msgstr "পুরনো আগে"
 
 #: templates/jobs/employer/all-applicants.html:56
 msgid "By job / match"
-msgstr ""
+msgstr "চাকরি / মিল অনুযায়ী"
 
 #: templates/jobs/employer/all-applicants.html:66
-#, fuzzy
-#| msgid "Select a company"
 msgid "Select all on this page"
-msgstr "একটি কোম্পানি বেছে নিন"
+msgstr "এই পৃষ্ঠার সব নির্বাচন করুন"
 
 #: templates/jobs/employer/all-applicants.html:67
-#, fuzzy
-#| msgid "Rejected"
 msgid "selected"
-msgstr "প্রত্যাখ্যাত"
+msgstr "নির্বাচিত"
 
 #: templates/jobs/employer/all-applicants.html:68
 msgid "Accept selected"
@@ -2886,18 +2568,16 @@ msgid "Download CSV"
 msgstr "CSV ডাউনলোড করুন"
 
 #: templates/jobs/employer/all-applicants.html:71
-#, fuzzy
-#| msgid "Applicants"
 msgid "Applicants view"
-msgstr "আবেদনকারীরা"
+msgstr "আবেদনকারী তালিকা"
 
 #: templates/jobs/employer/all-applicants.html:72
 msgid "Grid"
-msgstr ""
+msgstr "গ্রিড"
 
 #: templates/jobs/employer/all-applicants.html:73
 msgid "List"
-msgstr ""
+msgstr "তালিকা"
 
 #: templates/jobs/employer/all-applicants.html:80
 msgid "Select"
@@ -2919,14 +2599,12 @@ msgstr "আবেদনকারীরা"
 
 #: templates/jobs/employer/all-applicants.html:121
 #: templates/jobs/employer/applicants.html:100
-#, fuzzy
-#| msgid "Application"
 msgid "Applicants pagination"
-msgstr "আবেদন"
+msgstr "আবেদনকারীদের পৃষ্ঠা"
 
 #: templates/jobs/employer/analytics.html:21
 msgid "Applications per job and how many are pending, accepted or rejected."
-msgstr ""
+msgstr "প্রতিটি চাকরিতে মোট আবেদন এবং কতগুলো অপেক্ষমাণ, গৃহীত বা প্রত্যাখ্যাত হয়েছে।"
 
 #: templates/jobs/employer/analytics.html:34
 msgid "Views"
@@ -2934,39 +2612,39 @@ msgstr "দেখুন"
 
 #: templates/jobs/employer/analytics.html:34
 msgid "Conversion"
-msgstr ""
+msgstr "রূপান্তর হার"
 
 #: templates/jobs/employer/analytics.html:48
 msgid "You have not posted any jobs yet."
-msgstr ""
+msgstr "আপনি এখনও কোনো চাকরি পোস্ট করেননি।"
 
 #: templates/jobs/employer/applicants.html:21
 msgid "People who applied for"
-msgstr ""
+msgstr "যারা আবেদন করেছেন:"
 
 #: templates/jobs/employer/applicants.html:56
 msgid "Has this skill"
-msgstr ""
+msgstr "এই দক্ষতা আছে"
 
 #: templates/jobs/employer/applicants.html:59
 msgid "Missing skill"
-msgstr ""
+msgstr "ঘাটতি দক্ষতা"
 
 #: templates/jobs/employer/applicants.html:64
 msgid "Skill match: not available (this job lists no skills)"
-msgstr ""
+msgstr "দক্ষতার মিল: প্রযোজ্য নয় (এই চাকরিতে কোনো দক্ষতা তালিকাভুক্ত নেই)"
 
 #: templates/jobs/employer/applicants.html:67
 msgid "Missing must-have skills:"
-msgstr ""
+msgstr "অনুপস্থিত আবশ্যিক দক্ষতা:"
 
 #: templates/jobs/employer/applicants.html:70
 msgid "Below the minimum years of experience for this job."
-msgstr ""
+msgstr "এই চাকরির সর্বনিম্ন অভিজ্ঞতার চেয়ে কম।"
 
 #: templates/jobs/employer/applicants.html:72
 msgid "Meets the minimum years of experience."
-msgstr ""
+msgstr "সর্বনিম্ন অভিজ্ঞতার শর্ত পূরণ করে।"
 
 #: templates/jobs/employer/applicants.html:93
 msgid "No applicants yet"
@@ -2974,27 +2652,23 @@ msgstr "আবেদনকারীরা"
 
 #: templates/jobs/employer/applicants.html:94
 msgid "When candidates apply to this role, they will appear here."
-msgstr ""
+msgstr "প্রার্থীরা এই পদে আবেদন করলে এখানে দেখা যাবে।"
 
 #: templates/jobs/employer/applied-applicant-view.html:16
 msgid "Back to applicants"
 msgstr "আবেদনকারীরা"
 
 #: templates/jobs/employer/applied-applicant-view.html:30
-#, fuzzy
-#| msgid "Application update"
 msgid "Application summary"
-msgstr "আবেদনের আপডেট"
+msgstr "আবেদনের সারসংক্ষেপ"
 
 #: templates/jobs/employer/applied-applicant-view.html:32
 msgid "Role"
 msgstr "ভূমিকা"
 
 #: templates/jobs/employer/applied-applicant-view.html:44
-#, fuzzy
-#| msgid "Applied %(when)s"
 msgid "Applied on"
-msgstr "আবেদন করা হয়েছে %(when)s"
+msgstr "আবেদনের তারিখ"
 
 #: templates/jobs/employer/applied-applicant-view.html:49
 msgid "Your previous comment"
@@ -3013,11 +2687,8 @@ msgid "Download built resume (PDF)"
 msgstr "তৈরি রিজিউমি ডাউনলোড করুন (PDF)"
 
 #: templates/jobs/employer/applied-applicant-view.html:67
-msgid ""
-"No resume attached to this application. Profile details are shown on the "
-"right."
-msgstr ""
-"এই আবেদনে কোনো রিজিউমি সংযুক্ত নেই। প্রোফাইলের বিবরণ ডানদিকে দেখানো হয়েছে।"
+msgid "No resume attached to this application. Profile details are shown on the right."
+msgstr "এই আবেদনে কোনো রিজিউমি সংযুক্ত নেই। প্রোফাইলের বিবরণ ডানদিকে দেখানো হয়েছে।"
 
 #: templates/jobs/employer/applied-applicant-view.html:69
 msgid "Headline"
@@ -3045,22 +2716,20 @@ msgstr "সর্বশেষ অবস্থা পরিবর্তন"
 
 #: templates/jobs/employer/applied-applicant-view.html:106
 msgid "Missing"
-msgstr ""
+msgstr "অনুপস্থিত"
 
 #: templates/jobs/employer/applied-applicant-view.html:121
 msgid "Send / update response"
 msgstr "উত্তর পাঠান / আপডেট করুন"
 
 #: templates/jobs/employer/applied-applicant-view.html:131
-#, fuzzy
-#| msgid "Send reset link"
 msgid "Send response"
-msgstr "রিসেট লিংক পাঠান"
+msgstr "উত্তর পাঠান"
 
 #: templates/jobs/employer/applied-applicant-view.html:133
 #: templates/resumes/builder.html:44 templates/resumes/templates.html:112
 msgid "&times;"
-msgstr ""
+msgstr "&times;"
 
 #: templates/jobs/employer/applied-applicant-view.html:153
 msgid "Internal note (not sent to candidate)"
@@ -3072,11 +2741,11 @@ msgstr "প্রার্থীর উদ্দেশে বার্তা (�
 
 #: templates/jobs/employer/applied-applicant-view.html:172
 msgid "Share a short note with the candidate."
-msgstr ""
+msgstr "প্রার্থীর সাথে একটি সংক্ষিপ্ত বার্তা শেয়ার করুন।"
 
 #: templates/jobs/employer/applied-applicant-view.html:178
 msgid "Send"
-msgstr ""
+msgstr "পাঠান"
 
 #: templates/jobs/employer/candidates.html:3
 #: templates/jobs/employer/candidates.html:6
@@ -3086,21 +2755,19 @@ msgstr "প্রার্থী খুঁজুন"
 
 #: templates/jobs/employer/candidates.html:7
 msgid "Job seekers appear here only when they make their profile public."
-msgstr ""
+msgstr "চাকরিপ্রার্থীরা কেবল তখনই এখানে দৃশ্যমান হন যখন তারা নিজেদের প্রোফাইল পাবলিক করেন।"
 
 #: templates/jobs/employer/candidates.html:9
-#, fuzzy
-#| msgid "Skill match"
 msgid "Skill"
-msgstr "দক্ষতার মিল"
+msgstr "দক্ষতা"
 
 #: templates/jobs/employer/candidates.html:10
 msgid "Hide people who already applied"
-msgstr ""
+msgstr "যারা ইতিমধ্যে আবেদন করেছেন তাদের লুকান"
 
 #: templates/jobs/employer/candidates.html:14
 msgid "Saved"
-msgstr ""
+msgstr "সংরক্ষিত"
 
 #: templates/jobs/employer/candidates.html:17
 msgid "Remove saved"
@@ -3120,11 +2787,11 @@ msgstr "আমন্ত্রণ জানান"
 
 #: templates/jobs/employer/candidates.html:23
 msgid "No public candidates match."
-msgstr ""
+msgstr "মিলে যাওয়া কোনো পাবলিক প্রার্থী নেই।"
 
 #: templates/jobs/employer/dashboard.html:18
 msgid "Manage your companies and job postings from one place."
-msgstr ""
+msgstr "এক জায়গা থেকেই আপনার কোম্পানি ও চাকরির বিজ্ঞপ্তিগুলো পরিচালনা করুন।"
 
 #: templates/jobs/employer/dashboard.html:22
 #: templates/jobs/employer/dashboard.html:164
@@ -3152,20 +2819,16 @@ msgid "Edit"
 msgstr "সম্পাদনা"
 
 #: templates/jobs/employer/dashboard.html:87
-#, fuzzy
-#| msgid "open jobs"
 msgid "My jobs"
-msgstr "টি খোলা চাকরি"
+msgstr "আমার চাকরিসমূহ"
 
 #: templates/jobs/employer/dashboard.html:88
 msgid "Openings you have posted"
 msgstr "আপনার পোস্ট করা পদসমূহ"
 
 #: templates/jobs/employer/dashboard.html:90
-#, fuzzy
-#| msgid "View my applications"
 msgid "View all applicants"
-msgstr "আমার আবেদনসমূহ দেখুন"
+msgstr "সব আবেদনকারী দেখুন"
 
 #: templates/jobs/employer/dashboard.html:100
 msgid "Posted"
@@ -3188,18 +2851,16 @@ msgid "Undo filled"
 msgstr "পূর্ণ অবস্থা বাতিল করুন"
 
 #: templates/jobs/employer/dashboard.html:161
-#, fuzzy
-#| msgid "open jobs"
 msgid "No jobs yet"
-msgstr "টি খোলা চাকরি"
+msgstr "এখনও কোনো চাকরি নেই"
 
 #: templates/jobs/employer/dashboard.html:162
 msgid "Post your first opening to start receiving applications."
-msgstr ""
+msgstr "আবেদন পেতে আপনার প্রথম চাকরির বিজ্ঞপ্তি প্রকাশ করুন।"
 
 #: templates/jobs/employer/dashboard.html:170
 msgid "Job list pagination"
-msgstr ""
+msgstr "চাকরির তালিকার পৃষ্ঠা"
 
 #: templates/jobs/employer/dashboard.html:174
 msgid "Previous"
@@ -3234,24 +2895,20 @@ msgid "e.g. Dhaka"
 msgstr "যেমন: ঢাকা"
 
 #: templates/jobs/jobs.html:40 templates/jobs/search.html:40
-#, fuzzy
-#| msgid "Categories"
 msgid "All categories"
-msgstr "বিভাগ"
+msgstr "সব বিভাগ"
 
 #: templates/jobs/jobs.html:51 templates/jobs/search.html:51
 msgid "Type"
 msgstr "ধরন"
 
 #: templates/jobs/jobs.html:53 templates/jobs/search.html:53
-#, fuzzy
-#| msgid "Account type"
 msgid "Any type"
-msgstr "অ্যাকাউন্টের ধরন"
+msgstr "যেকোনো ধরন"
 
 #: templates/jobs/jobs.html:60 templates/jobs/search.html:60
 msgid "Workplace"
-msgstr ""
+msgstr "কর্মস্থল"
 
 #: templates/jobs/jobs.html:62 templates/jobs/search.html:62
 msgid "Any workplace"
@@ -3266,10 +2923,8 @@ msgid "Minimum salary"
 msgstr "সর্বনিম্ন বেতন"
 
 #: templates/jobs/jobs.html:83 templates/jobs/search.html:83
-#, fuzzy
-#| msgid "Posted This Month"
 msgid "Posted within"
-msgstr "এই মাসে প্রকাশিত"
+msgstr "প্রকাশের সময়সীমা"
 
 #: templates/jobs/jobs.html:85 templates/jobs/search.html:85
 msgid "Any time"
@@ -3292,10 +2947,8 @@ msgid "Newest"
 msgstr "নতুনতম"
 
 #: templates/jobs/jobs.html:100 templates/jobs/search.html:100
-#, fuzzy
-#| msgid "Deadline reminder"
 msgid "Deadline nearest"
-msgstr "শেষ তারিখের স্মরণ"
+msgstr "নিকটতম শেষ তারিখ"
 
 #: templates/jobs/jobs.html:101 templates/jobs/search.html:101
 msgid "Salary highest"
@@ -3307,7 +2960,7 @@ msgstr "শীঘ্রই বন্ধ হবে (৭ দিন)"
 
 #: templates/jobs/jobs.html:110 templates/jobs/search.html:110
 msgid "Active filters applied."
-msgstr ""
+msgstr "সক্রিয় ফিল্টার প্রয়োগ করা হয়েছে।"
 
 #: templates/jobs/jobs.html:110 templates/jobs/search.html:110
 msgid "Clear all"
@@ -3322,17 +2975,15 @@ msgstr[1] "আমরা %(count)sটি খোলা চাকরি পেয�
 
 #: templates/jobs/jobs.html:169 templates/jobs/search.html:164
 msgid "Toggle favourite"
-msgstr ""
+msgstr "পছন্দ পরিবর্তন করুন"
 
 #: templates/jobs/jobs.html:179
-#, fuzzy
-#| msgid "No jobs available right now."
 msgid "No open jobs right now"
-msgstr "এখন কোনো চাকরি নেই।"
+msgstr "এই মুহূর্তে কোনো খোলা চাকরি নেই"
 
 #: templates/jobs/jobs.html:180
 msgid "Check back soon or try a different search."
-msgstr ""
+msgstr "শিগগিরই আবার দেখুন অথবা ভিন্নভাবে অনুসন্ধান করুন।"
 
 #: templates/jobs/jobs.html:181 templates/jobs/search.html:176
 msgid "Browse all jobs"
@@ -3348,11 +2999,11 @@ msgstr "পদ"
 
 #: templates/jobs/search.html:18
 msgid "Search results"
-msgstr ""
+msgstr "অনুসন্ধানের ফলাফল"
 
 #: templates/jobs/search.html:19
 msgid "Refine your position or location to find a better match."
-msgstr ""
+msgstr "আরও ভালো মিল পেতে পদ বা অবস্থান পরিমার্জন করুন।"
 
 #: templates/jobs/search.html:112
 #, python-format
@@ -3363,37 +3014,35 @@ msgstr[1] "আমরা %(count)sটি চাকরি পেয়েছি"
 
 #: templates/jobs/search.html:174
 msgid "No matching jobs"
-msgstr ""
+msgstr "মিলে যাওয়া কোনো চাকরি নেই"
 
 #: templates/jobs/search.html:175
 msgid "Try a broader title or another location."
-msgstr ""
+msgstr "আরও সাধারণ পদের নাম বা অন্য অবস্থান দিয়ে চেষ্টা করুন।"
 
 #: templates/jobs/search.html:181
 msgid "Search results pagination"
-msgstr ""
+msgstr "অনুসন্ধান ফলাফলের পৃষ্ঠা"
 
 #: templates/jobs/update.html:20
 msgid "Update position"
 msgstr "পদ আপডেট করুন"
 
 #: templates/jobs/update.html:21
-msgid ""
-"Keep the listing accurate so candidates see the latest requirements and "
-"deadline."
-msgstr ""
+msgid "Keep the listing accurate so candidates see the latest requirements and deadline."
+msgstr "বিজ্ঞপ্তিটি সঠিক রাখুন যাতে প্রার্থীরা সর্বশেষ যোগ্যতা ও শেষ তারিখ দেখতে পান।"
 
 #: templates/jobs/update.html:45
 msgid "Review the role details before saving your changes."
-msgstr ""
+msgstr "পরিবর্তনগুলো সংরক্ষণের আগে পদের বিবরণ যাচাই করে নিন।"
 
 #: templates/jobs/update.html:233
 msgid "Confirm the company profile linked to this position."
-msgstr ""
+msgstr "এই পদের সাথে যুক্ত কোম্পানির প্রোফাইল নিশ্চিত করুন।"
 
 #: templates/jobs/update.html:246
 msgid "Changes appear on the public listing after you save."
-msgstr ""
+msgstr "সংরক্ষণ করার পর পরিবর্তনগুলো পাবলিক তালিকায় দেখা যাবে।"
 
 #: templates/lang_selector.html:7 templates/lang_selector.html:22
 #: templates/lang_selector.html:24
@@ -3407,11 +3056,8 @@ msgstr "পাসওয়ার্ড পরিবর্তন করা হয
 
 #: templates/registration/password_change_done.html:15
 #, python-format
-msgid ""
-"Your password has been changed. We sent a confirmation email to %(email)s."
-msgstr ""
-"আপনার পাসওয়ার্ড পরিবর্তন করা হয়েছে। আমরা %(email)s ঠিকানায় একটি নিশ্চিতকরণ "
-"ইমেইল পাঠিয়েছি।"
+msgid "Your password has been changed. We sent a confirmation email to %(email)s."
+msgstr "আপনার পাসওয়ার্ড পরিবর্তন করা হয়েছে। আমরা %(email)s ঠিকানায় একটি নিশ্চিতকরণ ইমেইল পাঠিয়েছি।"
 
 #: templates/registration/password_change_form.html:15
 msgid "Enter your current password, then choose a new one."
@@ -3423,12 +3069,8 @@ msgid "Password has been reset"
 msgstr "পাসওয়ার্ড রিসেট করা হয়েছে"
 
 #: templates/registration/password_reset_complete.html:15
-msgid ""
-"Your password has been set. You can now sign in with your new password. We "
-"sent a confirmation email to your address."
-msgstr ""
-"আপনার পাসওয়ার্ড সেট করা হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে সাইন ইন করুন। আমরা আপনার "
-"ঠিকানায় একটি নিশ্চিতকরণ ইমেইল পাঠিয়েছি।"
+msgid "Your password has been set. You can now sign in with your new password. We sent a confirmation email to your address."
+msgstr "আপনার পাসওয়ার্ড সেট করা হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে সাইন ইন করুন। আমরা আপনার ঠিকানায় একটি নিশ্চিতকরণ ইমেইল পাঠিয়েছি।"
 
 #: templates/registration/password_reset_confirm.html:16
 msgid "Enter your new password twice to confirm it."
@@ -3443,12 +3085,8 @@ msgid "Password reset link is not valid"
 msgstr "পাসওয়ার্ড রিসেট লিংকটি বৈধ নয়"
 
 #: templates/registration/password_reset_confirm.html:52
-msgid ""
-"This link has expired or has already been used. Request a new password reset "
-"link."
-msgstr ""
-"এই লিংকটির মেয়াদ শেষ হয়েছে বা ইতিমধ্যে ব্যবহার করা হয়েছে। নতুন পাসওয়ার্ড রিসেট "
-"লিংকের অনুরোধ করুন।"
+msgid "This link has expired or has already been used. Request a new password reset link."
+msgstr "এই লিংকটির মেয়াদ শেষ হয়েছে বা ইতিমধ্যে ব্যবহার করা হয়েছে। নতুন পাসওয়ার্ড রিসেট লিংকের অনুরোধ করুন।"
 
 #: templates/registration/password_reset_confirm.html:54
 msgid "Request a new link"
@@ -3460,20 +3098,12 @@ msgid "Check your email"
 msgstr "আপনার ইমেইল দেখুন"
 
 #: templates/registration/password_reset_done.html:15
-msgid ""
-"If an account exists for the email you entered, a password reset link is on "
-"its way. Check your spam folder if it does not arrive within a few minutes."
-msgstr ""
-"আপনার দেওয়া ইমেইলের অ্যাকাউন্ট থাকলে পাসওয়ার্ড রিসেট লিংক পাঠানো হচ্ছে। কয়েক "
-"মিনিটে না এলে স্প্যাম ফোল্ডার দেখুন।"
+msgid "If an account exists for the email you entered, a password reset link is on its way. Check your spam folder if it does not arrive within a few minutes."
+msgstr "আপনার দেওয়া ইমেইলের অ্যাকাউন্ট থাকলে পাসওয়ার্ড রিসেট লিংক পাঠানো হচ্ছে। কয়েক মিনিটে না এলে স্প্যাম ফোল্ডার দেখুন।"
 
 #: templates/registration/password_reset_form.html:15
-msgid ""
-"Enter the email address for your account and we will email you a link to "
-"choose a new password."
-msgstr ""
-"আপনার অ্যাকাউন্টের ইমেইল ঠিকানা দিন, আমরা নতুন পাসওয়ার্ড বেছে নেওয়ার লিংক ইমেইল "
-"করব।"
+msgid "Enter the email address for your account and we will email you a link to choose a new password."
+msgstr "আপনার অ্যাকাউন্টের ইমেইল ঠিকানা দিন, আমরা নতুন পাসওয়ার্ড বেছে নেওয়ার লিংক ইমেইল করব।"
 
 #: templates/registration/password_reset_form.html:41
 msgid "Send reset link"
@@ -3492,10 +3122,8 @@ msgid "Resume preview"
 msgstr "রিজিউমির প্রিভিউ"
 
 #: templates/resumes/builder.html:33
-msgid ""
-"The full editor needs a wider screen. You can preview your resume and "
-"download it as PDF on your phone."
-msgstr ""
+msgid "The full editor needs a wider screen. You can preview your resume and download it as PDF on your phone."
+msgstr "সম্পূর্ণ এডিটরের জন্য বড় পর্দা প্রয়োজন। আপনি ফোনে আপনার রেজুমের প্রিভিউ দেখতে এবং PDF হিসেবে ডাউনলোড করতে পারবেন।"
 
 #: templates/resumes/builder.html:34 templates/resumes/builder.html:91
 #: templates/resumes/user_resumes.html:56
@@ -3508,47 +3136,39 @@ msgstr "টেমপ্লেটে ফিরুন"
 
 #: templates/resumes/builder.html:43
 msgid "Select a template"
-msgstr ""
+msgstr "একটি টেমপ্লেট নির্বাচন করুন"
 
 #: templates/resumes/builder.html:89
 msgid "FONT FAMILY"
-msgstr ""
+msgstr "ফন্ট ফ্যামিলি"
 
 #: templates/resumes/builder.html:90
-#, fuzzy
-#| msgid "Change password"
 msgid "Change Templates"
-msgstr "পাসওয়ার্ড পরিবর্তন করুন"
+msgstr "টেমপ্লেট পরিবর্তন করুন"
 
 #: templates/resumes/templates.html:5 templates/resumes/templates.html:24
 msgid "Resume templates"
 msgstr "রিজিউমি বিল্ডার"
 
 #: templates/resumes/templates.html:25
-msgid ""
-"Pick a template, name your resume, and open the builder to customize it."
-msgstr ""
+msgid "Pick a template, name your resume, and open the builder to customize it."
+msgstr "একটি টেমপ্লেট বেছে নিন, রেজুমের নাম দিন এবং কাস্টমাইজ করতে বিল্ডার খুলুন।"
 
 #: templates/resumes/templates.html:35
-#, fuzzy
-#| msgid "Categories"
 msgid "Template categories"
-msgstr "বিভাগ"
+msgstr "টেমপ্লেট বিভাগ"
 
 #: templates/resumes/templates.html:36
 msgid "All templates"
-msgstr ""
+msgstr "সব টেমপ্লেট"
 
 #: templates/resumes/templates.html:84
 msgid "Use template"
 msgstr "টেমপ্লেট ব্যবহার করুন"
 
 #: templates/resumes/templates.html:86
-msgid ""
-"Resumes are for candidates. Sign in with a candidate account to use this "
-"template."
-msgstr ""
-"রিজিউমি প্রার্থীদের জন্য। এই টেমপ্লেটটি ব্যবহার করতে প্রার্থী অ্যাকাউন্টে সাইন ইন করুন।"
+msgid "Resumes are for candidates. Sign in with a candidate account to use this template."
+msgstr "রিজিউমি প্রার্থীদের জন্য। এই টেমপ্লেটটি ব্যবহার করতে প্রার্থী অ্যাকাউন্টে সাইন ইন করুন।"
 
 #: templates/resumes/templates.html:88
 msgid "Sign in as a candidate to use this template"
@@ -3556,15 +3176,13 @@ msgstr "এই টেমপ্লেটটি ব্যবহার করতে
 
 #: templates/resumes/templates.html:97
 msgid "No templates available"
-msgstr ""
+msgstr "কোনো টেমপ্লেট উপলব্ধ নেই"
 
 #: templates/resumes/templates.html:98
 msgid "Active resume templates will appear here once they are published."
-msgstr ""
+msgstr "সক্রিয় রেজুমে টেমপ্লেট প্রকাশিত হলে এখানে দেখা যাবে।"
 
 #: templates/resumes/templates.html:110
-#, fuzzy
-#| msgid "Create ResumeCV"
 msgid "Create resume"
 msgstr "রেজুমে তৈরি করুন"
 
@@ -3574,21 +3192,19 @@ msgstr "রিজিউমি বিল্ডার"
 
 #: templates/resumes/templates.html:123
 msgid "e.g. Software engineer CV"
-msgstr ""
+msgstr "যেমন: সফটওয়্যার ইঞ্জিনিয়ার সিভি"
 
 #: templates/resumes/templates.html:129
 msgid "Save and open builder"
-msgstr ""
+msgstr "সংরক্ষণ করে বিল্ডার খুলুন"
 
 #: templates/resumes/user_resumes.html:21
 msgid "Open a resume to keep editing, or start a new one from a template."
-msgstr ""
+msgstr "সম্পাদনা চালিয়ে যেতে একটি রেজুমে খুলুন, অথবা টেমপ্লেট থেকে নতুন শুরু করুন।"
 
 #: templates/resumes/user_resumes.html:24
-#, fuzzy
-#| msgid "Create ResumeCV"
 msgid "Create new resume"
-msgstr "রেজুমে তৈরি করুন"
+msgstr "নতুন রেজুমে তৈরি করুন"
 
 #: templates/resumes/user_resumes.html:43
 msgid "Default"
@@ -3600,1311 +3216,8 @@ msgstr "আমার রিজিউমিগুলো"
 
 #: templates/resumes/user_resumes.html:66
 msgid "Choose a template to create your first resume."
-msgstr ""
+msgstr "আপনার প্রথম রেজুমে তৈরি করতে একটি টেমপ্লেট বেছে নিন।"
 
 #: templates/resumes/user_resumes.html:68
-#, fuzzy
-#| msgid "Browse open jobs"
 msgid "Browse templates"
-msgstr "খালি পদগুলো দেখুন"
-
-#: venv/lib/python3.12/site-packages/django/contrib/messages/apps.py:16
-msgid "Messages"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/contrib/sitemaps/apps.py:8
-msgid "Site Maps"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/contrib/staticfiles/apps.py:9
-msgid "Static Files"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/contrib/syndication/apps.py:7
-#, fuzzy
-#| msgid "Application"
-msgid "Syndication"
-msgstr "আবেদন"
-
-#. Translators: String used to replace omitted page numbers in elided page
-#. range generated by paginators, e.g. [1, 2, '…', 5, 6, 7, '…', 9, 10].
-#: venv/lib/python3.12/site-packages/django/core/paginator.py:33
-msgid "…"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/paginator.py:35
-msgid "That page number is not an integer"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/paginator.py:36
-msgid "That page number is less than 1"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/paginator.py:37
-msgid "That page contains no results"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:22
-msgid "Enter a valid value."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:70
-msgid "Enter a valid domain name."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:153
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:775
-msgid "Enter a valid URL."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:200
-msgid "Enter a valid integer."
-msgstr ""
-
-#. Translators: "letters" means latin letters: a-z and A-Z.
-#: venv/lib/python3.12/site-packages/django/core/validators.py:289
-msgid ""
-"Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:297
-msgid ""
-"Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or "
-"hyphens."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:309
-#: venv/lib/python3.12/site-packages/django/core/validators.py:318
-#: venv/lib/python3.12/site-packages/django/core/validators.py:332
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2299
-#, python-format
-msgid "Enter a valid %(protocol)s address."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:311
-msgid "IPv4"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:320
-#: venv/lib/python3.12/site-packages/django/utils/ipv6.py:43
-msgid "IPv6"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:334
-msgid "IPv4 or IPv6"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:375
-msgid "Enter only digits separated by commas."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:381
-#, python-format
-msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:416
-#, python-format
-msgid "Ensure this value is less than or equal to %(limit_value)s."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:425
-#, python-format
-msgid "Ensure this value is greater than or equal to %(limit_value)s."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:434
-#, python-format
-msgid "Ensure this value is a multiple of step size %(limit_value)s."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:441
-#, python-format
-msgid ""
-"Ensure this value is a multiple of step size %(limit_value)s, starting from "
-"%(offset)s, e.g. %(offset)s, %(valid_value1)s, %(valid_value2)s, and so on."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:473
-#, python-format
-msgid ""
-"Ensure this value has at least %(limit_value)d character (it has "
-"%(show_value)d)."
-msgid_plural ""
-"Ensure this value has at least %(limit_value)d characters (it has "
-"%(show_value)d)."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:491
-#, python-format
-msgid ""
-"Ensure this value has at most %(limit_value)d character (it has "
-"%(show_value)d)."
-msgid_plural ""
-"Ensure this value has at most %(limit_value)d characters (it has "
-"%(show_value)d)."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:514
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:366
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:405
-msgid "Enter a number."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:516
-#, python-format
-msgid "Ensure that there are no more than %(max)s digit in total."
-msgid_plural "Ensure that there are no more than %(max)s digits in total."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:521
-#, python-format
-msgid "Ensure that there are no more than %(max)s decimal place."
-msgid_plural "Ensure that there are no more than %(max)s decimal places."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:526
-#, python-format
-msgid ""
-"Ensure that there are no more than %(max)s digit before the decimal point."
-msgid_plural ""
-"Ensure that there are no more than %(max)s digits before the decimal point."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:597
-#, python-format
-msgid ""
-"File extension “%(extension)s” is not allowed. Allowed extensions are: "
-"%(allowed_extensions)s."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/core/validators.py:659
-msgid "Null characters are not allowed."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/base.py:1666
-#: venv/lib/python3.12/site-packages/django/forms/models.py:933
-msgid "and"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/base.py:1668
-#, python-format
-msgid "%(model_name)s with this %(field_labels)s already exists."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/constraints.py:22
-#, python-format
-msgid "Constraint “%(name)s” is violated."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:94
-msgid "- Select an option -"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:143
-#, python-format
-msgid "Value %(value)r is not a valid choice."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:144
-msgid "This field cannot be null."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:145
-msgid "This field cannot be blank."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:146
-#, python-format
-msgid "%(model_name)s with this %(field_label)s already exists."
-msgstr ""
-
-#. Translators: The 'lookup_type' is one of 'date', 'year' or
-#. 'month'. Eg: "Title must be unique for pub_date year"
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:150
-#, python-format
-msgid ""
-"%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:187
-#, python-format
-msgid "Field of type: %(field_type)s"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1203
-#, python-format
-msgid "“%(value)s” value must be either True or False."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1204
-#, python-format
-msgid "“%(value)s” value must be either True, False, or None."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1206
-msgid "Boolean (Either True or False)"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1256
-#, python-format
-msgid "String (up to %(max_length)s)"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1258
-msgid "String (unlimited)"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1367
-msgid "Comma-separated integers"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1468
-#, python-format
-msgid ""
-"“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD "
-"format."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1472
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1607
-#, python-format
-msgid ""
-"“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid "
-"date."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1476
-msgid "Date (without time)"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1603
-#, python-format
-msgid ""
-"“%(value)s” value has an invalid format. It must be in YYYY-MM-DD HH:MM[:ss[."
-"uuuuuu]][TZ] format."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1611
-#, python-format
-msgid ""
-"“%(value)s” value has the correct format (YYYY-MM-DD HH:MM[:ss[.uuuuuu]]"
-"[TZ]) but it is an invalid date/time."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1616
-msgid "Date (with time)"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1743
-#, python-format
-msgid "“%(value)s” value must be a decimal number."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1745
-msgid "Decimal number"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1947
-#, python-format
-msgid ""
-"“%(value)s” value has an invalid format. It must be in [DD] [[HH:]MM:]ss[."
-"uuuuuu] format."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1951
-msgid "Duration"
-msgstr "অবস্থান"
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2024
-msgid "File path"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2102
-#, python-format
-msgid "“%(value)s” value must be a float."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2104
-msgid "Floating point number"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2144
-#, python-format
-msgid "“%(value)s” value must be an integer."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2146
-msgid "Integer"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2242
-msgid "Big (8 byte) integer"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2259
-msgid "Small integer"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2267
-#, fuzzy
-#| msgid "Email address"
-msgid "IPv4 address"
-msgstr "ইমেইল ঠিকানা"
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2298
-#, fuzzy
-#| msgid "Email address"
-msgid "IP address"
-msgstr "ইমেইল ঠিকানা"
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2389
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2390
-#, python-format
-msgid "“%(value)s” value must be either None, True or False."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2392
-msgid "Boolean (Either True, False or None)"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2443
-msgid "Positive big integer"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2458
-msgid "Positive integer"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2473
-msgid "Positive small integer"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2489
-#, python-format
-msgid "Slug (up to %(max_length)s)"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2525
-msgid "Text"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2605
-#, python-format
-msgid ""
-"“%(value)s” value has an invalid format. It must be in HH:MM[:ss[.uuuuuu]] "
-"format."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2609
-#, python-format
-msgid ""
-"“%(value)s” value has the correct format (HH:MM[:ss[.uuuuuu]]) but it is an "
-"invalid time."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2613
-msgid "Time"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2721
-msgid "URL"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2745
-msgid "Raw binary data"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2748
-#, python-format
-msgid "“%(value)s” is not a valid binary value."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2821
-#, python-format
-msgid "“%(value)s” is not a valid UUID."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2823
-msgid "Universally unique identifier"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/files.py:247
-msgid "File"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/files.py:423
-msgid "Image"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/json.py:26
-msgid "A JSON object"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/json.py:28
-msgid "Value must be valid JSON."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/related.py:991
-#, python-format
-msgid "%(model)s instance with %(field)s %(value)r is not a valid choice."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/related.py:994
-msgid "Foreign Key (type determined by related field)"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/related.py:1369
-msgid "One-to-one relationship"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/related.py:1426
-#, python-format
-msgid "%(from)s-%(to)s relationship"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/related.py:1428
-#, python-format
-msgid "%(from)s-%(to)s relationships"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/db/models/fields/related.py:1476
-msgid "Many-to-many relationship"
-msgstr ""
-
-#. Translators: If found as last label character, these punctuation
-#. characters will prevent the default label_suffix to be appended to
-#. the label
-#: venv/lib/python3.12/site-packages/django/forms/boundfield.py:188
-msgid ":?.!"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:93
-msgid "This field is required."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:315
-msgid "Enter a whole number."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:486
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:1246
-msgid "Enter a valid date."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:509
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:1247
-msgid "Enter a valid time."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:536
-msgid "Enter a valid date/time."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:570
-msgid "Enter a valid duration."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:571
-#, python-brace-format
-msgid "The number of days must be between {min_days} and {max_days}."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:640
-msgid "No file was submitted. Check the encoding type on the form."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:641
-#, fuzzy
-#| msgid "Your application for %(title)s was submitted."
-msgid "No file was submitted."
-msgstr "%(title)s পদের জন্য আপনার আবেদন জমা দেওয়া হয়েছে।"
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:642
-msgid "The submitted file is empty."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:644
-#, python-format
-msgid "Ensure this filename has at most %(max)d character (it has %(length)d)."
-msgid_plural ""
-"Ensure this filename has at most %(max)d characters (it has %(length)d)."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:649
-msgid "Please either submit a file or check the clear checkbox, not both."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:717
-msgid ""
-"Upload a valid image. The file you uploaded was either not an image or a "
-"corrupted image."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:864
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:951
-#: venv/lib/python3.12/site-packages/django/forms/models.py:1625
-#, python-format
-msgid "Select a valid choice. %(value)s is not one of the available choices."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:953
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:1073
-#: venv/lib/python3.12/site-packages/django/forms/models.py:1623
-msgid "Enter a list of values."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:1074
-msgid "Enter a complete value."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:1318
-msgid "Enter a valid UUID."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/fields.py:1348
-msgid "Enter a valid JSON."
-msgstr ""
-
-#. Translators: This is the default suffix added to form field labels
-#: venv/lib/python3.12/site-packages/django/forms/forms.py:97
-msgid ":"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/forms.py:239
-#, python-format
-msgid "(Hidden field %(name)s) %(error)s"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/formsets.py:61
-#, python-format
-msgid ""
-"ManagementForm data is missing or has been tampered with. Missing fields: "
-"%(field_names)s. You may need to file a bug report if the issue persists."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/formsets.py:65
-#, python-format
-msgid "Please submit at most %(num)d form."
-msgid_plural "Please submit at most %(num)d forms."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.12/site-packages/django/forms/formsets.py:70
-#, python-format
-msgid "Please submit at least %(num)d form."
-msgid_plural "Please submit at least %(num)d forms."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.12/site-packages/django/forms/formsets.py:484
-#: venv/lib/python3.12/site-packages/django/forms/formsets.py:491
-msgid "Order"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/models.py:926
-#, python-format
-msgid "Please correct the duplicate data for %(field)s."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/models.py:931
-#, python-format
-msgid "Please correct the duplicate data for %(field)s, which must be unique."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/models.py:938
-#, python-format
-msgid ""
-"Please correct the duplicate data for %(field_name)s which must be unique "
-"for the %(lookup)s in %(date_field)s."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/models.py:947
-msgid "Please correct the duplicate values below."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/models.py:1385
-msgid "The inline value did not match the parent instance."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/models.py:1476
-msgid "Select a valid choice. That choice is not one of the available choices."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/models.py:1627
-#, python-format
-msgid "“%(pk)s” is not a valid value."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/utils.py:229
-#, python-format
-msgid ""
-"%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it "
-"may be ambiguous or it may not exist."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/widgets.py:573
-msgid "Clear"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/widgets.py:574
-msgid "Currently"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/widgets.py:575
-#, fuzzy
-#| msgid "Changed on"
-msgid "Change"
-msgstr "পরিবর্তনের তারিখ"
-
-#: venv/lib/python3.12/site-packages/django/forms/widgets.py:914
-msgid "Unknown"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/forms/widgets.py:915
-msgid "Yes"
-msgstr "হ্যাঁ"
-
-#: venv/lib/python3.12/site-packages/django/forms/widgets.py:916
-msgid "No"
-msgstr "না"
-
-#. Translators: %s is the name of a model, e.g. "No City matches the
-#. given query."
-#: venv/lib/python3.12/site-packages/django/shortcuts.py:105
-#: venv/lib/python3.12/site-packages/django/shortcuts.py:125
-#: venv/lib/python3.12/site-packages/django/shortcuts.py:149
-#: venv/lib/python3.12/site-packages/django/shortcuts.py:168
-#, python-format
-msgid "No %s matches the given query."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/tasks/base.py:35
-msgctxt "Task"
-msgid "Ready"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/tasks/base.py:37
-msgctxt "Task"
-msgid "Running"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/tasks/base.py:39
-msgctxt "Task"
-msgid "Failed"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/tasks/base.py:41
-msgctxt "Task"
-msgid "Successful"
-msgstr ""
-
-#. Translators: Please do not add spaces around commas.
-#: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:879
-msgid "yes,no,maybe"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:909
-#: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:926
-#, python-format
-msgid "%(size)d byte"
-msgid_plural "%(size)d bytes"
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:928
-#, python-format
-msgid "%s KB"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:930
-#, python-format
-msgid "%s MB"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:932
-#, python-format
-msgid "%s GB"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:934
-#, python-format
-msgid "%s TB"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:936
-#, python-format
-msgid "%s PB"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dateformat.py:74
-msgid "p.m."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dateformat.py:75
-msgid "a.m."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dateformat.py:80
-msgid "PM"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dateformat.py:81
-msgid "AM"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dateformat.py:153
-msgid "midnight"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dateformat.py:155
-msgid "noon"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:7
-msgid "Monday"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:8
-msgid "Tuesday"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:9
-msgid "Wednesday"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:10
-msgid "Thursday"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:11
-msgid "Friday"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:12
-msgid "Saturday"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:13
-msgid "Sunday"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:16
-msgid "Mon"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:17
-msgid "Tue"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:18
-msgid "Wed"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:19
-msgid "Thu"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:20
-msgid "Fri"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:21
-msgid "Sat"
-msgstr "অবস্থা"
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:22
-msgid "Sun"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:25
-msgid "January"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:26
-msgid "February"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:27
-msgid "March"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:28
-msgid "April"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:29
-msgid "May"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:30
-msgid "June"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:31
-msgid "July"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:32
-msgid "August"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:33
-msgid "September"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:34
-msgid "October"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:35
-msgid "November"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:36
-msgid "December"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:39
-msgid "jan"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:40
-msgid "feb"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:41
-msgid "mar"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:42
-msgid "apr"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:43
-msgid "may"
-msgstr "কোম্পানি"
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:44
-msgid "jun"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:45
-msgid "jul"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:46
-msgid "aug"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:47
-msgid "sep"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:48
-msgid "oct"
-msgstr "যোগাযোগ"
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:49
-msgid "nov"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:50
-msgid "dec"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:53
-msgctxt "abbrev. month"
-msgid "Jan."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:54
-msgctxt "abbrev. month"
-msgid "Feb."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:55
-msgctxt "abbrev. month"
-msgid "March"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:56
-msgctxt "abbrev. month"
-msgid "April"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:57
-msgctxt "abbrev. month"
-msgid "May"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:58
-msgctxt "abbrev. month"
-msgid "June"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:59
-msgctxt "abbrev. month"
-msgid "July"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:60
-msgctxt "abbrev. month"
-msgid "Aug."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:61
-msgctxt "abbrev. month"
-msgid "Sept."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:62
-msgctxt "abbrev. month"
-msgid "Oct."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:63
-msgctxt "abbrev. month"
-msgid "Nov."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:64
-msgctxt "abbrev. month"
-msgid "Dec."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:67
-msgctxt "alt. month"
-msgid "January"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:68
-msgctxt "alt. month"
-msgid "February"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:69
-msgctxt "alt. month"
-msgid "March"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:70
-msgctxt "alt. month"
-msgid "April"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:71
-msgctxt "alt. month"
-msgid "May"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:72
-msgctxt "alt. month"
-msgid "June"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:73
-msgctxt "alt. month"
-msgid "July"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:74
-msgctxt "alt. month"
-msgid "August"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:75
-msgctxt "alt. month"
-msgid "September"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:76
-msgctxt "alt. month"
-msgid "October"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:77
-msgctxt "alt. month"
-msgid "November"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/dates.py:78
-msgctxt "alt. month"
-msgid "December"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/ipv6.py:20
-msgid "This is not a valid IPv6 address."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/text.py:76
-#, python-format
-msgctxt "String to return when truncating text"
-msgid "%(truncated_text)s…"
-msgstr ""
-
-#. Translators: This string is used as a separator between list elements
-#: venv/lib/python3.12/site-packages/django/utils/text.py:318
-#: venv/lib/python3.12/site-packages/django/utils/timesince.py:135
-msgid ", "
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/utils/timesince.py:8
-#, python-format
-msgid "%(num)d year"
-msgid_plural "%(num)d years"
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.12/site-packages/django/utils/timesince.py:9
-#, python-format
-msgid "%(num)d month"
-msgid_plural "%(num)d months"
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.12/site-packages/django/utils/timesince.py:10
-#, python-format
-msgid "%(num)d week"
-msgid_plural "%(num)d weeks"
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.12/site-packages/django/utils/timesince.py:11
-#, python-format
-msgid "%(num)d day"
-msgid_plural "%(num)d days"
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.12/site-packages/django/utils/timesince.py:12
-#, python-format
-msgid "%(num)d hour"
-msgid_plural "%(num)d hours"
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.12/site-packages/django/utils/timesince.py:13
-#, python-format
-msgid "%(num)d minute"
-msgid_plural "%(num)d minutes"
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.12/site-packages/django/views/csrf.py:30
-msgid "Forbidden"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/csrf.py:31
-msgid "CSRF verification failed. Request aborted."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/csrf.py:35
-msgid ""
-"You are seeing this message because this HTTPS site requires a “Referer "
-"header” to be sent by your web browser, but none was sent. This header is "
-"required for security reasons, to ensure that your browser is not being "
-"hijacked by third parties."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/csrf.py:41
-msgid ""
-"If you have configured your browser to disable “Referer” headers, please re-"
-"enable them, at least for this site, or for HTTPS connections, or for “same-"
-"origin” requests."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/csrf.py:46
-msgid ""
-"If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or "
-"including the “Referrer-Policy: no-referrer” header, please remove them. The "
-"CSRF protection requires the “Referer” header to do strict referer checking. "
-"If you’re concerned about privacy, use alternatives like <a "
-"rel=\"noreferrer\" …> for links to third-party sites."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/csrf.py:55
-msgid ""
-"You are seeing this message because this site requires a CSRF cookie when "
-"submitting forms. This cookie is required for security reasons, to ensure "
-"that your browser is not being hijacked by third parties."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/csrf.py:61
-msgid ""
-"If you have configured your browser to disable cookies, please re-enable "
-"them, at least for this site, or for “same-origin” requests."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/csrf.py:67
-msgid "More information is available with DEBUG=True."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:44
-msgid "No year specified"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:64
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:115
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:214
-msgid "Date out of range"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:94
-msgid "No month specified"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:147
-msgid "No day specified"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:194
-msgid "No week specified"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:353
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:384
-#, python-format
-msgid "No %(verbose_name_plural)s available"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:680
-#, python-format
-msgid ""
-"Future %(verbose_name_plural)s not available because %(class_name)s."
-"allow_future is False."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/dates.py:720
-#, python-format
-msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/detail.py:56
-#, python-format
-msgid "No %(verbose_name)s found matching the query"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/list.py:70
-msgid "Page is not “last”, nor can it be converted to an int."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/list.py:77
-#, python-format
-msgid "Invalid page (%(page_number)s): %(message)s"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/generic/list.py:173
-#, python-format
-msgid "Empty list and “%(class_name)s.allow_empty” is False."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/static.py:49
-msgid "Directory indexes are not allowed here."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/static.py:51
-#, python-format
-msgid "“%(path)s” does not exist"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/static.py:68
-#: venv/lib/python3.12/site-packages/django/views/templates/directory_index.html:9
-#: venv/lib/python3.12/site-packages/django/views/templates/directory_index.html:12
-#, python-format
-msgid "Index of %(directory)s"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:7
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:197
-msgid "The install worked successfully! Congratulations!"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:199
-#, python-format
-msgid ""
-"View <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
-"target=\"_blank\" rel=\"noopener\">release notes</a> for Django %(version)s"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:201
-#, python-format
-msgid ""
-"You are seeing this page because <a href=\"https://docs.djangoproject.com/en/"
-"%(version)s/ref/settings/#debug\" target=\"_blank\" "
-"rel=\"noopener\">DEBUG=True</a> is in your settings file and you have not "
-"configured any URLs."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:220
-msgid "Django Documentation"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:221
-msgid "Topics, references, &amp; how-to’s"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:229
-msgid "Tutorial: A Polling App"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:230
-msgid "Get started with Django"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:238
-msgid "Django Community"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:239
-msgid "Connect, get help, or contribute"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/social_django/templates/social_django/error.html:8
-#: venv/lib/python3.12/site-packages/social_django/templates/social_django/error.html:12
-msgid "Authentication failed"
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/social_django/templates/social_django/error.html:15
-msgid "Return to the sign-in page and start login again."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/social_django/templates/social_django/error.html:17
-msgid "Return to the sign-in page and authenticate with your provider again."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/social_django/templates/social_django/error.html:19
-msgid "Check the information you entered and try again."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/social_django/templates/social_django/error.html:21
-msgid "Please try again later."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/social_django/templates/social_django/error.html:23
-msgid "Check your profile with the authentication provider and try again."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/social_django/templates/social_django/error.html:25
-msgid "Sign in using the account you already have."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/social_django/templates/social_django/error.html:27
-msgid "Please contact the site administrator for help."
-msgstr ""
-
-#: venv/lib/python3.12/site-packages/social_django/templates/social_django/error.html:30
-msgid ""
-"Your session may have expired, or cookies may be unavailable. Check that "
-"cookies are enabled for this site and restart login in the same browser and "
-"container."
-msgstr ""
-
-#~ msgid "Home"
-#~ msgstr "হোম"
+msgstr "টেমপ্লেটসমূহ দেখুন"

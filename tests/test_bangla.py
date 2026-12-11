@@ -40,10 +40,14 @@ class BanglaLabelTests(TestCase):
             "/bn/jobs/",
             "/bn/search/",
             "/bn/companies/",
+            "/bn/companies/featured/",
             "/bn/about-us/",
+            "/bn/faq/",
+            "/bn/contact/",
             "/bn/login/",
             "/bn/employee/register/",
             "/bn/employer/register/",
+            "/bn/employee/templates",
         ):
             with self.subTest(path=path):
                 response = self.client.get(path)
@@ -53,3 +57,7 @@ class BanglaLabelTests(TestCase):
     def test_translation_catalogue_is_compiled(self):
         with translation.override("bn"):
             self.assertEqual(translation.gettext("Logout"), "লগআউট")
+            self.assertEqual(translation.gettext("Password"), "পাসওয়ার্ড")
+            self.assertEqual(translation.gettext("Register as candidate"), "প্রার্থী হিসেবে নিবন্ধন করুন")
+            self.assertEqual(translation.gettext("For job seekers"), "চাকরিপ্রার্থীদের জন্য")
+            self.assertEqual(translation.gettext("Application deadline"), "আবেদনের শেষ তারিখ")

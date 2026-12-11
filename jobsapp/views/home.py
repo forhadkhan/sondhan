@@ -354,7 +354,7 @@ def contact_view(request):
 
             try:
                 send_mail(
-                    subject=f"{data['subject']} — from {data['name']}",
+                    subject=_("%(subject)s: from %(name)s") % {"subject": data["subject"], "name": data["name"]},
                     message=f"From: {data['name']} <{data['email']}>\nSubject: {data['subject']}\n\n{data['message']}",
                     from_email=None,
                     recipient_list=["support@sondhan.test"],

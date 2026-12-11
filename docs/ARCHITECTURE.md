@@ -114,9 +114,8 @@ Strings use `{% trans %}` / `{% blocktrans %}` in templates; Python model choice
 messages use `gettext_lazy`/`gettext`. Coverage: all templates were swept for `{% trans %}` in the 2026-12 TODO
 pass (mixed `{{ }}` sentences still fall back to English in Bangla where they were not converted to blocktrans).
 Workflow:
-`python manage.py makemessages -l bn` -> edit `locale/bn/LC_MESSAGES/django.po` -> `python manage.py compilemessages`
-(or `msgfmt -o django.mo django.po`). **Coverage today: every template carries trans tags and the catalogue holds 800+ msgids with the main UI strings
-translated to Bangla; `tests/test_bangla.py` renders each public `/bn/...` page and asserts Bangla text. Visual
+`python manage.py makemessages -l bn --ignore venv --no-obsolete --no-wrap` -> edit `locale/bn/LC_MESSAGES/django.po` -> `python manage.py compilemessages -l bn`
+(or `msgfmt -o django.mo django.po`). **Coverage today: every template carries trans tags and the catalogue holds 719 project msgids, all translated to Bangla (0 fuzzy, 0 untranslated); `tests/test_bangla.py` renders each public `/bn/...` page and asserts Bangla text. Visual
 Bangla check per page is in `TOTEST.md`.**
 
 ## 7. Configuration and data

@@ -30,7 +30,9 @@ class PasswordLengthMixin:
     def clean_password1(self):
         password = self.cleaned_data.get("password1")
         if password and len(password) > MAX_PASSWORD_LENGTH:
-            raise forms.ValidationError(f"Password must be at most {MAX_PASSWORD_LENGTH} characters")
+            raise forms.ValidationError(
+                _("Password must be at most %(max)d characters") % {"max": MAX_PASSWORD_LENGTH}
+            )
         return password
 
 
