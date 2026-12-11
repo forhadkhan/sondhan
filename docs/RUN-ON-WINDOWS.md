@@ -1,16 +1,16 @@
 # Run Sondhan on Windows 10 (no admin rights needed)
 
-**Honest note:** this was written and tested on Linux. It could not be run on Windows here. What was checked: all 34 packages
-(direct and indirect) have ready-made Windows 64-bit builds for Python 3.11 and 3.12, the code has no Linux-only calls, and the `.bat` scripts force UTF-8 so
+**Honest note:** this was written and tested on Linux. It could not be run on Windows here. What was checked: all packages
+(direct and indirect) have ready-made Windows 64-bit builds for Python 3.12, the code has no Linux-only calls, and the `.bat` scripts force UTF-8 so
 Bangla text prints in the Command Prompt. Every package in
-`requirements.txt` was checked to have a ready-made Windows (64-bit) build for Python 3.11 and 3.12, so nothing needs a compiler,
+`requirements.txt` was checked to have a ready-made Windows (64-bit) build for Python 3.12, so nothing needs a compiler,
 but the steps below are untested on a real Windows PC. If a step differs, the troubleshooting section lists the likely causes.
 
 Needs about 300 MB of disk and works on 4 GB RAM. No Docker, Redis or Elasticsearch.
 
 ## 1. Install Python (once)
 
-1. Download Python 3.11 or 3.12 (64-bit) from https://www.python.org/downloads/windows/.
+1. Download Python 3.12 or newer (64-bit) from https://www.python.org/downloads/windows/.
 2. In the installer tick **Add python.exe to PATH**, then choose **Install Now** (this installs for your user, no admin needed).
 3. Open **Command Prompt** (press the Windows key, type `cmd`) and check: `python --version`.
 
@@ -58,7 +58,7 @@ Bangla: http://127.0.0.1:8000/bn/ or the Language menu.
 
 1. **`'python' is not recognized`**: Python was installed without "Add to PATH". Run the installer again, choose Modify, tick the PATH option, or try `py` instead of `python` (`py -m venv venv`).
 2. **`running scripts is disabled` or activate does nothing in PowerShell**: use Command Prompt (`cmd`), not PowerShell, or run `venv\Scripts\python manage.py runserver` and `venv\Scripts\pip install -r requirements.txt` without activating.
-3. **`pip install` fails (timeout, "No matching distribution", or "building wheel")**: check the internet or proxy, then update pip with `python -m pip install --upgrade pip` and retry. "No matching distribution" usually means a 32-bit Python or a very new Python (3.13 and above were not checked): install 64-bit Python 3.11 or 3.12.
+3. **`pip install` fails (timeout, "No matching distribution", or "building wheel")**: check the internet or proxy, then update pip with `python -m pip install --upgrade pip` and retry. "No matching distribution" usually means a 32-bit Python or Python older than 3.12 (Django 6.1 needs 3.12+): install 64-bit Python 3.12 or newer.
 
 Other common messages: `ImproperlyConfigured: SECRET_KEY` means the `.env` file is missing (run the `copy` step);
 `port already in use` means run `python manage.py runserver 8001` and open port 8001.

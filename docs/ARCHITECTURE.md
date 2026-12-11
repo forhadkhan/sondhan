@@ -1,7 +1,7 @@
 # Sondhan: architecture
 
 > **Keep this file current.** Any change to apps, models, URLs, settings, templates, static assets, i18n or tooling
-> must update the matching section here in the same commit (see AGENTS.md). Last reviewed: 2026-11-24 (hand-over audit).
+> must update the matching section here in the same commit (see AGENTS.md). Last reviewed: 2026-12-11 (Django 6.1.4 upgrade).
 
 Sondhan is a skill-first job portal: employers publish openings, candidates build a profile of skills and apply.
 It is a **demo** that is presented as deployment-ready.
@@ -10,7 +10,7 @@ It is a **demo** that is presented as deployment-ready.
 
 | Layer | Choice |
 |---|---|
-| Language / framework | Python 3.11 or 3.12, Django 5.1.2 (server-rendered templates) |
+| Language / framework | Python 3.12 or newer, Django 6.1.4 (server-rendered templates) |
 | Database | SQLite (`db.sqlite3`, committed as a demo seed); no other database is configured |
 | Front end | Bootstrap 4 + one theme (`static/css/style.default.css`, minified, do not edit) + our own CSS |
 | API | Django REST Framework, SimpleJWT, drf-yasg (Swagger at `/api/swagger`) |
@@ -115,7 +115,8 @@ labels and errors, flash messages are English-only; see TODO.md). Workflow:
 - `jobs/settings.py`: reads `.env` through django-environ; SQLite by default; `LANGUAGES` en and bn; `LOCALE_PATHS`.
 - Demo data: `python manage.py setup_demo` (users, company "Demo Tech Ltd", 5 jobs, applicants) and
   `seed_portal_data` (categories, tags). Demo accounts are printed by `setup_demo`.
-- Email: env configured (`EMAIL_*` in `.env`); a real Gmail SMTP send was verified on 2026-12-11. HTML
+- Email: env configured (`EMAIL_*` in `.env`, mapped to Django 6.1's `MAILERS` dict in settings; SMTP options only when
+  the smtp backend is selected); a real Gmail SMTP send was verified on 2026-12-11. HTML
   email templates live in `templates/emails/` (`base.html` skeleton + 8 types; see `docs/DESIGN.md`
   section 9). Wired: password reset and the password-changed confirmation (`accounts/views.py`,
   `accounts/notifications.py`, multipart `.txt` + `.html`). Not wired yet: verify, application

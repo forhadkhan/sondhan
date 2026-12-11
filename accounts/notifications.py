@@ -34,4 +34,8 @@ def notify_password_changed(user, request=None):
         to=[user.email],
     )
     message.attach_alternative(html_body, "text/html")
-    return message.send(fail_silently=True)
+    try:
+        return message.send()
+    except Exception:
+        # A mail outage must never block the password change itself.
+        return 0

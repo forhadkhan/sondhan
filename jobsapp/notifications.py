@@ -20,10 +20,13 @@ def notify_applicant_status_changed(applicant):
     if applicant.comment:
         lines += ["", "Message from the employer:", applicant.comment]
     lines += ["", "Sondhan", "Skill-first hiring"]
-    return send_mail(
-        subject=f"Sondhan: your application for {job.title} is {applicant.get_status}",
-        message="\n".join(lines),
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        recipient_list=[applicant.user.email],
-        fail_silently=True,
-    )
+    try:
+        return send_mail(
+            subject=f"Sondhan: your application for {job.title} is {applicant.get_status}",
+            message="\n".join(lines),
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[applicant.user.email],
+        )
+    except Exception:
+        # A mail outage must never block the employer's status change.
+        return 0

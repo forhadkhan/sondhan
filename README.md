@@ -11,7 +11,7 @@ applicants, and job seekers search and apply.
 4. Password validators and input checks on login and registration, with tests.
 5. Bangla (bn) translation of the main screens.
 
-## Run it (Windows, Mac or Linux, Python 3.11 or newer)
+## Run it (Windows, Mac or Linux, Python 3.12 or newer)
 
 ```
 python -m venv venv

@@ -1,10 +1,10 @@
 @echo off
 rem Sondhan: one-time setup for Windows 10. Double-click this file, or run it in Command Prompt.
-rem Needs Python 3.11 or 3.12 (64-bit) with "Add python.exe to PATH" ticked.
+rem Needs Python 3.12 or newer (64-bit) with "Add python.exe to PATH" ticked.
 cd /d "%~dp0"
 where python >nul 2>nul
 if errorlevel 1 (
-  echo Python was not found. Install Python 3.11 or 3.12 from https://www.python.org/downloads/windows/
+  echo Python was not found. Install Python 3.12 or newer from https://www.python.org/downloads/windows/
   echo and tick "Add python.exe to PATH" in the installer. Then run this file again.
   pause
   exit /b 1

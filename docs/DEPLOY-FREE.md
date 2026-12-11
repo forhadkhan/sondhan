@@ -26,8 +26,8 @@ The pricing page and the help page disagree about MySQL in places. Not found on 
 
 1. Create a free account (use your own real email and a strong password of your own).
 2. Open a **Bash console** and run `git clone <your repository URL>` or upload the zip on the Files tab and unzip it in a Bash console.
-3. Create a virtualenv with a Python version that PythonAnywhere offers (3.11 or newer matches this project):
-   `mkvirtualenv --python=/usr/bin/python3.11 jobenv` then `cd` into the project folder and `pip install -r requirements.txt` (slow, be patient).
+3. Create a virtualenv with a Python version that PythonAnywhere offers (3.12 or newer matches this project; Django 6.1 needs 3.12+):
+   `mkvirtualenv --python=/usr/bin/python3.12 jobenv` then `cd` into the project folder and `pip install -r requirements.txt` (slow, be patient).
 4. Create `.env` in the project folder (same folder as `manage.py`):
    ```
    DEBUG=False

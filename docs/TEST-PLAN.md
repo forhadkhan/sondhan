@@ -1,6 +1,6 @@
 # Test plan and results
 
-Run on Linux (Python 3.12, Django 5.1.2, SQLite) on 2026-11-23. Not run on Windows.
+Run on Linux (Python 3.12, Django 6.1.4, SQLite) on 2026-12-11: `Ran 172 tests ... OK`. Not run on Windows.
 
 ## Summary
 

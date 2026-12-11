@@ -6,7 +6,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
 from social_core.backends.oauth import BaseOAuth2
-from social_core.exceptions import AuthForbidden, AuthTokenError, MissingBackend
+from social_core.exceptions import AuthConfigurationError, AuthCredentialError, AuthPolicyError
 from social_django.utils import load_backend, load_strategy
 
 from jobsapp.api.permissions import IsEmployee
@@ -53,7 +53,7 @@ class SocialLoginAPIView(GenericAPIView):
         try:
             backend = load_backend(strategy=strategy, name=provider, redirect_uri=None)
 
-        except MissingBackend:
+        except AuthConfigurationError:
             return Response({"error": "Please provide a valid provider"}, status=status.HTTP_400_BAD_REQUEST)
         try:
             if isinstance(backend, BaseOAuth2):
@@ -63,7 +63,7 @@ class SocialLoginAPIView(GenericAPIView):
             return Response(
                 {"error": {"access_token": "Invalid token", "details": str(error)}}, status=status.HTTP_400_BAD_REQUEST
             )
-        except AuthTokenError as error:
+        except AuthCredentialError as error:
             return Response({"error": "Invalid credentials", "details": str(error)}, status=status.HTTP_400_BAD_REQUEST)
 
         try:
@@ -72,7 +72,7 @@ class SocialLoginAPIView(GenericAPIView):
         except HTTPError as error:
             return Response({"error": "invalid token", "details": str(error)}, status=status.HTTP_400_BAD_REQUEST)
 
-        except AuthForbidden as error:
+        except AuthPolicyError as error:
             return Response({"error": "invalid token", "details": str(error)}, status=status.HTTP_400_BAD_REQUEST)
 
         if authenticated_user and authenticated_user.is_active:

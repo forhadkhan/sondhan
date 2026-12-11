@@ -53,10 +53,11 @@ runs on Windows 10). Order of work: P0 blockers, then P1, then the documents (th
 - [ ] **One working deploy path.** Dockerfile and Dockerfile.prod run `cp .env.dev.sample .env` (file missing) so builds
       fail; Dockerfile.prod installs pango/cairo for WeasyPrint; docker-compose.yml starts prometheus/grafana/node-exporter
       the app does not use; entrypoint.prod.sh is commented out; Procfile and prod compose use gunicorn which is not in
-      requirements.txt; `runtime.txt` says python-3.8.10 (Django 5.1 needs 3.10+). Decide one path (suggest: Dockerfile +
+      requirements.txt; `runtime.txt` is now python-3.12.3 and the CI workflow uses Python 3.12 (Django 6.1.4, upgraded
+      2026-12-11). Decide one path (suggest: Dockerfile +
       gunicorn + WhiteNoise + entrypoint with `migrate` and `collectstatic`; keep waitress/`run.bat` for Windows),
-      fix or delete the rest, set `runtime.txt` to 3.12, check `.github/workflows/pythonapp.yml` against the lean
-      requirements, then actually build and run it once.
+      fix or delete the rest, check `.github/workflows/pythonapp.yml` against the lean
+      requirements (its `black` step is not in requirements.txt), then actually build and run it once.
 - [ ] `docs/DEPLOY-FREE.md` says it was never tested: dry-run it and fix; document the media mapping
       (the EMAIL_* variables are now in `.env.sample`).
 - [ ] **Remove the social-auth leftovers** (backends in settings.py, pipeline, `social-auth/` URL, `social-auth-*` in
@@ -137,3 +138,5 @@ Report (`../report`), proposal (`../proposal`), deck (`../presentation`), all in
 - History squashed into a single initial commit; older hashes above were dropped
 - Report, proposal and deck rebuilt for the 163-test build, real names and no upstream credit; PDFs removed except the submitted proposal
 - Screenshots restored to `../assets/screenshots/` after the folder cleanup, and the report .docx rebuilt from Markdown (80 pages)
+- Upgraded Django 5.1.2 to 6.1.4 and every other dependency to its latest release (2026-12-11); Python 3.12+ now required,
+  mail settings moved to `MAILERS`, social-auth exceptions ported to core 7.x names; 172 tests pass, demo DB migrated
