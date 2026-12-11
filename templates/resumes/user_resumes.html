@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+{% block title %}
+    {% trans "My resumes" %}
+{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'css/resumes.css' %}"/>
+    <link rel="stylesheet" href="{% static 'css/employee.css' %}"/>
+{% endblock %}
+
+{% block content %}
+    <section class="employee-page resumes-page">
+        <div class="container">
+            <div class="employee-shell">
+                {% include "jobs/employee/_tabs.html" %}
+                <header class="employee-intro resumes-intro">
+                    <div>
+                        <h1>{% trans "My resumes" %}</h1>
+                        <p>{% trans "Open a resume to keep editing, or start a new one from a template." %}</p>
+                    </div>
+                    <a href="{% url 'jobs:employee-resume-templates' %}" class="resumes-btn resumes-btn--primary employee-btn employee-btn--primary">
+                        <i class="fa fa-plus" aria-hidden="true"></i> {% trans "Create new resume" %}
+                    </a>
+                </header>
+
+                {% if resumes %}
+                    <div class="resumes-grid">
+                        {% for resume in resumes %}
+                            <article class="resume-card">
+                                <a href="{% url 'jobs:employee-resume-builder' resume.code %}" class="resume-card-media" title="{% trans 'Edit' %} {{ resume.name }}">
+                                    {% if resume.template.thumbnail %}
+                                        <img src="{{ resume.template.thumbnail.url }}" alt="">
+                                    {% else %}
+                                        <div class="resume-card-media-fallback" aria-hidden="true">
+                                            <i class="fa fa-file-text-o"></i>
+                                        </div>
+                                    {% endif %}
+                                </a>
+                                <div class="resume-card-body">
+                                    <div>
+                                        <h2>{{ resume.name }}</h2>
+                                        <p class="resume-card-meta">
+                                            {{ resume.template.name }}
+                                            · Updated {{ resume.updated_at|timesince }} ago
+                                        </p>
+                                    </div>
+                                    <div class="resume-card-actions">
+                                        <a href="{% url 'jobs:employee-resume-builder' resume.code %}"
+                                           class="resumes-btn resumes-btn--primary resumes-btn--sm employee-btn employee-btn--primary">
+                                            {% trans "Edit" %}
+                                        </a>
+                                        <a href="{% url 'jobs:employee-resume-pdf' resume.id %}"
+                                           class="resumes-btn resumes-btn--ghost employee-btn employee-btn--secondary">
+                                            {% trans "Download PDF" %}
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="resumes-empty">
+                        <h2>{% trans "No resumes yet" %}</h2>
+                        <p>{% trans "Choose a template to create your first resume." %}</p>
+                        <a href="{% url 'jobs:employee-resume-templates' %}" class="resumes-btn resumes-btn--primary employee-btn employee-btn--primary">
+                            {% trans "Browse templates" %}
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+{% block title %}
+    {{ title }}
+{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}"/>
+{% endblock %}
+
+{% block content %}
+    <section class="auth-page">
+        <div class="container">
+            <div class="auth-shell">
+                <div class="auth-card">
+                    <h1>{% trans "Sign in" %}</h1>
+                    <p>{% trans "Welcome back. Enter your details to continue." %}</p>
+
+                    {% if form.errors %}
+                        {% for error in form.non_field_errors %}
+                            <div class="auth-alert" role="alert">{{ error|escape }}</div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form action="" method="post">
+                        {% csrf_token %}
+                        {% for field in form %}
+                            <div class="auth-field">
+                                <label for="id_{{ field.name }}">{{ field.label }}</label>
+                                {% if field.name == 'password' %}
+                                    <div class="auth-password-wrapper">
+                                        <input type="{{ field.field.widget.input_type }}"
+                                               class="form-control{% if field.errors %} is-invalid{% endif %}"
+                                               name="{{ field.name }}"
+                                               id="id_{{ field.name }}"
+                                               placeholder="{{ field.field.widget.attrs.placeholder }}"
+                                               value="{{ field.value|default:'' }}"
+                                               autocomplete="current-password">
+                                        <button type="button" class="auth-password-toggle" aria-label="{% trans 'Show password' %}" aria-pressed="false">
+                                            <i class="fa fa-eye" aria-hidden="true"></i>
+                                            <i class="fa fa-eye-slash" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                {% else %}
+                                    <input type="{{ field.field.widget.input_type }}"
+                                           class="form-control{% if field.errors %} is-invalid{% endif %}"
+                                           name="{{ field.name }}"
+                                           id="id_{{ field.name }}"
+                                           placeholder="{{ field.field.widget.attrs.placeholder }}"
+                                           value="{{ field.value|default:'' }}"
+                                           {% if field.name == 'password' %}autocomplete="current-password"{% endif %}>
+                                {% endif %}
+                                {% for error in field.errors %}
+                                    <span class="auth-field-error">{{ error|escape }}</span>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                        <button type="submit" class="auth-submit">
+                            <i class="fa fa-sign-in" aria-hidden="true"></i> {% trans "Log in" %}
+                        </button>
+                    </form>
+
+                    <p class="auth-footer">
+                        {% trans "New here?" %}
+                        <a href="{% url 'accounts:employee-register' %}">{% trans "Register as candidate" %}</a>
+                        or
+                        <a href="{% url 'accounts:employer-register' %}">{% trans "Register as employer" %}</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block javascripts %}
+    <script>
+        (function () {
+            // Show/hide password toggle
+            document.querySelectorAll('.auth-password-toggle').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var wrapper = this.closest('.auth-password-wrapper');
+                    var input = wrapper.querySelector('input');
+                    var isPassword = input.type === 'password';
+                    input.type = isPassword ? 'text' : 'password';
+                    this.setAttribute('aria-pressed', isPassword);
+                    this.setAttribute('aria-label', isPassword ? '{% trans "Hide password" %}' : '{% trans "Show password" %}');
+                });
+            });
+        })();
+    </script>
+{% endblock %}

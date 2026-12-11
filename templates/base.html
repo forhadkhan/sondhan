@@ -1,0 +1,296 @@
+{% load static %}
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>{% block title %} {% endblock %} - {% trans "Sondhan" %}</title>
+    <meta name="description" content="{% block meta_description %}Sondhan: skill-first hiring. Employers post jobs and review applicants, job seekers search and apply.{% endblock %}">
+    <meta name="theme-color" content="#0B6E4F">
+    <meta property="og:site_name" content="Sondhan">
+    <meta property="og:title" content="Sondhan: skill-first hiring">
+    <meta property="og:image" content="{% static 'img/logo-mark.png' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="all,follow">
+    <!-- Bootstrap CSS-->
+    <link rel="stylesheet"
+          href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+    <!-- Font Awesome CSS-->
+    <link rel="stylesheet"
+          href="{% static 'vendor/font-awesome/css/font-awesome.min.css' %}">
+    <!-- Fonts: Inter (English) and Noto Sans Bengali (Bangla), bundled locally-->
+    <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+    <!-- owl carousel-->
+    <link rel="stylesheet" href="{% static 'vendor/owl.carousel/assets/owl.carousel.css' %}">
+    <link rel="stylesheet" href="{% static 'vendor/owl.carousel/assets/owl.theme.default.css' %}">
+    <!-- theme stylesheet-->
+    <link rel="stylesheet" href="{% static 'css/style.default.css' %}" id="theme-stylesheet">
+    <!-- Custom stylesheet - for your changes-->
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+    <link rel="stylesheet" href="{% static 'vendor/toastr/toastr.min.css' %}"/>
+    {% block styles %}{% endblock %}
+    <!-- Favicon-->
+    <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+    <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="48x48">
+    <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+</head>
+<body>
+<!-- navbar-->
+{% csrf_token %}
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="{% trans "Main menu" %}">
+        <div class="container">
+            <a href="{% url 'jobs:home' %}" class="navbar-brand">
+                <img src="{% static 'img/logo.svg' %}" alt="Sondhan" width="128" height="32">
+            </a>
+            <button type="button" data-toggle="collapse" data-target="#siteNav"
+                    aria-controls="siteNav" aria-expanded="false" aria-label="{% trans "Menu" %}"
+                    class="navbar-toggler">
+                <span class="navbar-toggler__bars" aria-hidden="true"></span>
+            </button>
+            <div id="siteNav" class="collapse navbar-collapse">
+                {% with request.resolver_match.url_name as url_name %}
+                    <ul class="navbar-nav nav-main">
+                        <li class="nav-item">
+                            <a href="{% url 'jobs:jobs' %}" class="nav-link"{% if url_name == 'jobs' %} aria-current="page"{% endif %}><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></svg>{% trans "Jobs" %}<svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'jobs:company-list' %}" class="nav-link"{% if url_name == 'company-list' %} aria-current="page"{% endif %}><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg>{% trans "Companies" %}<svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'jobs:employee-resume-templates' %}" class="nav-link"{% if url_name == 'templates' %} aria-current="page"{% endif %}><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>{% trans "Resume builder" %}<svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav nav-user">
+                        {% include "lang_selector.html" %}
+                        {% if request.user.is_authenticated and request.user.role == 'employer' %}
+                            <li class="nav-item dropdown nav-account">
+                                <button type="button" class="nav-account__toggle dropdown-toggle"
+                                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <span class="avatar nav-avatar avatar-placeholder">
+                                        {% if request.user.avatar %}
+                                            <img src="{{ request.user.avatar.url }}" alt="">
+                                        {% else %}
+                                            {{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper }}
+                                        {% endif %}
+                                    </span>
+                                    <span class="nav-account__name">{{ request.user.first_name }}</span>
+                                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <div class="dropdown-identity">
+                                        <span class="avatar dropdown-avatar avatar-placeholder">
+                                            {% if request.user.avatar %}
+                                                <img src="{{ request.user.avatar.url }}" alt="">
+                                            {% else %}
+                                                {{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper }}
+                                            {% endif %}
+                                        </span>
+                                        <span>
+                                            <strong>{{ request.user.first_name }} {{ request.user.last_name }}</strong>
+                                            <span>{% trans "Employer" %}</span>
+                                        </span>
+                                    </div>
+                                    <div class="dropdown-divider"></div>
+                                    <a href="{% url 'jobs:employer-dashboard' %}"
+                                       class="dropdown-item{% if url_name == 'employer-dashboard' %} active{% endif %}">
+                                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></svg> {% trans "Dashboard" %}
+                                    </a>
+                                    <a href="{% url 'jobs:employer-all-applicants' %}"
+                                       class="dropdown-item{% if url_name == 'employer-all-applicants' %} active{% endif %}">
+                                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg> {% trans "Applicants" %}
+                                    </a>
+                                    <a href="{% url 'jobs:employer-analytics' %}"
+                                       class="dropdown-item{% if url_name == 'employer-analytics' %} active{% endif %}">
+                                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></svg> {% trans "Analytics" %}
+                                    </a>
+                                    <a href="{% url 'jobs:employer-jobs-create' %}"
+                                       class="dropdown-item{% if url_name == 'employer-jobs-create' %} active{% endif %}">
+                                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg> {% trans "Post a new job" %}
+                                    </a>
+                                    <a href="{% url 'accounts:employer-profile-update' %}"
+                                       class="dropdown-item{% if url_name == 'employer-profile-update' %} active{% endif %}">
+                                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></svg> {% trans "Edit Profile" %}
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <form method="post" action="{% url 'accounts:logout' %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-item">
+                                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg> {% trans "Logout" %}
+                                        </button>
+                                    </form>
+                                </div>
+                            </li>
+                        {% elif request.user.is_authenticated and request.user.role == 'employee' %}
+                            <li class="nav-item dropdown nav-account">
+                                <button type="button" class="nav-account__toggle dropdown-toggle"
+                                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <span class="avatar nav-avatar avatar-placeholder">
+                                        {% if request.user.avatar %}
+                                            <img src="{{ request.user.avatar.url }}" alt="">
+                                        {% else %}
+                                            {{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper }}
+                                        {% endif %}
+                                    </span>
+                                    <span class="nav-account__name">{{ request.user.first_name }} {{ request.user.last_name }}</span>
+                                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <div class="dropdown-identity">
+                                        <span class="avatar dropdown-avatar avatar-placeholder">
+                                            {% if request.user.avatar %}
+                                                <img src="{{ request.user.avatar.url }}" alt="">
+                                            {% else %}
+                                                {{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper }}
+                                            {% endif %}
+                                        </span>
+                                        <span>
+                                            <strong>{{ request.user.first_name }} {{ request.user.last_name }}</strong>
+                                            <span>{% trans "Candidate" %}</span>
+                                        </span>
+                                    </div>
+                                    <div class="dropdown-divider"></div>
+                                    <a href="{% url 'jobs:employee-favorites' %}"
+                                       class="dropdown-item{% if url_name == 'employee-favorites' %} active{% endif %}">
+                                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg> {% trans "Favorites" %}
+                                    </a>
+                                    <a href="{% url 'jobs:employee-my-applications' %}"
+                                       class="dropdown-item{% if url_name == 'employee-my-applications' %} active{% endif %}">
+                                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></svg> {% trans "My Applications" %}
+                                    </a>
+                                    <a href="{% url 'jobs:employee-resumes' %}"
+                                       class="dropdown-item{% if url_name == 'employee-resumes' %} active{% endif %}">
+                                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg> {% trans "My resumes" %}
+                                    </a>
+                                    <a href="{% url 'jobs:employee-profile-update' %}"
+                                       class="dropdown-item{% if url_name == 'employee-profile-update' %} active{% endif %}">
+                                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></svg> {% trans "Edit Profile" %}
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <form method="post" action="{% url 'accounts:logout' %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-item">
+                                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg> {% trans "Logout" %}
+                                        </button>
+                                    </form>
+                                </div>
+                            </li>
+                        {% else %}
+                            <li class="nav-item">
+                                <a href="{% url 'accounts:login' %}" class="nav-link nav-login{% if url_name == 'login' %} active{% endif %}"
+                                   {% if url_name == 'login' %}aria-current="page"{% endif %}><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 17 5-5-5-5" /> <path d="M15 12H3" /> <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /></svg>{% trans "Login" %}<svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a>
+                            </li>
+                            <li class="nav-item dropdown nav-register">
+                                <button type="button" class="nav-cta dropdown-toggle"
+                                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    {% trans "Register" %}
+                                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <div class="dropdown-header">{% trans "Register" %}</div>
+                                    <a href="{% url 'accounts:employee-register' %}"
+                                       class="dropdown-item{% if url_name == 'employee-register' %} active{% endif %}">
+                                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg> {% trans "Employee" %}
+                                    </a>
+                                    <a href="{% url 'accounts:employer-register' %}"
+                                       class="dropdown-item{% if url_name == 'employer-register' %} active{% endif %}">
+                                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10h.01" /> <path d="M12 14h.01" /> <path d="M12 6h.01" /> <path d="M16 10h.01" /> <path d="M16 14h.01" /> <path d="M16 6h.01" /> <path d="M8 10h.01" /> <path d="M8 14h.01" /> <path d="M8 6h.01" /> <path d="M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" /> <rect x="4" y="2" width="16" height="20" rx="2" /></svg> {% trans "Employers" %}
+                                    </a>
+                                </div>
+                            </li>
+                        {% endif %}
+                    </ul>
+                {% endwith %}
+            </div>
+        </div>
+    </nav>
+</header>
+<div class="page-wrapper">
+    <main class="page-content">
+        {% if messages %}
+            <div class="container">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %} {% endblock %}
+    </main>
+</div>
+<footer class="site-footer">
+    <div class="site-footer__main">
+        <div class="container">
+            <div class="site-footer__grid">
+                <div class="site-footer__brand">
+                    <a href="{% url 'jobs:home' %}" class="site-footer__mark">
+                        <img src="{% static 'img/logo-mark.svg' %}" alt="" width="28" height="28" loading="lazy">
+                        <span>{% trans "Sondhan" %}</span>
+                    </a>
+                    <p>{% trans "Skill-first hiring. Employers post openings and review applicants; job seekers search and apply." %}</p>
+                </div>
+                <nav class="site-footer__col" aria-label="{% trans "Explore" %}">
+                    <h3>{% trans "Explore" %}</h3>
+                    <ul class="site-footer__links">
+                        <li><a href="{% url 'jobs:jobs' %}">{% trans "Browse jobs" %}</a></li>
+                        <li><a href="{% url 'jobs:company-list' %}">{% trans "Companies" %}</a></li>
+                        <li><a href="{% url 'jobs:employee-resume-templates' %}">{% trans "Resume builder" %}</a></li>
+                        <li><a href="/{{ LANGUAGE_CODE }}/about-us/">{% trans "About us" %}</a></li>
+                    </ul>
+                </nav>
+                <nav class="site-footer__col" aria-label="{% trans "For employers" %}">
+                    <h3>{% trans "For employers" %}</h3>
+                    <ul class="site-footer__links">
+                        <li><a href="{% url 'accounts:employer-register' %}">{% trans "Create account" %}</a></li>
+                        <li><a href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a></li>
+                        {% if not request.user.is_authenticated or request.user.role != 'employee' %}
+                            <li><a href="{% url 'jobs:employer-jobs-create' %}">{% trans "Post a job" %}</a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                <div class="site-footer__col">
+                    <h3>{% trans "Contact" %}</h3>
+                    <ul class="site-footer__links">
+                        <li>
+                            <a href="mailto:support@sondhan.test">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg> support@sondhan.test
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="site-footer__bar">
+        <div class="container site-footer__bar-inner">
+            <p>&copy; {% now "Y" %} {% trans "Sondhan" %}.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
+<script src="{% static 'vendor/popper.js/umd/popper.min.js' %}"></script>
+<script src="{% static 'vendor/bootstrap/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'vendor/jquery.cookie/jquery.cookie.js' %}"></script>
+<script src="{% static 'vendor/owl.carousel/owl.carousel.min.js' %}"></script>
+<script src="{% static 'vendor/bootstrap-select/js/bootstrap-select.min.js' %}"></script>
+<script src="{% static 'js/front.js' %}"></script>
+<script src="{% static 'js/custom.js' %}"></script>
+<script src="{% static 'vendor/toastr/toastr.min.js' %}"></script>
+{% block javascripts %}{% endblock %}
+
+<script type="text/javascript">
+    function changeLanguage(event) {
+    }
+</script>
+
+</body>
+
+</html>

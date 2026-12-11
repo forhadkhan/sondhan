@@ -1,0 +1,80 @@
+{% load i18n %}
+{% get_available_languages as languages %}
+{% get_current_language as LANGUAGE_CODE %}
+
+<li class="nav-item dropdown nav-lang">
+    <button type="button" class="nav-link dropdown-toggle" data-toggle="dropdown"
+            aria-haspopup="true" aria-expanded="false" aria-label="{% trans "Language" %}">
+        <svg class="nav-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>
+        <span class="lang-code">{{ LANGUAGE_CODE|slice:":2"|upper }}</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+    </button>
+
+    <form action="{% url 'set_language' %}" method="post" id="change-language-form">
+        {% csrf_token %}
+        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+        <input name="language" type="hidden" value="{{ LANGUAGE_CODE }}">
+    </form>
+
+    <!-- mobile only: label on the left, English | বাংলা segmented toggle on the right -->
+    <div class="nav-lang-row">
+        <span class="nav-lang-label">
+            <svg class="nav-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg> {% trans "Language" %}
+        </span>
+        <span class="nav-lang-segments" role="group" aria-label="{% trans "Language" %}">
+            {% for lang_code, lang_name in languages %}
+                {% get_language_info for lang_code as lang_info %}
+                <button type="button" data-lang-code="{{ lang_code }}"
+                        class="lang-seg{% if lang_code == LANGUAGE_CODE %} is-active{% endif %}"
+                        {% if lang_code == LANGUAGE_CODE %}aria-pressed="true"{% else %}aria-pressed="false"{% endif %}>{{ lang_info.name_local }}</button>
+            {% endfor %}
+        </span>
+    </div>
+
+    <div class="dropdown-menu dropdown-menu-right">
+        {% for lang_code, lang_name in languages %}
+            {% get_language_info for lang_code as lang_info %}
+            {% language lang_code %}
+                <a href="/{{ lang_code }}/" data-lang-code="{{ lang_code }}" class="dropdown-item lang-chip"
+                   {% if lang_code == LANGUAGE_CODE %}aria-current="true"{% endif %}>{{ lang_info.name_local }}</a>
+            {% endlanguage %}
+        {% endfor %}
+    </div>
+</li>
+<script>
+(function () {
+    var KEY = "sondhan-scroll";
+    // after a language switch, return to the same scroll position on the same page
+    try {
+        var saved = JSON.parse(sessionStorage.getItem(KEY) || "null");
+        sessionStorage.removeItem(KEY);
+        if (saved && saved.y > 0) {
+            window.addEventListener("load", function () { window.scrollTo(0, saved.y); });
+        }
+    } catch (e) {}
+
+    var form = document.getElementById("change-language-form");
+    if (!form) return;
+    document.querySelectorAll("[data-lang-code]").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+            var target = link.getAttribute("data-lang-code");
+            form.elements["language"].value = target;
+            // same page in the target language: swap the prefix ourselves, because
+            // Django's translate_url leaves `next` unchanged when the language
+            // cookie already holds the target language
+            var segments = window.location.pathname.split("/");
+            if (segments.length > 1 && segments[1].length === 2) {
+                segments[1] = target;
+            } else {
+                segments.splice(1, 0, target);
+            }
+            form.elements["next"].value = segments.join("/") + window.location.search + window.location.hash;
+            try {
+                sessionStorage.setItem(KEY, JSON.stringify({ y: window.pageYOffset }));
+            } catch (e) {}
+            form.submit();
+        });
+    });
+})();
+</script>

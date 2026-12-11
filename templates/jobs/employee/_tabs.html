@@ -1,0 +1,38 @@
+{% load i18n %}
+{% load url_replace %}
+<nav class="employee-tabs" aria-label="{% trans 'Employee dashboard sections' %}">
+    <ul class="employee-tabs-list" role="tablist">
+        <li role="presentation">
+            <a href="{% url 'jobs:employee-resumes' %}"
+               class="employee-tab {% if request.resolver_match.url_name in 'employee-resumes employee-resume-templates employee-resume-create employee-resume-builder' %}active{% endif %}"
+               role="tab" aria-selected="{% if request.resolver_match.url_name in 'employee-resumes employee-resume-templates employee-resume-create employee-resume-builder' %}true{% else %}false{% endif %}">
+                <i class="fa fa-file-text-o" aria-hidden="true"></i>
+                <span>{% trans "Resumes" %}</span>
+            </a>
+        </li>
+        <li role="presentation">
+            <a href="{% url 'jobs:employee-my-applications' %}"
+               class="employee-tab {% if request.resolver_match.url_name == 'employee-my-applications' %}active{% endif %}"
+               role="tab" aria-selected="{% if request.resolver_match.url_name == 'employee-my-applications' %}true{% else %}false{% endif %}">
+                <i class="fa fa-briefcase" aria-hidden="true"></i>
+                <span>{% trans "Applications" %}</span>
+            </a>
+        </li>
+        <li role="presentation">
+            <a href="{% url 'jobs:employee-favorites' %}"
+               class="employee-tab {% if request.resolver_match.url_name == 'employee-favorites' %}active{% endif %}"
+               role="tab" aria-selected="{% if request.resolver_match.url_name == 'employee-favorites' %}true{% else %}false{% endif %}">
+                <i class="fa fa-star" aria-hidden="true"></i>
+                <span>{% trans "Favorites" %}</span>
+            </a>
+        </li>
+        <li role="presentation">
+            <a href="{% url 'jobs:employee-profile-update' %}"
+               class="employee-tab {% if request.resolver_match.url_name == 'employee-profile-update' %}active{% endif %}"
+               role="tab" aria-selected="{% if request.resolver_match.url_name == 'employee-profile-update' %}true{% else %}false{% endif %}">
+                <i class="fa fa-user" aria-hidden="true"></i>
+                <span>{% trans "Profile" %}</span>
+            </a>
+        </li>
+    </ul>
+</nav>

@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+    Applicants
+{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'css/employer.css' %}"/>
+{% endblock %}
+
+{% block content %}
+    <section class="employer-page">
+        <div class="container">
+            <div class="employer-shell">
+                <a href="{% url 'jobs:employer-dashboard' %}" class="employer-back">
+                    <i class="fa fa-chevron-left" aria-hidden="true"></i> Back to dashboard
+                </a>
+
+                <header class="employer-intro">
+                    <div>
+                        <h1>Applicants</h1>
+                        <p>People who applied for <strong>{{ job.title }}</strong>, best skill match first.
+                            {% if required_skills %}Required skills: {{ required_skills|join:", " }}.{% endif %}</p>
+                    </div>
+                    <div class="employer-intro-actions">
+                        <a href="{% url 'jobs:jobs-detail' job.id %}" class="employer-btn employer-btn--secondary">
+                            View job
+                        </a>
+                    </div>
+                </header>
+
+                {% if applicants %}
+                    <div class="employer-applicant-grid">
+                        {% for applicant in applicants %}
+                            <article class="employer-applicant">
+                                <img src="{% static 'img/avatar.png' %}" alt="" class="employer-applicant-avatar">
+                                <div class="employer-applicant-body">
+                                    <h2 class="employer-applicant-name">
+                                        <a href="{% url 'jobs:applied-applicant-view' applicant.job.id applicant.id %}">
+                                            {{ applicant.user.get_full_name|default:applicant.user.email }}
+                                        </a>
+                                        {% if applicant.status == 1 %}
+                                            <span class="employer-badge employer-badge--warning">Pending</span>
+                                        {% elif applicant.status == 2 %}
+                                            <span class="employer-badge employer-badge--success">Accepted</span>
+                                        {% else %}
+                                            <span class="employer-badge employer-badge--danger">Rejected</span>
+                                        {% endif %}
+                                    </h2>
+
+                                    {% if applicant.match_percent is not None %}
+                                        <p class="employer-applicant-meta">
+                                            <span class="employer-badge {% if applicant.match_percent >= 70 %}employer-badge--success{% elif applicant.match_percent >= 40 %}employer-badge--warning{% else %}employer-badge--danger{% endif %}"
+                                                  data-testid="skill-match">Skill match {{ applicant.match_percent }}%</span>
+                                        </p>
+                                        {% if applicant.matched_skills or applicant.missing_skills %}
+                                            <div class="employer-skill-list">
+                                                {% for skill in applicant.matched_skills %}
+                                                    <span class="employer-skill" title="Has this skill">{{ skill }}</span>
+                                                {% endfor %}
+                                                {% for skill in applicant.missing_skills %}
+                                                    <span class="employer-skill" style="opacity:.5" title="Missing skill">{{ skill }}</span>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                    {% else %}
+                                        <p class="employer-applicant-meta">Skill match: not available (this job lists no skills)</p>
+                                    {% endif %}
+
+                                    <p class="employer-applicant-meta">
+                                        Applied {{ applicant.created_at|date:"M j, Y" }}
+                                    </p>
+
+                                    <div class="employer-actions">
+                                        <a href="{% url 'jobs:applied-applicant-view' applicant.job.id applicant.id %}"
+                                           class="employer-btn employer-btn--ghost">
+                                            Review
+                                        </a>
+                                        <a href="mailto:{{ applicant.user.email }}?subject=Regarding {{ job.title }}"
+                                           class="employer-btn employer-btn--ghost">
+                                            <i class="fa fa-envelope" aria-hidden="true"></i> Contact
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="employer-panel">
+                        <div class="employer-empty">
+                            <h3>No applicants yet</h3>
+                            <p>When candidates apply to this role, they will appear here.</p>
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% if is_paginated %}
+                    <nav class="employer-pagination" aria-label="Applicants pagination">
+                        <ul class="pagination">
+                            {% if page_obj.has_previous %}
+                                <li class="page-item">
+                                    <a href="?page={{ page_obj.previous_page_number }}" class="page-link">&laquo;</a>
+                                </li>
+                            {% else %}
+                                <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+                            {% endif %}
+                            {% for i in page_obj.paginator.page_range %}
+                                {% if page_obj.number == i %}
+                                    <li class="page-item active"><span class="page-link">{{ i }}</span></li>
+                                {% elif i > page_obj.number|add:'-3' and i < page_obj.number|add:'3' %}
+                                    <li class="page-item"><a href="?page={{ i }}" class="page-link">{{ i }}</a></li>
+                                {% elif i == 1 or i == page_obj.paginator.num_pages %}
+                                    <li class="page-item"><a href="?page={{ i }}" class="page-link">{{ i }}</a></li>
+                                {% elif i == page_obj.number|add:'-3' or i == page_obj.number|add:'3' %}
+                                    <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+                                {% endif %}
+                            {% endfor %}
+                            {% if page_obj.has_next %}
+                                <li class="page-item">
+                                    <a href="?page={{ page_obj.next_page_number }}" class="page-link">&raquo;</a>
+                                </li>
+                            {% else %}
+                                <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

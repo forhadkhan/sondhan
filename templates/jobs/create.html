@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load tag_exists %}
+{% block title %}
+    {{ title }}
+{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap-select/css/bootstrap-select.min.css' %}">
+    <link href="{% static 'vendor/select2/select2.min.css' %}" rel="stylesheet"/>
+    <link rel="stylesheet" href="{% static 'css/select2-bootstrap.css' %}"/>
+    <link rel="stylesheet" href="{% static 'css/job-form.css' %}"/>
+{% endblock %}
+
+{% block content %}
+    <section class="job-form-page">
+        <div class="container">
+            <div class="job-form-shell">
+                <header class="job-form-intro">
+                    <h1>Add a new position</h1>
+                    <p>Share accurate role details so candidates know what you need and how to apply.</p>
+                </header>
+
+                {% if form.errors %}
+                    <div class="job-form-alerts" role="alert">
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                                <div class="job-form-alert">
+                                    <strong>{{ field.label }}:</strong>
+                                    <span>{{ error|escape }}</span>
+                                </div>
+                            {% endfor %}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <form id="job-main-form" method="post" action="" class="job-add-form">
+                    {% csrf_token %}
+
+                    <section class="job-form-panel" aria-labelledby="job-details-heading">
+                        <div class="job-form-section-head">
+                            <span class="job-form-step" aria-hidden="true">1</span>
+                            <div>
+                                <h2 id="job-details-heading">Job details</h2>
+                                <p>Describe the role, requirements, and when applications close.</p>
+                            </div>
+                        </div>
+
+                        <div class="job-form-grid">
+                            <div class="job-form-field job-form-field--full">
+                                <label for="title">Job title</label>
+                                <input id="title" name="title" type="text" class="form-control"
+                                       placeholder="e.g. Senior Frontend Engineer"
+                                       value="{{ form.title.value|default_if_none:"" }}">
+                            </div>
+
+                            <div class="job-form-field job-form-field--full">
+                                <label for="description">Job description</label>
+                                <textarea id="description" name="description" rows="5"
+                                          class="form-control">{{ form.description.value|default_if_none:"" }}</textarea>
+                            </div>
+
+                            <div class="job-form-field">
+                                <label for="salary">Salary <span class="job-form-hint">(optional if negotiable)</span></label>
+                                <input id="salary" name="salary" type="number" min="1000" class="form-control"
+                                       placeholder="e.g. 50000"
+                                       value="{{ form.salary.value|default_if_none:"" }}">
+                            </div>
+
+                            <div class="job-form-field">
+                                <label for="tags">Required skills</label>
+                                <select id="tags" class="js-select2 form-control" name="tags"
+                                        multiple="multiple" data-placeholder="Select skills">
+                                    {% for tag in tags %}
+                                        {% tag_exists tag.id form.tags.value as tag_already_exists %}
+                                        <option value="{{ tag.id }}" {% if tag_already_exists %}
+                                                selected {% endif %}>{{ tag.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="job-form-field">
+                                <label for="location">Location</label>
+                                <input id="location" name="location" type="text"
+                                       placeholder="e.g. Dhaka, Bangladesh"
+                                       class="form-control"
+                                       value="{{ form.location.value|default_if_none:"" }}">
+                            </div>
+
+                            <div class="job-form-field">
+                                <label for="type">Employment type</label>
+                                <select id="type" name="type" class="form-control">
+                                    <option value="1" {% if form.type.value == "1" %} selected {% endif %}>Full time</option>
+                                    <option value="2" {% if form.type.value == "2" %} selected {% endif %}>Part time</option>
+                                    <option value="3" {% if form.type.value == "3" %} selected {% endif %}>Internship</option>
+                                </select>
+                            </div>
+
+                            <div class="job-form-field">
+                                <label for="id_category">Category</label>
+                                <select id="id_category" name="category" class="form-control" required>
+                                    <option value="">Select a category</option>
+                                    {% for category in categories %}
+                                        <option value="{{ category.id }}"
+                                            {% if form.category.value|stringformat:"s" == category.id|stringformat:"s" %} selected{% endif %}>
+                                            {{ category.name }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="job-form-field">
+                                <label for="id_workplace_type">Workplace type</label>
+                                <select id="id_workplace_type" name="workplace_type" class="form-control">
+                                    <option value="on_site" {% if form.workplace_type.value == "on_site" %} selected {% endif %}>On-site</option>
+                                    <option value="remote" {% if form.workplace_type.value == "remote" %} selected {% endif %}>Remote</option>
+                                    <option value="hybrid" {% if form.workplace_type.value == "hybrid" %} selected {% endif %}>Hybrid</option>
+                                </select>
+                            </div>
+
+                            <div class="job-form-field">
+                                <label for="id_experience_level">Experience level</label>
+                                <select id="id_experience_level" name="experience_level" class="form-control">
+                                    <option value="entry" {% if form.experience_level.value == "entry" %} selected {% endif %}>Entry level</option>
+                                    <option value="mid" {% if form.experience_level.value == "mid" %} selected {% endif %}>Mid level</option>
+                                    <option value="senior" {% if form.experience_level.value == "senior" %} selected {% endif %}>Senior level</option>
+                                    <option value="lead" {% if form.experience_level.value == "lead" %} selected {% endif %}>Lead/Staff</option>
+                                </select>
+                            </div>
+
+                            <div class="job-form-field">
+                                <label for="vacancy">Openings</label>
+                                <input id="vacancy" name="vacancy" type="number" min="1" class="form-control"
+                                       value="{{ form.vacancy.value|default_if_none:"" }}">
+                            </div>
+
+                            <div class="job-form-field">
+                                <label for="id_salary_currency">Salary currency</label>
+                                <select id="id_salary_currency" name="salary_currency" class="form-control">
+                                    <option value="BDT" {% if form.salary_currency.value == "BDT" or not form.salary_currency.value %} selected {% endif %}>BDT</option>
+                                    <option value="USD" {% if form.salary_currency.value == "USD" %} selected {% endif %}>USD</option>
+                                    <option value="EUR" {% if form.salary_currency.value == "EUR" %} selected {% endif %}>EUR</option>
+                                    <option value="GBP" {% if form.salary_currency.value == "GBP" %} selected {% endif %}>GBP</option>
+                                    <option value="INR" {% if form.salary_currency.value == "INR" %} selected {% endif %}>INR</option>
+                                </select>
+                            </div>
+
+                            <div class="job-form-field">
+                                <label for="id_salary_period">Salary period</label>
+                                <select id="id_salary_period" name="salary_period" class="form-control">
+                                    <option value="month" {% if form.salary_period.value == "month" or not form.salary_period.value %} selected {% endif %}>Per month</option>
+                                    <option value="year" {% if form.salary_period.value == "year" %} selected {% endif %}>Per year</option>
+                                    <option value="hour" {% if form.salary_period.value == "hour" %} selected {% endif %}>Per hour</option>
+                                </select>
+                            </div>
+
+                            <div class="job-form-field">
+                                <label for="id_status">Status</label>
+                                <select id="id_status" name="status" class="form-control">
+                                    <option value="published" {% if form.status.value == "published" or not form.status.value %} selected {% endif %}>Published</option>
+                                    <option value="draft" {% if form.status.value == "draft" %} selected {% endif %}>Draft</option>
+                                    <option value="closed" {% if form.status.value == "closed" %} selected {% endif %}>Closed</option>
+                                </select>
+                            </div>
+
+                            <div class="job-form-field">
+                                <label for="id_application_deadline">Application deadline</label>
+                                <input id="id_application_deadline" name="application_deadline" type="date" class="form-control"
+                                       value="{{ form.application_deadline.value|date:'Y-m-d'|default:form.application_deadline.value }}">
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="job-form-panel" aria-labelledby="company-details-heading">
+                        <div class="job-form-section-head">
+                            <span class="job-form-step" aria-hidden="true">2</span>
+                            <div>
+                                <h2 id="company-details-heading">Company</h2>
+                                <p>Choose which company profile this position belongs to.</p>
+                            </div>
+                        </div>
+
+                        <div class="job-form-grid">
+                            <div class="job-form-field job-form-field--full">
+                                <label for="id_company">Company profile</label>
+                                {{ form.company }}
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="job-form-actions">
+                        <p class="job-form-actions-note">You can edit this listing later from your dashboard.</p>
+                        <button type="submit" class="job-form-submit">
+                            <i class="fa fa-check" aria-hidden="true"></i>
+                            Save and publish
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block javascripts %}
+    <script src="{% static 'vendor/select2/select2.min.js' %}"></script>
+    <script>
+        $(document).ready(function () {
+            $('.js-select2').select2();
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+{% block title %}
+    {% trans "Resume templates" %}
+{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'css/resumes.css' %}"/>
+    {% if user.is_authenticated and user.role == 'employee' %}
+        <link rel="stylesheet" href="{% static 'css/employee.css' %}"/>
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    <section class="employee-page resumes-page">
+        <div class="container">
+            <div class="employee-shell">
+                {% if user.is_authenticated and user.role == 'employee' %}
+                    {% include "jobs/employee/_tabs.html" %}
+                {% endif %}
+                <header class="employee-intro resumes-intro">
+                    <div>
+                        <h1>{% trans "Resume templates" %}</h1>
+                        <p>{% trans "Pick a template, name your resume, and open the builder to customize it." %}</p>
+                    </div>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'jobs:employee-resumes' %}" class="resumes-btn resumes-btn--secondary employee-btn employee-btn--secondary">
+                            <i class="fa fa-arrow-left" aria-hidden="true"></i> {% trans "My resumes" %}
+                        </a>
+                    {% endif %}
+                </header>
+
+                {% if categories %}
+                    <div class="resumes-filters" aria-label="Template categories">
+                        <span class="resumes-chip">All templates</span>
+                        {% for category in categories %}
+                            <span class="resumes-chip">{{ category.name }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% if templates %}
+                    <div class="resumes-grid">
+                        {% for template in templates %}
+                            <article class="resume-card">
+                                <a href="#"
+                                   class="resume-card-media btn_builder_template"
+                                   data-id="{{ template.id }}"
+                                   data-toggle="modal"
+                                   data-target="#createModal"
+                                   title="Use {{ template.name }}">
+                                    {% if template.thumbnail %}
+                                        <img src="{{ template.thumbnail.url }}" alt="{{ template.name }}">
+                                    {% else %}
+                                        <div class="resume-card-media-fallback" aria-hidden="true">
+                                            <i class="fa fa-file-text-o"></i>
+                                        </div>
+                                    {% endif %}
+                                    {% if template.is_premium %}
+                                        <span class="resume-card-badge resume-card-badge--premium">Premium</span>
+                                    {% else %}
+                                        <span class="resume-card-badge resume-card-badge--free">Free</span>
+                                    {% endif %}
+                                </a>
+                                <div class="resume-card-body">
+                                    <div>
+                                        <h2>{{ template.name }}</h2>
+                                        {% if template.category %}
+                                            <p class="resume-card-meta">{{ template.category.name }}</p>
+                                        {% endif %}
+                                    </div>
+                                    <div class="resume-card-actions">
+                                        <a href="#"
+                                           class="resumes-btn resumes-btn--primary resumes-btn--sm btn_builder_template"
+                                           data-id="{{ template.id }}"
+                                           data-toggle="modal"
+                                           data-target="#createModal">
+                                            Use template
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="resumes-empty">
+                        <h2>No templates available</h2>
+                        <p>Active resume templates will appear here once they are published.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="modal fade" id="createModal" tabindex="-1" role="dialog" aria-labelledby="createModalLabel"
+             aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="createModalLabel">Create resume</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <form action="{% url 'jobs:employee-resume-create' %}" method="post">
+                        {% csrf_token %}
+                        <div class="modal-body">
+                            <input type="number" class="form-control" name="template" hidden required
+                                   id="template_id_builder">
+                            <div class="form-group mb-0">
+                                <label for="page-name" class="col-form-label">{% trans "Resume name" %}</label>
+                                <input type="text" class="form-control" name="name" required id="page-name"
+                                       placeholder="{% trans 'e.g. Software engineer CV' %}">
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="resumes-btn resumes-btn--ghost employee-btn employee-btn--secondary" data-dismiss="modal">{% trans "Cancel" %}</button>
+                            <button type="submit" class="resumes-btn resumes-btn--primary resumes-btn--sm employee-btn employee-btn--primary" id="saveandbuilder">
+                                {% trans "Save and open builder" %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

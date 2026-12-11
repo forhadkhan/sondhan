@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+{% block title %}
+    {% if role == 'employee' %}{% trans "Create candidate account" %}{% else %}{% trans "Create employer account" %}{% endif %}
+{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}"/>
+{% endblock %}
+
+{% block content %}
+    <section class="auth-page">
+        <div class="container">
+            <div class="auth-shell">
+                <div class="auth-card">
+                    <div class="auth-role-toggle" role="tablist" aria-label="{% trans 'Account type' %}">
+                        <button role="tab"
+                                id="tab-employee"
+                                class="auth-role-btn {% if role == 'employee' %}active{% endif %}"
+                                aria-selected="{% if role == 'employee' %}true{% else %}false{% endif %}"
+                                aria-controls="panel-employee"
+                                data-url="{% url 'accounts:employee-register' %}">
+                            <i class="fa fa-user" aria-hidden="true"></i> {% trans "Candidate" %}
+                        </button>
+                        <button role="tab"
+                                id="tab-employer"
+                                class="auth-role-btn {% if role == 'employer' %}active{% endif %}"
+                                aria-selected="{% if role == 'employer' %}true{% else %}false{% endif %}"
+                                aria-controls="panel-employer"
+                                data-url="{% url 'accounts:employer-register' %}">
+                            <i class="fa fa-building" aria-hidden="true"></i> {% trans "Employer" %}
+                        </button>
+                    </div>
+
+                    <h1>{% if role == 'employee' %}{% trans "Create candidate account" %}{% else %}{% trans "Create employer account" %}{% endif %}</h1>
+
+                    {% if form.errors %}
+                        {% for error in form.non_field_errors %}
+                            <div class="auth-alert" role="alert">{{ error|escape }}</div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form action="" method="post" novalidate>
+                        {% csrf_token %}
+                        {% for field in form %}
+                            {% if field.name == 'gender' %}
+                                <div class="auth-field">
+                                    <label>{% trans "Gender" %}</label>
+                                    <div class="auth-radio-group">
+                                        <label class="auth-radio" for="gender-male">
+                                            <input type="radio" name="gender" id="gender-male" value="male"
+                                                   {% if field.value == 'male' %}checked{% endif %}>
+                                            {% trans "Male" %}
+                                        </label>
+                                        <label class="auth-radio" for="gender-female">
+                                            <input type="radio" name="gender" id="gender-female" value="female"
+                                                   {% if field.value == 'female' %}checked{% endif %}>
+                                            {% trans "Female" %}
+                                        </label>
+                                    </div>
+                                    {% for error in field.errors %}
+                                        <span class="auth-field-error">{{ error|escape }}</span>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <div class="auth-field">
+                                    <label for="id_{{ field.name }}">{{ field.label }}</label>
+                                    {% if field.name == 'password1' or field.name == 'password2' %}
+                                        <div class="auth-password-wrapper">
+                                            <input type="{{ field.field.widget.input_type }}"
+                                                   class="form-control{% if field.errors %} is-invalid{% endif %}"
+                                                   name="{{ field.name }}"
+                                                   id="id_{{ field.name }}"
+                                                   placeholder="{{ field.field.widget.attrs.placeholder }}"
+                                                   value="{{ field.value|default:'' }}"
+                                                   {% if field.name == 'password1' %}autocomplete="new-password"{% endif %}>
+                                            <button type="button" class="auth-password-toggle" aria-label="{% trans 'Show password' %}" aria-pressed="false">
+                                                <i class="fa fa-eye" aria-hidden="true"></i>
+                                                <i class="fa fa-eye-slash" aria-hidden="true"></i>
+                                            </button>
+                                        </div>
+                                    {% else %}
+                                        <input type="{{ field.field.widget.input_type }}"
+                                               class="form-control{% if field.errors %} is-invalid{% endif %}"
+                                               name="{{ field.name }}"
+                                               id="id_{{ field.name }}"
+                                               placeholder="{{ field.field.widget.attrs.placeholder }}"
+                                               value="{{ field.value|default:'' }}"
+                                               {% if field.name == 'password1' %}autocomplete="new-password"{% endif %}>
+                                    {% endif %}
+                                    {% if field.name == 'password1' %}
+                                        <div class="auth-password-meter" aria-live="polite" hidden>
+                                            <div class="auth-password-meter-bar" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"></div>
+                                            <ul class="auth-password-rules">
+                                                <li data-rule="length">{% trans "At least 8 characters" %}</li>
+                                                <li data-rule="upper">{% trans "One uppercase letter" %}</li>
+                                                <li data-rule="lower">{% trans "One lowercase letter" %}</li>
+                                                <li data-rule="digit">{% trans "One number" %}</li>
+                                                <li data-rule="symbol">{% trans "One symbol (!@#$% etc.)" %}</li>
+                                            </ul>
+                                        </div>
+                                    {% endif %}
+                                    {% for error in field.errors %}
+                                        <span class="auth-field-error">{{ error|escape }}</span>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                        <button type="submit" class="auth-submit">
+                            <i class="fa fa-user-plus" aria-hidden="true"></i> {% trans "Create account" %}
+                        </button>
+                    </form>
+
+                    <p class="auth-footer">
+                        {% trans "Already registered?" %}
+                        <a href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block javascripts %}
+    <script>
+        (function () {
+            // Role toggle - switches between candidate/employer register pages
+            document.querySelectorAll('.auth-role-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    window.location.href = this.dataset.url;
+                });
+            });
+
+            // Show/hide password toggle (works for login and register)
+            document.querySelectorAll('.auth-password-toggle').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var wrapper = this.closest('.auth-password-wrapper');
+                    var input = wrapper.querySelector('input');
+                    var isPassword = input.type === 'password';
+                    input.type = isPassword ? 'text' : 'password';
+                    this.setAttribute('aria-pressed', isPassword);
+                    this.setAttribute('aria-label', isPassword ? '{% trans "Hide password" %}' : '{% trans "Show password" %}');
+                });
+            });
+
+            // Live password validation
+            var pwInput = document.getElementById('id_password1');
+            var meter = document.querySelector('.auth-password-meter');
+            var bar = document.querySelector('.auth-password-meter-bar');
+            var rules = document.querySelectorAll('.auth-password-rules li');
+
+            if (pwInput && meter) {
+                pwInput.addEventListener('focus', function () { meter.hidden = false; });
+                pwInput.addEventListener('blur', function () {
+                    // Keep meter visible if there's text or errors
+                    if (!this.value && !this.classList.contains('is-invalid')) {
+                        meter.hidden = true;
+                    }
+                });
+                pwInput.addEventListener('input', function () {
+                    var val = this.value;
+                    var checks = {
+                        length: val.length >= 8,
+                        upper: /[A-Z]/.test(val),
+                        lower: /[a-z]/.test(val),
+                        digit: /[0-9]/.test(val),
+                        symbol: /[^A-Za-z0-9]/.test(val)
+                    };
+                    var passed = Object.values(checks).filter(Boolean).length;
+                    bar.style.width = (passed / 5 * 100) + '%';
+                    bar.setAttribute('aria-valuenow', passed);
+                    bar.className = 'auth-password-meter-bar';
+                    if (passed <= 1) bar.classList.add('weak');
+                    else if (passed <= 3) bar.classList.add('medium');
+                    else bar.classList.add('strong');
+
+                    rules.forEach(function (li) {
+                        var rule = li.dataset.rule;
+                        li.classList.toggle('met', checks[rule]);
+                    });
+                });
+            }
+        })();
+    </script>
+{% endblock %}

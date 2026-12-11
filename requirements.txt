@@ -1,0 +1,24 @@
+# Lean requirements for running the portal locally (Windows 10 / Linux / macOS, Python 3.11 or 3.12).
+# Only the packages the code imports are listed; pip installs their dependencies automatically.
+# Every package here and every dependency it pulls in has a prebuilt Windows wheel (no compiler needed).
+#
+# Removed from the upstream file: elasticsearch*, django-prometheus, prometheus_client, graphene*,
+# graphql-*, django-graphql-jwt, coreapi*, django-oauth-toolkit, django-rest-framework-social-oauth2,
+# django-extensions, django-braces, psycopg2-binary, gunicorn, weasyprint and developer tooling.
+# They were unused by the code and are not needed on a demo laptop.
+
+Django==5.1.2
+django-environ==0.11.2
+django-cors-headers==4.4.0
+whitenoise==6.7.0
+djangorestframework==3.15.2
+djangorestframework-simplejwt==5.3.1
+drf-yasg==1.21.7
+setuptools==75.8.0  # drf-yasg 1.21.7 imports pkg_resources, which Python 3.12 venvs do not include
+social-auth-app-django==5.4.2
+social-auth-core==4.5.4
+pillow==12.2.0
+
+# used by the automated tests only
+factory_boy==3.3.3
+Faker==37.1.0

@@ -1,0 +1,257 @@
+# Bengali translation of the Sondhan main navigation and login page.
+# Compile with: python manage.py compilemessages (needs GNU gettext). The compiled django.mo is committed
+# so Windows users do not need gettext.
+msgid ""
+msgstr ""
+"Project-Id-Version: Sondhan\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Home"
+msgstr "হোম"
+
+msgid "Jobs"
+msgstr "চাকরি"
+
+msgid "Companies"
+msgstr "কোম্পানি"
+
+msgid "Create ResumeCV"
+msgstr "রেজুমে তৈরি করুন"
+
+msgid "About Us"
+msgstr "আমাদের সম্পর্কে"
+
+msgid "Favorites"
+msgstr "পছন্দের তালিকা"
+
+msgid "My Applications"
+msgstr "আমার আবেদনসমূহ"
+
+msgid "My resumes"
+msgstr "আমার রেজুমে"
+
+msgid "Logout"
+msgstr "লগআউট"
+
+msgid "Dashboard"
+msgstr "ড্যাশবোর্ড"
+
+msgid "Applicants"
+msgstr "আবেদনকারীগণ"
+
+msgid "Analytics"
+msgstr "বিশ্লেষণ"
+
+msgid "Post a new job"
+msgstr "নতুন চাকরি দিন"
+
+msgid "Edit Profile"
+msgstr "প্রোফাইল সম্পাদনা"
+
+msgid "Employee"
+msgstr "চাকরিপ্রার্থী"
+
+msgid "Employers"
+msgstr "নিয়োগকর্তা"
+
+msgid "Register"
+msgstr "নিবন্ধন"
+
+msgid "Login"
+msgstr "লগইন"
+
+msgid "Browse jobs"
+msgstr "চাকরি খুঁজুন"
+
+msgid "Resume builder"
+msgstr "রেজুমে বিল্ডার"
+
+msgid "About us"
+msgstr "আমাদের সম্পর্কে"
+
+msgid "Create account"
+msgstr "অ্যাকাউন্ট খুলুন"
+
+msgid "Sign in"
+msgstr "সাইন ইন"
+
+msgid "Post a job"
+msgstr "চাকরি দিন"
+
+msgid "Explore"
+msgstr "এক্সপ্লোর"
+
+msgid "For employers"
+msgstr "নিয়োগকর্তাদের জন্য"
+
+msgid "Welcome back. Enter your details to continue."
+msgstr "স্বাগতম। চালিয়ে যেতে আপনার তথ্য দিন।"
+
+msgid "Log in"
+msgstr "লগ ইন"
+
+msgid "New here?"
+msgstr "নতুন?"
+
+msgid "Candidate"
+msgstr "প্রার্থী"
+
+msgid "Employer"
+msgstr "নিয়োগকর্তা"
+
+msgid "English"
+msgstr "English"
+
+msgid "Bengali"
+msgstr "বাংলা"
+
+msgid "Position"
+msgstr "অবস্থান"
+
+msgid "Language"
+msgstr "ভাষা"
+
+msgid "Skill-based job matching"
+msgstr "দক্ষতাভিত্তিক চাকরি মিলানো"
+
+msgid "Find a job that matches"
+msgstr "খুঁজে নিন"
+
+msgid "your skills"
+msgstr "আপনার দক্ষতার সাথে মানানসই চাকরি"
+
+msgid "Search jobs by title or location, apply online and follow the status of your application."
+msgstr "পদের নাম বা স্থান দিয়ে চাকরি খুঁজুন, অনলাইনে আবেদন করুন এবং আবেদনের অবস্থা দেখুন।"
+
+msgid "Job title, keyword, company"
+msgstr "পদের নাম, কীওয়ার্ড, কোম্পানি"
+
+msgid "Location"
+msgstr "স্থান"
+
+msgid "Find Job"
+msgstr "চাকরি খুঁজুন"
+
+msgid "Live Jobs"
+msgstr "চালু চাকরি"
+
+msgid "Candidates"
+msgstr "চাকরিপ্রার্থী"
+
+msgid "New This Month"
+msgstr "এই মাসে নতুন"
+
+msgid "What this portal"
+msgstr "এই পোর্টাল কী"
+
+msgid "does"
+msgstr "করে"
+
+msgid "Three things job seekers and employers get here."
+msgstr "চাকরিপ্রার্থী ও নিয়োগকর্তারা এখানে তিনটি সুবিধা পান।"
+
+msgid "Skill match"
+msgstr "দক্ষতার মিল"
+
+msgid "Employers list the skills a job needs. Every applicant gets a match score, so the best fits come first."
+msgstr "নিয়োগকর্তা চাকরির জন্য প্রয়োজনীয় দক্ষতা দেন। প্রতিটি আবেদনকারী একটি মিলের স্কোর পান, তাই সবচেয়ে মানানসইরা আগে দেখা যায়।"
+
+msgid "Status updates"
+msgstr "অবস্থার খবর"
+
+msgid "When an employer accepts or rejects an application, the applicant gets an email about it."
+msgstr "নিয়োগকর্তা কোনো আবেদন গ্রহণ বা বাতিল করলে আবেদনকারী ইমেইলে জানতে পারেন।"
+
+msgid "Your skills, once"
+msgstr "দক্ষতা একবারই"
+
+msgid "Add your skills to your profile one time and they are used for every application you send."
+msgstr "প্রোফাইলে একবার দক্ষতা যোগ করুন, প্রতিটি আবেদনে সেগুলো ব্যবহার হবে।"
+
+msgid "Learn More"
+msgstr "আরও জানুন"
+
+msgid "Job"
+msgstr "চাকরির"
+
+msgid "Categories"
+msgstr "বিভাগ"
+
+msgid "open jobs"
+msgstr "টি খোলা চাকরি"
+
+msgid "Latest"
+msgstr "সর্বশেষ"
+
+msgid "View all jobs"
+msgstr "সব চাকরি দেখুন"
+
+msgid "No jobs available right now."
+msgstr "এখন কোনো চাকরি নেই।"
+
+msgid "Posted This Month"
+msgstr "এই মাসে প্রকাশিত"
+
+msgid "Start searching for your new job now!"
+msgstr "এখনই নতুন চাকরি খোঁজা শুরু করুন!"
+
+msgid "See our job offers"
+msgstr "আমাদের চাকরির তালিকা দেখুন"
+
+msgid "How it"
+msgstr "এটি যেভাবে"
+
+msgid "works"
+msgstr "কাজ করে"
+
+msgid "Sign up as a job seeker or an employer."
+msgstr "চাকরিপ্রার্থী বা নিয়োগকর্তা হিসেবে নিবন্ধন করুন।"
+
+msgid "Add your skills"
+msgstr "দক্ষতা যোগ করুন"
+
+msgid "List your skills on your profile."
+msgstr "প্রোফাইলে আপনার দক্ষতা লিখুন।"
+
+msgid "Find a job"
+msgstr "চাকরি খুঁজুন"
+
+msgid "Search by title, location or category."
+msgstr "পদের নাম, স্থান বা বিভাগ দিয়ে খুঁজুন।"
+
+msgid "Apply"
+msgstr "আবেদন করুন"
+
+msgid "Apply online and follow the status of your application."
+msgstr "অনলাইনে আবেদন করুন এবং আবেদনের অবস্থা দেখুন।"
+
+msgid "Find the job that suits you."
+msgstr "আপনার উপযুক্ত চাকরিটি খুঁজে নিন।"
+
+msgid "Search live jobs by title, location or category."
+msgstr "পদের নাম, স্থান বা বিভাগ দিয়ে চালু চাকরি খুঁজুন।"
+
+msgid "Apply online from the job page."
+msgstr "চাকরির পাতা থেকেই অনলাইনে আবেদন করুন।"
+
+msgid "Get an email when an employer accepts or rejects your application."
+msgstr "নিয়োগকর্তা আপনার আবেদন গ্রহণ বা বাতিল করলে ইমেইল পান।"
+
+msgid "Sondhan"
+msgstr "সন্ধান"
+
+msgid "Skill-first hiring. Employers post openings and review applicants; job seekers search and apply."
+msgstr "দক্ষতাভিত্তিক নিয়োগ। নিয়োগকর্তারা চাকরি দেন ও আবেদনকারী যাচাই করেন; চাকরিপ্রার্থীরা খোঁজেন ও আবেদন করেন।"
+
+msgid "Contact"
+msgstr "যোগাযোগ"
+
+msgid "Main menu"
+msgstr "প্রধান মেনু"
+
+msgid "Menu"
+msgstr "মেনু"
