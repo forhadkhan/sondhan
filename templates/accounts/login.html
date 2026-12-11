@@ -63,9 +63,7 @@
                     <p class="auth-footer">
                         <a href="{% url 'accounts:password-reset' %}" class="auth-forgot">{% trans "Forgot your password?" %}</a>
                         {% trans "New here?" %}
-                        <a href="{% url 'accounts:employee-register' %}">{% trans "Register as candidate" %}</a>
-                        or
-                        <a href="{% url 'accounts:employer-register' %}">{% trans "Register as employer" %}</a>
+                        <a href="{% url 'accounts:employee-register' %}">{% trans "Register as candidate" %}</a>{% trans "or" %}<a href="{% url 'accounts:employer-register' %}">{% trans "Register as employer" %}</a>
                     </p>
                 </div>
             </div>

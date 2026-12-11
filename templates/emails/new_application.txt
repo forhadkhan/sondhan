@@ -1,0 +1,7 @@
+Hello {{ recipient_name }},
+
+{{ applicant_name }} applied for "{{ job_title }}"{% if match_percent is not None %} (skill match {{ match_percent }}%){% endif %}.
+Review applicant: {{ application_review_url }}
+
+Sondhan
+Skill-first hiring

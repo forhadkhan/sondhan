@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 {% load is_favorited %}
+{% load url_replace %}
 {% block title %}
     All jobs
 {% endblock %}
@@ -14,29 +15,29 @@
         <div class="container">
             <div class="jobs-shell">
                 <header class="jobs-intro">
-                    <h1>Find a job you will love</h1>
-                    <p>Browse open roles and save the ones that match your skills.</p>
+                    <h1>{% trans "Find a job you will love" %}</h1>
+                    <p>{% trans "Browse open roles and save the ones that match your skills." %}</p>
                 </header>
 
                 <form method="get" action="{% url 'jobs:search' %}" class="jobs-search">
                     <div class="jobs-search-field">
-                        <label for="position">Position</label>
+                        <label for="position">{% trans "Position" %}</label>
                         <input type="text" id="position" name="position"
-                               placeholder="e.g. Frontend engineer"
+                               placeholder="{% trans 'e.g. Frontend engineer' %}"
                                value="{{ request.GET.position }}"
                                class="form-control">
                     </div>
                     <div class="jobs-search-field">
-                        <label for="location">Location</label>
+                        <label for="location">{% trans "Location" %}</label>
                         <input type="text" id="location" name="location"
-                               placeholder="e.g. Dhaka"
+                               placeholder="{% trans 'e.g. Dhaka' %}"
                                value="{{ request.GET.location }}"
                                class="form-control">
                     </div>
                     <div class="jobs-search-field">
-                        <label for="category">Category</label>
+                        <label for="category">{% trans "Category" %}</label>
                         <select id="category" name="category" class="form-control">
-                            <option value="">All categories</option>
+                            <option value="">{% trans "All categories" %}</option>
                             {% for category in categories %}
                                 <option value="{{ category.id }}"
                                     {% if request.GET.category == category.id|stringformat:"s" %} selected{% endif %}>
@@ -45,12 +46,75 @@
                             {% endfor %}
                         </select>
                     </div>
-                    <button type="submit" class="jobs-btn jobs-btn--primary">
-                        <i class="fa fa-search" aria-hidden="true"></i> Search
-                    </button>
-                </form>
 
-                <p class="jobs-count">We found <strong>{{ total_jobs }}</strong> open job{{ total_jobs|pluralize }}</p>
+                    <div class="jobs-search-field">
+                        <label for="ftype">{% trans "Type" %}</label>
+                        <select id="ftype" name="type" class="form-control">
+                            <option value="">{% trans "Any type" %}</option>
+                            <option value="1" {% if request.GET.type == "1" %}selected{% endif %}>{% trans "Full time" %}</option>
+                            <option value="2" {% if request.GET.type == "2" %}selected{% endif %}>{% trans "Part time" %}</option>
+                            <option value="3" {% if request.GET.type == "3" %}selected{% endif %}>{% trans "Internship" %}</option>
+                        </select>
+                    </div>
+                    <div class="jobs-search-field">
+                        <label for="fworkplace">{% trans "Workplace" %}</label>
+                        <select id="fworkplace" name="workplace" class="form-control">
+                            <option value="">{% trans "Any workplace" %}</option>
+                            <option value="on_site" {% if request.GET.workplace == "on_site" %}selected{% endif %}>{% trans "On-site" %}</option>
+                            <option value="remote" {% if request.GET.workplace == "remote" %}selected{% endif %}>{% trans "Remote" %}</option>
+                            <option value="hybrid" {% if request.GET.workplace == "hybrid" %}selected{% endif %}>{% trans "Hybrid" %}</option>
+                        </select>
+                    </div>
+                    <div class="jobs-search-field">
+                        <label for="flevel">{% trans "Experience level" %}</label>
+                        <select id="flevel" name="experience_level" class="form-control">
+                            <option value="">{% trans "Any level" %}</option>
+                            <option value="entry" {% if request.GET.experience_level == "entry" %}selected{% endif %}>{% trans "Entry level" %}</option>
+                            <option value="mid" {% if request.GET.experience_level == "mid" %}selected{% endif %}>{% trans "Mid level" %}</option>
+                            <option value="senior" {% if request.GET.experience_level == "senior" %}selected{% endif %}>{% trans "Senior level" %}</option>
+                            <option value="lead" {% if request.GET.experience_level == "lead" %}selected{% endif %}>{% trans "Lead/Staff" %}</option>
+                        </select>
+                    </div>
+                    <div class="jobs-search-field">
+                        <label for="fsalary">{% trans "Minimum salary" %}</label>
+                        <input id="fsalary" name="salary_min" type="number" min="0" class="form-control" value="{{ request.GET.salary_min }}">
+                    </div>
+                    <div class="jobs-search-field">
+                        <label for="fposted">{% trans "Posted within" %}</label>
+                        <select id="fposted" name="posted_days" class="form-control">
+                            <option value="">{% trans "Any time" %}</option>
+                            <option value="7" {% if request.GET.posted_days == "7" %}selected{% endif %}>{% trans "Last 7 days" %}</option>
+                            <option value="30" {% if request.GET.posted_days == "30" %}selected{% endif %}>{% trans "Last 30 days" %}</option>
+                        </select>
+                    </div>
+                    <div class="jobs-search-field">
+                        <label for="ftags">{% trans "Skills" %}</label>
+                        <select id="ftags" name="tags" multiple class="form-control">
+                            {% for tag in tags %}<option value="{{ tag.id }}" {% if tag.id|stringformat:"s" in request.GET.tags %}selected{% endif %}>{{ tag.name }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div class="jobs-search-field">
+                        <label for="fsort">{% trans "Sort by" %}</label>
+                        <select id="fsort" name="sort" class="form-control">
+                            <option value="">{% trans "Newest" %}</option>
+                            <option value="deadline" {% if request.GET.sort == "deadline" %}selected{% endif %}>{% trans "Deadline nearest" %}</option>
+                            <option value="salary" {% if request.GET.sort == "salary" %}selected{% endif %}>{% trans "Salary highest" %}</option>
+                        </select>
+                    </div>
+                    <div class="jobs-search-field">
+                        <label for="fclosing"><input id="fclosing" type="checkbox" name="closing_soon" value="1" {% if request.GET.closing_soon %}checked{% endif %}>{% trans "Closing soon (7 days)" %}</label>
+                    </div>
+                    <button type="submit" class="jobs-btn jobs-btn--primary">
+                        <i class="fa fa-search" aria-hidden="true"></i>{% trans "Search" %}</button>
+                </form>
+                {% if request.GET %}<p>{% trans "Active filters applied." %}<a href="{% url 'jobs:jobs' %}">{% trans "Clear all" %}</a></p>{% endif %}
+
+                <p class="jobs-count">{% trans "We found" %}<strong>{{ total_jobs }}</strong> open job{{ total_jobs|pluralize }}</p>
+
+                {% if recently_viewed %}
+                    <h2>Recently viewed</h2>
+                    {% for job in recently_viewed %}<p><a href="{% url 'jobs:jobs-detail' job.id %}">{{ job.title }}</a> · {{ job.company.name }}</p>{% endfor %}
+                {% endif %}
 
                 {% if jobs %}
                     <div class="jobs-list">
@@ -78,6 +142,9 @@
                                         {% if job.category %}
                                             <span>{{ job.category.name }}</span>
                                         {% endif %}
+                                        {% if job.salary_display %}<span>{{ job.salary_display }}</span>{% endif %}
+                                        <span>Closes {{ job.application_deadline|date:"M j, Y" }}{% if job.days_until_deadline is not None %} ({{ job.days_until_deadline }}d left){% endif %}</span>
+                                        {% if job.match_percent is not None %}<span>{{ job.match_percent }}% match</span>{% endif %}
                                     </p>
                                     {% if job.tags.all %}
                                         <div class="job-tags">
@@ -99,7 +166,7 @@
                                            data-placement="top"
                                            title="{% if is_already_favorited %}Saved to favourites{% else %}Save to favourites{% endif %}"
                                            class="job-favorite job__star__link{% if is_already_favorited %} favorite{% endif %}"
-                                           aria-label="Toggle favourite">
+                                           aria-label="{% trans 'Toggle favourite' %}" aria-pressed="{% if is_already_favorited %}true{% else %}false{% endif %}">
                                             <i class="fa fa-star" aria-hidden="true"></i>
                                         </a>
                                     {% endif %}
@@ -109,38 +176,39 @@
                     </div>
                 {% else %}
                     <div class="jobs-empty">
-                        <h2>No open jobs right now</h2>
-                        <p>Check back soon or try a different search.</p>
+                        <h2>{% trans "No open jobs right now" %}</h2>
+                        <p>{% trans "Check back soon or try a different search." %}</p>
+                        <p><a href="{% url 'jobs:jobs' %}" class="jobs-btn jobs-btn--primary">{% trans "Browse all jobs" %}</a> <a href="{% url 'jobs:jobs' %}" class="jobs-btn jobs-btn--secondary">{% trans "Clear search" %}</a></p>
                     </div>
                 {% endif %}
 
                 {% if is_paginated %}
-                    <nav class="jobs-pagination" aria-label="Jobs pagination">
+                    <nav class="jobs-pagination" aria-label="{% trans 'Jobs pagination' %}">
                         <ul class="pagination">
                             {% if page_obj.has_previous %}
                                 <li class="page-item">
-                                    <a href="?page={{ page_obj.previous_page_number }}" class="page-link">&laquo;</a>
+                                    <a href="?{% url_replace 'page' page_obj.previous_page_number %}" class="page-link">{% trans "&laquo;" %}</a>
                                 </li>
                             {% else %}
-                                <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+                                <li class="page-item disabled"><span class="page-link">{% trans "&laquo;" %}</span></li>
                             {% endif %}
                             {% for i in page_obj.paginator.page_range %}
                                 {% if page_obj.number == i %}
                                     <li class="page-item active"><span class="page-link">{{ i }}</span></li>
                                 {% elif i > page_obj.number|add:'-3' and i < page_obj.number|add:'3' %}
-                                    <li class="page-item"><a href="?page={{ i }}" class="page-link">{{ i }}</a></li>
+                                    <li class="page-item"><a href="?{% url_replace 'page' i %}" class="page-link">{{ i }}</a></li>
                                 {% elif i == 1 or i == page_obj.paginator.num_pages %}
-                                    <li class="page-item"><a href="?page={{ i }}" class="page-link">{{ i }}</a></li>
+                                    <li class="page-item"><a href="?{% url_replace 'page' i %}" class="page-link">{{ i }}</a></li>
                                 {% elif i == page_obj.number|add:'-3' or i == page_obj.number|add:'3' %}
-                                    <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+                                    <li class="page-item disabled"><span class="page-link">{% trans "&hellip;" %}</span></li>
                                 {% endif %}
                             {% endfor %}
                             {% if page_obj.has_next %}
                                 <li class="page-item">
-                                    <a href="?page={{ page_obj.next_page_number }}" class="page-link">&raquo;</a>
+                                    <a href="?{% url_replace 'page' page_obj.next_page_number %}" class="page-link">{% trans "&raquo;" %}</a>
                                 </li>
                             {% else %}
-                                <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+                                <li class="page-item disabled"><span class="page-link">{% trans "&raquo;" %}</span></li>
                             {% endif %}
                         </ul>
                     </nav>

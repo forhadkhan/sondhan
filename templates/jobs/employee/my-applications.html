@@ -21,15 +21,20 @@
 
                 <form method="get" action="" class="employee-filter">
                     <div class="employee-filter-field">
-                        <label for="status">Application status</label>
+                        <label for="status">{% trans "Application status" %}</label>
                         <select id="status" name="status" class="form-control">
-                            <option value="">All statuses</option>
-                            <option value="1" {% if request.GET.status == "1" %} selected {% endif %}>Pending</option>
-                            <option value="2" {% if request.GET.status == "2" %} selected {% endif %}>Accepted</option>
-                            <option value="3" {% if request.GET.status == "3" %} selected {% endif %}>Rejected</option>
+                            <option value="">{% trans "All statuses" %}</option>
+                            <option value="1" {% if request.GET.status == "1" %} selected {% endif %}>{% trans "Pending" %}</option>
+                            <option value="4" {% if request.GET.status == "4" %} selected {% endif %}>{% trans "Shortlisted" %}</option>
+                            <option value="5" {% if request.GET.status == "5" %} selected {% endif %}>{% trans "Interview" %}</option>
+                            <option value="6" {% if request.GET.status == "6" %} selected {% endif %}>{% trans "Offer" %}</option>
+                            <option value="2" {% if request.GET.status == "2" %} selected {% endif %}>{% trans "Accepted" %}</option>
+                            <option value="7" {% if request.GET.status == "7" %} selected {% endif %}>{% trans "Hired" %}</option>
+                            <option value="3" {% if request.GET.status == "3" %} selected {% endif %}>{% trans "Rejected" %}</option>
+                            <option value="8" {% if request.GET.status == "8" %} selected {% endif %}>{% trans "Withdrawn" %}</option>
                         </select>
                     </div>
-                    <button type="submit" class="employee-btn employee-btn--primary">Filter</button>
+                    <button type="submit" class="employee-btn employee-btn--primary">{% trans "Filter" %}</button>
                 </form>
 
                 {% if applicants %}
@@ -47,47 +52,44 @@
                                     <h2>
                                         <a href="{% url 'jobs:jobs-detail' applicant.job.id %}">{{ applicant.job.title }}</a>
                                         {% if applicant.job.filled %}
-                                            <span class="employee-badge employee-badge--neutral">Filled</span>
+                                            <span class="employee-badge employee-badge--neutral">{% trans "Filled" %}</span>
                                         {% endif %}
                                     </h2>
                                     <p class="employee-item-meta">
                                         {{ applicant.job.company.name }} · {{ applicant.job.location }}
                                         · Applied {{ applicant.created_at|date:"M j, Y" }}
                                     </p>
+                                    <p class="employee-item-meta">Timeline: Applied {{ applicant.created_at|date:"M j, Y" }}{% if applicant.status_changed_at %} &rarr; {{ applicant.get_status }} {{ applicant.status_changed_at|date:"M j, Y" }}{% endif %}</p>
+                                    {% if applicant.comment %}<p><strong>{% trans "Employer message:" %}</strong> {{ applicant.comment|linebreaksbr }}</p>{% endif %}
+                                    {% if applicant.status != 8 %}
+                                    <form method="post" action="{% url 'jobs:employee-withdraw' applicant.id %}">{% csrf_token %}<button type="submit" class="employee-btn employee-btn--secondary employee-btn--sm">{% trans "Withdraw application" %}</button></form>
+                                    {% endif %}
                                 </div>
                                 <div class="employee-item-side">
-                                    {% if applicant.status == 1 %}
-                                        <span class="employee-badge employee-badge--warning">Pending</span>
-                                    {% elif applicant.status == 2 %}
-                                        <span class="employee-badge employee-badge--success">Accepted</span>
-                                    {% else %}
-                                        <span class="employee-badge employee-badge--danger">Rejected</span>
-                                    {% endif %}
+                                    <span class="employee-badge employee-badge--warning">{{ applicant.get_status }}</span>
                                     <a href="{% url 'jobs:jobs-detail' applicant.job.id %}"
-                                       class="employee-btn employee-btn--secondary employee-btn--sm">
-                                        View job
-                                    </a>
+                                       class="employee-btn employee-btn--secondary employee-btn--sm">{% trans "View job" %}</a>
                                 </div>
                             </article>
                         {% endfor %}
                     </div>
                 {% else %}
                     <div class="employee-empty">
-                        <h2>No applications found</h2>
+                        <h2>{% trans "No applications found" %}</h2>
                         <p>{% if request.GET.status %}Try another status, or clear the filter.{% else %}When you apply to jobs, they will show up here.{% endif %}</p>
-                        <a href="{% url 'jobs:jobs' %}" class="employee-btn employee-btn--primary">Browse jobs</a>
+                        <a href="{% url 'jobs:jobs' %}" class="employee-btn employee-btn--primary">{% trans "Browse jobs" %}</a>
                     </div>
                 {% endif %}
 
                 {% if is_paginated %}
-                    <nav class="employee-pagination" aria-label="Applications pagination">
+                    <nav class="employee-pagination" aria-label="{% trans 'Applications pagination' %}">
                         <ul class="pagination">
                             {% if page_obj.has_previous %}
                                 <li class="page-item">
-                                    <a href="?{% url_replace 'page' page_obj.previous_page_number %}" class="page-link">&laquo;</a>
+                                    <a href="?{% url_replace 'page' page_obj.previous_page_number %}" class="page-link">{% trans "&laquo;" %}</a>
                                 </li>
                             {% else %}
-                                <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+                                <li class="page-item disabled"><span class="page-link">{% trans "&laquo;" %}</span></li>
                             {% endif %}
                             {% for i in page_obj.paginator.page_range %}
                                 {% if page_obj.number == i %}
@@ -101,15 +103,15 @@
                                         <a href="?{% url_replace 'page' i %}" class="page-link">{{ i }}</a>
                                     </li>
                                 {% elif i == page_obj.number|add:'-3' or i == page_obj.number|add:'3' %}
-                                    <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+                                    <li class="page-item disabled"><span class="page-link">{% trans "&hellip;" %}</span></li>
                                 {% endif %}
                             {% endfor %}
                             {% if page_obj.has_next %}
                                 <li class="page-item">
-                                    <a href="?{% url_replace 'page' page_obj.next_page_number %}" class="page-link">&raquo;</a>
+                                    <a href="?{% url_replace 'page' page_obj.next_page_number %}" class="page-link">{% trans "&raquo;" %}</a>
                                 </li>
                             {% else %}
-                                <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+                                <li class="page-item disabled"><span class="page-link">{% trans "&raquo;" %}</span></li>
                             {% endif %}
                         </ul>
                     </nav>

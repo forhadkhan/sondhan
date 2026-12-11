@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Something went wrong" %}{% endblock %}
+{% block content %}
+<section class="jobs-page"><div class="container"><div class="jobs-shell">
+<h1>{% trans "Something went wrong" %}</h1>
+<p>{% trans "An unexpected error occurred. Please try again in a moment." %}</p>
+<p><a class="jobs-btn jobs-btn--primary" href="{% url 'jobs:home' %}">{% trans "Back to home" %}</a></p>
+</div></div></section>
+{% endblock %}

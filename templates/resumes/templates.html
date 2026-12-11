@@ -32,10 +32,10 @@
                 </header>
 
                 {% if categories %}
-                    <div class="resumes-filters" aria-label="Template categories">
-                        <span class="resumes-chip">All templates</span>
+                    <div class="resumes-filters" aria-label="{% trans 'Template categories' %}">
+                        <a class="resumes-chip" href="?">{% trans "All templates" %}</a>
                         {% for category in categories %}
-                            <span class="resumes-chip">{{ category.name }}</span>
+                            <a class="resumes-chip" href="?category={{ category.id }}">{{ category.name }}</a>
                         {% endfor %}
                     </div>
                 {% endif %}
@@ -57,11 +57,6 @@
                                             <i class="fa fa-file-text-o"></i>
                                         </div>
                                     {% endif %}
-                                    {% if template.is_premium %}
-                                        <span class="resume-card-badge resume-card-badge--premium">Premium</span>
-                                    {% else %}
-                                        <span class="resume-card-badge resume-card-badge--free">Free</span>
-                                    {% endif %}
                                 </a>
                                 <div class="resume-card-body">
                                     <div>
@@ -75,9 +70,7 @@
                                            class="resumes-btn resumes-btn--primary resumes-btn--sm btn_builder_template"
                                            data-id="{{ template.id }}"
                                            data-toggle="modal"
-                                           data-target="#createModal">
-                                            Use template
-                                        </a>
+                                           data-target="#createModal">{% trans "Use template" %}</a>
                                     </div>
                                 </div>
                             </article>
@@ -85,8 +78,8 @@
                     </div>
                 {% else %}
                     <div class="resumes-empty">
-                        <h2>No templates available</h2>
-                        <p>Active resume templates will appear here once they are published.</p>
+                        <h2>{% trans "No templates available" %}</h2>
+                        <p>{% trans "Active resume templates will appear here once they are published." %}</p>
                     </div>
                 {% endif %}
             </div>
@@ -97,9 +90,9 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="createModalLabel">Create resume</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
+                        <h5 class="modal-title" id="createModalLabel">{% trans "Create resume" %}</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="{% trans 'Close' %}">
+                            <span aria-hidden="true">{% trans "&times;" %}</span>
                         </button>
                     </div>
                     <form action="{% url 'jobs:employee-resume-create' %}" method="post">

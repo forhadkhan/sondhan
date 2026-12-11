@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Account settings" %}{% endblock %}
+{% block content %}
+<section class="jobs-page"><div class="container"><div class="jobs-shell">
+<h1>{% trans "Account settings" %}</h1>
+<p>{% blocktrans with email=user.email %}Signed in as {{ email }}.{% endblocktrans %}
+{% if user.email_verified %}{% trans "Email verified." %}{% else %}{% trans "Email not verified yet." %}
+<form method="post" action="{% url 'accounts:verify-email-resend' %}">{% csrf_token %}<button type="submit" class="jobs-btn jobs-btn--secondary">{% trans "Resend verification email" %}</button></form>{% endif %}</p>
+<h2>{% trans "Change email" %}</h2>
+<p>{% trans "We send a confirmation link to the new address. Your current email stays active until you confirm." %}</p>
+<form method="post" action="{% url 'accounts:change-email' %}">{% csrf_token %}
+<label for="new_email">{% trans "New email" %}</label>
+<input id="new_email" name="new_email" type="email" class="form-control" required>
+<button type="submit" class="jobs-btn jobs-btn--primary">{% trans "Send confirmation" %}</button></form>
+<h2>{% trans "Delete account" %}</h2>
+<p>{% trans "Deleting your account also deletes your profile, applications, saved jobs and resumes. This cannot be undone. Type DELETE to confirm." %}</p>
+<form method="post" action="{% url 'accounts:delete-account' %}">{% csrf_token %}
+<label for="confirm">{% trans "Type DELETE" %}</label>
+<input id="confirm" name="confirm" class="form-control">
+<button type="submit" class="jobs-btn jobs-btn--secondary">{% trans "Delete account" %}</button></form>
+</div></div></section>
+{% endblock %}

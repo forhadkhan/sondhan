@@ -36,17 +36,19 @@
                                     <p class="employee-item-meta">
                                         {{ favorite.job.company.name }} · {{ favorite.job.location }}
                                         · Posted {{ favorite.job.created_at|timesince }} ago
+                                        {% if not favorite.job.is_live %} · <strong>{% if favorite.job.filled %}Filled{% elif favorite.job.status != 'published' %}Closed{% else %}Expired{% endif %}</strong>{% endif %}
                                     </p>
                                 </div>
                                 <div class="employee-item-side">
                                     <span class="employee-badge employee-badge--accent">{{ favorite.job.get_type_display }}</span>
+                                    {% if favorite.job.is_live %}<a href="{% url 'jobs:jobs-detail' favorite.job.id %}" class="employee-btn employee-btn--primary employee-btn--sm">Apply</a>{% endif %}
                                     <a href="javascript:void(0)"
                                        data-toggle="tooltip"
                                        data-id="{{ favorite.job.id }}"
                                        data-placement="top"
-                                       title="Remove from favourites"
+                                       title="{% trans 'Remove from favourites' %}"
                                        class="employee-favorite job__star__link favorite"
-                                       aria-label="Remove from favourites">
+                                       aria-label="{% trans 'Remove from favourites' %}">
                                         <i class="fa fa-star" aria-hidden="true"></i>
                                     </a>
                                 </div>
@@ -55,9 +57,9 @@
                     </div>
                 {% else %}
                     <div class="employee-empty">
-                        <h2>No favorites yet</h2>
-                        <p>Save jobs from the listings page to keep them here.</p>
-                        <a href="{% url 'jobs:jobs' %}" class="employee-btn employee-btn--primary">Browse jobs</a>
+                        <h2>{% trans "No favorites yet" %}</h2>
+                        <p>{% trans "Save jobs from the listings page to keep them here." %}</p>
+                        <a href="{% url 'jobs:jobs' %}" class="employee-btn employee-btn--primary">{% trans "Browse jobs" %}</a>
                     </div>
                 {% endif %}
             </div>

@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 {% load is_already_applied %}
 {% load humanize %}
 {% block title %}
@@ -19,16 +19,13 @@
         <div class="container">
             <div class="jobs-shell jobs-shell--wide">
                 <a href="{% url 'jobs:jobs' %}" class="job-back">
-                    <i class="fa fa-chevron-left" aria-hidden="true"></i> Back to jobs
-                </a>
+                    <i class="fa fa-chevron-left" aria-hidden="true"></i>{% trans "Back to jobs" %}</a>
 
                 <div class="job-detail-layout">
                     <div class="job-detail-main">
                         <header class="job-detail-header">
                             <h1>{{ job.title }}</h1>
-                            <p class="job-detail-company">
-                                at
-                                <a href="{% url 'jobs:company-detail' job.company.id %}">{{ job.company.name }}</a>
+                            <p class="job-detail-company">{% trans "at" %}<a href="{% url 'jobs:company-detail' job.company.id %}">{{ job.company.name }}</a>
                                 · {{ job.location }}
                                 · Posted {{ job.created_at|timesince }} ago
                             </p>
@@ -44,39 +41,32 @@
 
                         <dl class="job-fact-grid">
                             <div class="job-fact">
-                                <dt>Deadline</dt>
+                                <dt>{% trans "Deadline" %}</dt>
                                 <dd>{{ job.application_deadline|date:"M j, Y" }}</dd>
                             </div>
                             <div class="job-fact">
-                                <dt>Openings</dt>
+                                <dt>{% trans "Openings" %}</dt>
                                 <dd>{{ job.vacancy }}</dd>
                             </div>
                             <div class="job-fact">
-                                <dt>Salary</dt>
+                                <dt>{% trans "Salary" %}</dt>
                                 <dd>
-                                    {% if job.salary > 0 %}
-                                        {{ job.salary_currency }} {{ job.salary|intcomma }}
-                                        / {{ job.get_salary_period_display|default:"month" }}
-                                    {% elif job.salary_min or job.salary_max %}
-                                        {{ job.salary_currency }}
-                                        {% if job.salary_min %}{{ job.salary_min|intcomma }}{% endif %}
-                                        {% if job.salary_min and job.salary_max %} – {% endif %}
-                                        {% if job.salary_max %}{{ job.salary_max|intcomma }}{% endif %}
-                                        / {{ job.get_salary_period_display|default:"month" }}
+                                    {% if job.salary_display %}
+                                        {{ job.salary_display }}
                                     {% else %}
                                         Negotiable
                                     {% endif %}
                                 </dd>
                             </div>
                             <div class="job-fact">
-                                <dt>Status</dt>
+                                <dt>{% trans "Status" %}</dt>
                                 <dd>{% if job.filled %}Filled{% else %}{{ job.get_status_display }}{% endif %}</dd>
                             </div>
                         </dl>
 
                         {% if job.tags.all %}
                             <div class="job-section">
-                                <h2>Skills</h2>
+                                <h2>{% trans "Skills" %}</h2>
                                 <div class="job-tags">
                                     {% for tag in job.tags.all %}
                                         <span class="job-tag">{{ tag.name }}</span>
@@ -86,7 +76,7 @@
                         {% endif %}
 
                         <div class="job-section">
-                            <h2>Description</h2>
+                            <h2>{% trans "Description" %}</h2>
                             <div class="job-section-body">
                                 {{ job.description|linebreaks }}
                             </div>
@@ -94,7 +84,7 @@
 
                         {% if job.responsibilities %}
                             <div class="job-section">
-                                <h2>Responsibilities</h2>
+                                <h2>{% trans "Responsibilities" %}</h2>
                                 <div class="job-section-body">
                                     {{ job.responsibilities|linebreaks }}
                                 </div>
@@ -103,7 +93,7 @@
 
                         {% if job.requirements %}
                             <div class="job-section">
-                                <h2>Requirements</h2>
+                                <h2>{% trans "Requirements" %}</h2>
                                 <div class="job-section-body">
                                     {{ job.requirements|linebreaks }}
                                 </div>
@@ -111,23 +101,84 @@
                         {% endif %}
 
                         {% if request.user.is_authenticated and user.role == 'employee' %}
-                            <div class="mt-4">
-                                {% if is_applied %}
-                                    <button type="button" class="jobs-btn jobs-btn--secondary jobs-btn--disabled" disabled>
-                                        Already applied
-                                    </button>
+                            <div class="mt-4" id="apply">
+                                    {% if is_applied %}
+                                    <button type="button" class="jobs-btn jobs-btn--secondary jobs-btn--disabled" disabled>{% trans "Already applied" %}</button>
                                 {% else %}
-                                    <form action="{% url 'jobs:apply-job' job.id %}" method="post">
+                                    <form action="{% url 'jobs:apply-job' job.id %}" method="post" enctype="multipart/form-data">
                                         {% csrf_token %}
-                                        <input type="hidden" name="job" value="{{ job.id }}">
-                                        <button type="submit" class="jobs-btn jobs-btn--primary">
-                                            Apply for this job
-                                        </button>
+                                        <div class="form-group">
+                                            <label for="id_cover_letter">{% trans "Cover note (optional)" %}</label>
+                                            {{ apply_form.cover_letter }}
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="id_resume">{% trans "Choose a built resume (optional)" %}</label>
+                                            {{ apply_form.resume }}
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="id_resume_file">{% trans "Or upload a PDF resume (optional)" %}</label>
+                                            {{ apply_form.resume_file }}
+                                        </div>
+                                        {% if screening_questions %}
+                                        <div class="form-group">
+                                            <label for="id_screening_answers">{% trans "Screening questions" %}</label>
+                                            <p class="text-muted">{% for q in screening_questions %}{{ forloop.counter }}. {{ q }}<br>{% endfor %}</p>
+                                            {{ apply_form.screening_answers }}
+                                        </div>
+                                        {% endif %}
+                                        <button type="submit" class="jobs-btn jobs-btn--primary">{% trans "Apply for this job" %}</button>
+                                        <p class="text-muted"><small>{% trans "Your phone and profile details are shared with the employer." %}</small></p>
                                     </form>
                                 {% endif %}
                             </div>
                         {% endif %}
                     </div>
+
+                        {% if match_percent is not None %}
+                        <div class="job-section">
+                            <h2>{% trans "Your skill match" %}</h2>
+                            <p>{{ match_percent }}% match</p>
+                            {% if matched_skills %}<p><strong>{% trans "Matched:" %}</strong> {{ matched_skills|join:", " }}</p>{% endif %}
+                            {% if missing_skills %}<p><strong>{% trans "Missing:" %}</strong> {{ missing_skills|join:", " }}</p>{% endif %}
+                        </div>
+                        {% endif %}
+
+                        <div class="job-section">
+                            <h2>{% trans "Share this job" %}</h2>
+                            <p>
+                                <button type="button" class="jobs-btn jobs-btn--secondary" onclick="navigator.clipboard&&navigator.clipboard.writeText(window.location.href)">{% trans "Copy link" %}</button>
+                                <a class="jobs-btn jobs-btn--secondary" href="https://wa.me/?text={{ job.title|urlencode }}%20{{ request.build_absolute_uri }}" target="_blank" rel="noopener">{% trans "WhatsApp" %}</a>
+                                <a class="jobs-btn jobs-btn--secondary" href="mailto:?subject={{ job.title|urlencode }}&body={{ request.build_absolute_uri|urlencode }}">{% trans "Email" %}</a>
+                                <button type="button" class="jobs-btn jobs-btn--secondary" onclick="window.print()">{% trans "Print / save PDF" %}</button>
+                            </p>
+                            <form method="post" action="{% url 'jobs:company-follow' job.company.id %}">{% csrf_token %}
+                                <button type="submit" class="jobs-btn jobs-btn--secondary">{% if is_following_company %}Following company{% else %}Follow company{% endif %}</button>
+                            </form>
+                            {% if request.user.is_authenticated %}
+                            <form method="post" action="{% url 'jobs:job-report' job.id %}" class="mt-2">{% csrf_token %}
+                                <label for="report-reason">{% trans "Report this job" %}</label>
+                                <input id="report-reason" name="reason" class="form-control" placeholder="{% trans 'Reason (for example, wrong details)' %}">
+                                <button type="submit" class="jobs-btn jobs-btn--secondary">{% trans "Report" %}</button>
+                            </form>
+                            {% endif %}
+                        </div>
+
+                        {% if similar_jobs %}
+                        <div class="job-section">
+                            <h2>{% trans "Similar jobs" %}</h2>
+                            {% for similar in similar_jobs %}
+                            <p><a href="{% url 'jobs:jobs-detail' similar.id %}">{{ similar.title }}</a> · {{ similar.company.name }}{% if similar.salary_display %} · {{ similar.salary_display }}{% endif %} · Closes {{ similar.application_deadline|date:"M j, Y" }}</p>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        {% if more_from_company %}
+                        <div class="job-section">
+                            <h2>More from {{ job.company.name }}</h2>
+                            {% for other in more_from_company %}
+                            <p><a href="{% url 'jobs:jobs-detail' other.id %}">{{ other.title }}</a>{% if other.salary_display %} · {{ other.salary_display }}{% endif %} · Closes {{ other.application_deadline|date:"M j, Y" }}</p>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
 
                     <aside class="job-detail-aside">
                         <h2 class="job-aside-title">About {{ job.company.name }}</h2>
@@ -137,41 +188,34 @@
 
                         <div class="job-aside-links">
                             <a href="{% url 'jobs:company-detail' job.company.id %}">
-                                <i class="fa fa-building" aria-hidden="true"></i> Company profile
-                            </a>
+                                <i class="fa fa-building" aria-hidden="true"></i>{% trans "Company profile" %}</a>
                             {% if job.website %}
                                 <a href="{{ job.website }}" target="_blank" rel="noopener noreferrer">
-                                    <i class="fa fa-external-link" aria-hidden="true"></i> Apply link
-                                </a>
+                                    <i class="fa fa-external-link" aria-hidden="true"></i>{% trans "Apply link" %}</a>
                             {% elif job.company.website %}
                                 <a href="{{ job.company.website }}" target="_blank" rel="noopener noreferrer">
-                                    <i class="fa fa-link" aria-hidden="true"></i> Website
-                                </a>
+                                    <i class="fa fa-link" aria-hidden="true"></i>{% trans "Website" %}</a>
                             {% endif %}
                         </div>
 
                         {% if request.user.is_authenticated and user.role == 'employee' %}
                             {% if is_applied %}
-                                <button type="button" class="jobs-btn jobs-btn--secondary jobs-btn--block jobs-btn--disabled" disabled>
-                                    Already applied
-                                </button>
+                                <button type="button" class="jobs-btn jobs-btn--secondary jobs-btn--block jobs-btn--disabled" disabled>{% trans "Already applied" %}</button>
                             {% else %}
-                                <form action="{% url 'jobs:apply-job' job.id %}" method="post">
-                                    {% csrf_token %}
-                                    <input type="hidden" name="job" value="{{ job.id }}">
-                                    <button type="submit" class="jobs-btn jobs-btn--primary jobs-btn--block">
-                                        Apply for this job
-                                    </button>
-                                </form>
+                                <a href="#apply" class="jobs-btn jobs-btn--primary jobs-btn--block">{% trans "Apply for this job" %}</a>
                             {% endif %}
+                        {% elif request.user.is_authenticated and user.role == 'employer' %}
+                            <p class="job-aside-text">{% trans "You are signed in as an employer. Job seekers apply to this position." %}</p>
                         {% elif not request.user.is_authenticated %}
-                            <a href="{% url 'accounts:login' %}" class="jobs-btn jobs-btn--primary jobs-btn--block">
-                                Sign in to apply
-                            </a>
+                            <a href="{% url 'accounts:login' %}" class="jobs-btn jobs-btn--primary jobs-btn--block">{% trans "Sign in to apply" %}</a>
                         {% endif %}
                     </aside>
                 </div>
             </div>
         </div>
+
+    {% if request.user.is_authenticated and user.role == 'employee' and not is_applied %}
+    <div class="sticky-apply-bar"><span>{{ job.title }}</span><a href="#apply" class="jobs-btn jobs-btn--primary">{% trans "Apply" %}</a></div>
+    {% endif %}
     </section>
 {% endblock %}

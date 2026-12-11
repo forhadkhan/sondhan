@@ -1,0 +1,11 @@
+Hello {{ recipient_name }},
+
+The status of your application for "{{ job_title }}" at {{ company_name }} is now {{ status_label }}.
+{% if employer_comment %}
+Message from the employer:
+{{ employer_comment }}
+{% endif %}
+View your applications: {{ applications_url }}
+
+Sondhan
+Skill-first hiring

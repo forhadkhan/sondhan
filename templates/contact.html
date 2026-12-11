@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Contact us" %}{% endblock %}
+{% block content %}
+<section class="jobs-page"><div class="container"><div class="jobs-shell">
+<h1>{% trans "Contact us" %}</h1>
+<p>{% trans "Write to us and we will reply to your email address." %}</p>
+<form method="post">{% csrf_token %}
+<p><label for="name">{% trans "Name" %}</label><input id="name" name="name" class="form-control" required></p>
+<p><label for="email">{% trans "Email" %}</label><input id="email" name="email" type="email" class="form-control" required></p>
+<p><label for="message">{% trans "Message" %}</label><textarea id="message" name="message" rows="6" class="form-control" required></textarea></p>
+<button type="submit" class="jobs-btn jobs-btn--primary">{% trans "Send message" %}</button>
+</form>
+<p>{% trans "Or email" %} <a href="mailto:support@sondhan.test">support@sondhan.test</a></p>
+</div></div></section>
+{% endblock %}

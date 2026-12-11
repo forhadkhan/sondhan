@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+{% block title %}{% trans "Notifications" %}{% endblock %}
+{% block content %}
+<section class="employee-page"><div class="container"><div class="employee-shell">
+{% include "jobs/employee/_tabs.html" %}
+<h1>{% trans "Notifications" %}</h1>
+<p><a href="?mark_read=1">{% trans "Mark all as read" %}</a></p>
+{% for n in notifications %}
+<article class="employee-item"><div><h2>{% if n.url %}<a href="{{ n.url }}">{{ n.title }}</a>{% else %}{{ n.title }}{% endif %}</h2>
+<p>{{ n.body }}</p><p class="employee-item-meta">{{ n.created_at|date:"M j, Y H:i" }}{% if not n.is_read %} · {% trans "Unread" %}{% endif %}</p></div></article>
+{% empty %}<p>{% trans "No notifications yet." %}</p>{% endfor %}
+</div></div></section>
+{% endblock %}

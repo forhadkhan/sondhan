@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Set up your profile" %}{% endblock %}
+{% block content %}
+<section class="jobs-page"><div class="container"><div class="jobs-shell">
+<h1>{% trans "Set up your profile" %}</h1>
+<p>{% trans "Three quick steps so employers can match your skills." %}</p>
+<form method="post">{% csrf_token %}
+{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+<h2>{% trans "Step 1: Your skills" %}</h2>
+<p><label for="skills">{% trans "Skills (comma separated)" %}</label>
+<input id="skills" name="skills" class="form-control" value="{{ user.skills }}" placeholder="{% trans 'python, django, sql' %}"></p>
+<p><label for="phone">{% trans "Phone" %}</label>
+<input id="phone" name="phone" class="form-control" value="{{ user.phone }}"></p>
+<p><label for="location">{% trans "Location" %}</label>
+<input id="location" name="location" class="form-control" value="{{ user.location }}"></p>
+<h2>{% trans "Step 2: Your resume" %}</h2>
+<p><a href="{% url 'jobs:employee-resume-templates' %}">{% trans "Build a resume" %}</a> {% trans "or upload a PDF when you apply." %}</p>
+<h2>{% trans "Step 3: Job preferences" %}</h2>
+<p><label for="preferred_location">{% trans "Preferred location" %}</label>
+<input id="preferred_location" name="preferred_location" class="form-control" value="{{ user.preferred_location }}"></p>
+<p><label for="preferred_type">{% trans "Preferred type" %}</label>
+<select id="preferred_type" name="preferred_type" class="form-control">
+<option value="">{% trans "Any" %}</option><option value="1">{% trans "Full time" %}</option>
+<option value="2">{% trans "Part time" %}</option><option value="3">{% trans "Internship" %}</option></select></p>
+<p><label for="preferred_workplace">{% trans "Preferred workplace" %}</label>
+<select id="preferred_workplace" name="preferred_workplace" class="form-control">
+<option value="">{% trans "Any" %}</option><option value="on_site">{% trans "On-site" %}</option>
+<option value="remote">{% trans "Remote" %}</option><option value="hybrid">{% trans "Hybrid" %}</option></select></p>
+<button type="submit" class="jobs-btn jobs-btn--primary">{% trans "Save and continue" %}</button>
+</form>
+</div></div></section>
+{% endblock %}

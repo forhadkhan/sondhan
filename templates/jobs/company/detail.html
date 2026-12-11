@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 {% load humanize %}
 {% block title %}
     {{ company.name }} - Company Profile
@@ -14,8 +14,7 @@
         <div class="container">
             <div class="company-shell company-shell--detail">
                 <a href="{% url 'jobs:company-list' %}" class="company-back">
-                    <i class="fa fa-chevron-left" aria-hidden="true"></i> All companies
-                </a>
+                    <i class="fa fa-chevron-left" aria-hidden="true"></i>{% trans "All companies" %}</a>
 
                 <header class="company-detail-header">
                     {% if company.logo %}
@@ -29,7 +28,10 @@
                         <h1>
                             {{ company.name }}
                             {% if company.featured %}
-                                <span class="company-badge company-badge--featured">Featured</span>
+                                <span class="company-badge company-badge--featured">{% trans "Featured" %}</span>
+                            {% endif %}
+                            {% if company.is_verified %}
+                                <span class="company-badge">{% trans "Verified" %}</span>
                             {% endif %}
                         </h1>
                         <p class="company-detail-meta">
@@ -50,15 +52,15 @@
                     <div>
                         {% if company.description %}
                             <section class="company-panel">
-                                <h2>About</h2>
+                                <h2>{% trans "About" %}</h2>
                                 <div class="company-panel-body">{{ company.description|linebreaks }}</div>
                             </section>
                         {% endif %}
 
                         {% if company.culture_benefits %}
                             <section class="company-panel">
-                                <h2>Culture & benefits</h2>
-                                <div class="company-panel-body">{{ company.culture_benefits|safe|linebreaks }}</div>
+                                <h2>{% trans "Culture & benefits" %}</h2>
+                                <div class="company-panel-body">{{ company.culture_benefits|linebreaks }}</div>
                             </section>
                         {% endif %}
 
@@ -74,42 +76,41 @@
                                                 </h3>
                                                 <p class="company-job-meta">
                                                     {{ job.location }} · {{ job.get_type_display }}
-                                                    {% if job.salary > 0 %}
-                                                        · {{ job.salary_currency }} {{ job.salary|intcomma }}
+                                                    {% if job.salary_display %}
+                                                        · {{ job.salary_display }}
                                                     {% endif %}
+                                                    · Closes {{ job.application_deadline|date:"M j, Y" }}
                                                 </p>
                                             </div>
                                             <a href="{% url 'jobs:jobs-detail' job.id %}"
-                                               class="company-btn company-btn--secondary company-btn--sm">
-                                                View job
-                                            </a>
+                                               class="company-btn company-btn--secondary company-btn--sm">{% trans "View job" %}</a>
                                         </article>
                                     {% endfor %}
                                 </div>
                             {% else %}
-                                <p class="company-card-meta mb-0">No open positions at the moment.</p>
+                                <p class="company-card-meta mb-0">{% trans "No open positions at the moment." %}</p>
                             {% endif %}
                         </section>
                     </div>
 
                     <aside class="company-aside">
                         <div class="company-panel">
-                            <h2>Company info</h2>
+                            <h2>{% trans "Company info" %}</h2>
                             {% if company.industry %}
                                 <p class="company-aside-row">
-                                    <strong>Industry</strong>
+                                    <strong>{% trans "Industry" %}</strong>
                                     {{ company.industry }}
                                 </p>
                             {% endif %}
                             {% if company.size %}
                                 <p class="company-aside-row">
-                                    <strong>Size</strong>
+                                    <strong>{% trans "Size" %}</strong>
                                     {{ company.get_size_display }}
                                 </p>
                             {% endif %}
                             {% if company.headquarters %}
                                 <p class="company-aside-row">
-                                    <strong>Headquarters</strong>
+                                    <strong>{% trans "Headquarters" %}</strong>
                                     {{ company.headquarters }}
                                 </p>
                             {% endif %}
@@ -117,15 +118,16 @@
                             {% if company.website %}
                                 <a href="{{ company.website }}" target="_blank" rel="noopener noreferrer"
                                    class="company-btn company-btn--primary company-btn--block company-btn--sm mb-2">
-                                    <i class="fa fa-link" aria-hidden="true"></i> Website
-                                </a>
+                                    <i class="fa fa-link" aria-hidden="true"></i>{% trans "Website" %}</a>
                             {% endif %}
+
+                            {% if company.linkedin_url %}<p class="company-aside-row"><strong>LinkedIn</strong> <a href="{{ company.linkedin_url }}">{{ company.linkedin_url }}</a></p>{% endif %}
+                            {% if company.facebook_url %}<p class="company-aside-row"><strong>Facebook</strong> <a href="{{ company.facebook_url }}">{{ company.facebook_url }}</a></p>{% endif %}
 
                             {% if user.is_authenticated and user.role == 'employer' and user == company.user %}
                                 <a href="{% url 'jobs:company-edit' company.id %}"
                                    class="company-btn company-btn--secondary company-btn--block company-btn--sm">
-                                    <i class="fa fa-edit" aria-hidden="true"></i> Edit profile
-                                </a>
+                                    <i class="fa fa-edit" aria-hidden="true"></i>{% trans "Edit profile" %}</a>
                             {% endif %}
                         </div>
                     </aside>

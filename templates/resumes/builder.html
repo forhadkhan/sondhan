@@ -6,7 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+          content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="msapplication-TileColor" content="#0B6E4F">
     <meta name="theme-color" content="#0B6E4F">
@@ -29,8 +29,10 @@
 <body>
 <div id="mobileAlert">
     <div class="message">
-        <h3>{% trans "Builder doesn't work on mobile" %}</h3>
-        <a href="{% url 'jobs:employee-resume-templates' %}">{% trans "Back" %}</a>
+        <h3>{% trans "Resume preview" %}</h3>
+        <p>{% trans "The full editor needs a wider screen. You can preview your resume and download it as PDF on your phone." %}</p>
+        <p><a href="{% url 'jobs:employee-resume-pdf' resume.id %}">{% trans "Download PDF" %}</a></p>
+        <p><a href="{% url 'jobs:employee-resume-templates' %}">{% trans "Back to templates" %}</a></p>
     </div>
 </div>
 <!-- The Modal -->
@@ -39,7 +41,7 @@
     <div class="modal-content">
         <div class="modal-header">
             <h2>{% trans "Select a template" %}</h2>
-            <span class="close">&times;</span>
+            <span class="close">{% trans "&times;" %}</span>
         </div>
         <div class="row">
             {% for template in templates %}

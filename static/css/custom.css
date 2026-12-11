@@ -1421,3 +1421,31 @@ body {
 .page-wrapper { flex: 1 0 auto; }
 .page-content { width: 100%; }
 .site-footer { flex-shrink: 0; }
+
+/* TODO batch: mobile tables, 44px targets, sticky apply bar */
+.job-favorite { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.pagination .page-link { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.site-footer a { padding-top: 6px; padding-bottom: 6px; display: inline-block; }
+.learn-more-link { display: inline-block; padding-top: 12px; padding-bottom: 12px; min-height: 44px; }
+.sticky-apply-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030;
+    display: none; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--sd-surface); border-top: 1px solid var(--sd-border);
+    padding: 10px 16px; box-shadow: var(--sd-shadow-2);
+}
+@media (max-width: 767.98px) {
+    .sticky-apply-bar { display: flex; }
+    body { padding-bottom: 68px; }
+    .employer-table-wrap { overflow: visible; }
+    .employer-table-wrap table { min-width: 0; width: 100%; }
+    .employer-table thead { display: none; }
+    .employer-table tr { display: block; border-bottom: 1px solid var(--sd-border); padding: 12px 4px; }
+    .employer-table td { display: block; border: 0; padding: 4px 0; }
+    .employer-table td:last-child { position: static; }
+    .employer-btn--ghost, .employer-btn--sm { min-height: 44px; }
+    .employer-filter .employer-btn { width: 100%; }
+    .employee-tabs-list { display: flex; overflow-x: auto; flex-wrap: nowrap; }
+    .employee-tabs-list li { flex: 0 0 auto; }
+    .employee-tab { white-space: nowrap; }
+}
+/* Inline style blocks moved: home/employer/resume page helpers kept in custom.css overrides */

@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 {% block title %}
     Companies
 {% endblock %}
@@ -14,29 +14,25 @@
             <div class="company-shell">
                 <header class="company-intro">
                     <div>
-                        <h1>Companies</h1>
-                        <p>Browse employers and open roles across industries.</p>
+                        <h1>{% trans "Companies" %}</h1>
+                        <p>{% trans "Browse employers and open roles across industries." %}</p>
                     </div>
                 </header>
 
                 <form method="get" class="company-search">
                     <div class="company-search-field">
-                        <label for="industry">Industry</label>
+                        <label for="industry">{% trans "Industry" %}</label>
                         <input type="text" id="industry" name="industry"
-                               placeholder="e.g. Technology"
+                               placeholder="{% trans 'e.g. Technology' %}"
                                value="{{ request.GET.industry }}"
                                class="form-control">
                     </div>
                     <button type="submit" class="company-btn company-btn--primary">
-                        <i class="fa fa-search" aria-hidden="true"></i> Search
-                    </button>
-                    <a href="{% url 'jobs:company-featured' %}" class="company-btn company-btn--secondary">
-                        Featured
-                    </a>
+                        <i class="fa fa-search" aria-hidden="true"></i>{% trans "Search" %}</button>
+                    <a href="{% url 'jobs:company-featured' %}" class="company-btn company-btn--secondary">{% trans "Featured" %}</a>
                 </form>
 
-                <p class="company-count">
-                    Showing <strong>{{ companies|length }}</strong> compan{{ companies|length|pluralize:"y,ies" }}
+                <p class="company-count">{% trans "Showing" %}<strong>{{ companies|length }}</strong> compan{{ companies|length|pluralize:"y,ies" }}
                     {% if is_paginated %}on this page{% endif %}
                 </p>
 
@@ -54,7 +50,7 @@
                                     {% endif %}
                                     <div>
                                         <h2>
-                                            <a href="{% url 'jobs:company-detail' company.id %}">{{ company.name }}</a>
+                                            <a href="{% url 'jobs:company-detail' company.id %}">{{ company.name }}</a> <span class="text-muted">({{ company.open_jobs }} open job{{ company.open_jobs|pluralize }})</span>
                                         </h2>
                                         <p class="company-card-meta">
                                             {% if company.industry %}{{ company.industry }}{% endif %}
@@ -62,39 +58,37 @@
                                             {% if company.size %}{{ company.get_size_display }}{% endif %}
                                         </p>
                                         {% if company.featured %}
-                                            <span class="company-badge company-badge--featured">Featured</span>
+                                            <span class="company-badge company-badge--featured">{% trans "Featured" %}</span>
                                         {% endif %}
                                     </div>
                                 </div>
                                 {% if company.description %}
                                     <p class="company-card-desc">{{ company.description|truncatewords:22 }}</p>
                                 {% else %}
-                                    <p class="company-card-desc">No description provided yet.</p>
+                                    <p class="company-card-desc">{% trans "No description provided yet." %}</p>
                                 {% endif %}
                                 <a href="{% url 'jobs:company-detail' company.id %}"
-                                   class="company-btn company-btn--secondary company-btn--sm">
-                                    View profile
-                                </a>
+                                   class="company-btn company-btn--secondary company-btn--sm">{% trans "View profile" %}</a>
                             </article>
                         {% endfor %}
                     </div>
                 {% else %}
                     <div class="company-empty">
-                        <h2>No companies found</h2>
+                        <h2>{% trans "No companies found" %}</h2>
                         <p>{% if request.GET.industry %}Try another industry filter.{% else %}Company profiles will appear here when employers create them.{% endif %}</p>
                     </div>
                 {% endif %}
 
                 {% if is_paginated %}
-                    <nav class="company-pagination" aria-label="Companies pagination">
+                    <nav class="company-pagination" aria-label="{% trans 'Companies pagination' %}">
                         <ul class="pagination">
                             {% if page_obj.has_previous %}
                                 <li class="page-item">
                                     <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.industry %}&industry={{ request.GET.industry }}{% endif %}"
-                                       class="page-link">&laquo;</a>
+                                       class="page-link">{% trans "&laquo;" %}</a>
                                 </li>
                             {% else %}
-                                <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+                                <li class="page-item disabled"><span class="page-link">{% trans "&laquo;" %}</span></li>
                             {% endif %}
                             {% for i in page_obj.paginator.page_range %}
                                 {% if page_obj.number == i %}
@@ -110,16 +104,16 @@
                                            class="page-link">{{ i }}</a>
                                     </li>
                                 {% elif i == page_obj.number|add:'-3' or i == page_obj.number|add:'3' %}
-                                    <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+                                    <li class="page-item disabled"><span class="page-link">{% trans "&hellip;" %}</span></li>
                                 {% endif %}
                             {% endfor %}
                             {% if page_obj.has_next %}
                                 <li class="page-item">
                                     <a href="?page={{ page_obj.next_page_number }}{% if request.GET.industry %}&industry={{ request.GET.industry }}{% endif %}"
-                                       class="page-link">&raquo;</a>
+                                       class="page-link">{% trans "&raquo;" %}</a>
                                 </li>
                             {% else %}
-                                <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+                                <li class="page-item disabled"><span class="page-link">{% trans "&raquo;" %}</span></li>
                             {% endif %}
                         </ul>
                     </nav>

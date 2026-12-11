@@ -1,0 +1,7 @@
+Hello {{ recipient_name }},
+
+The "{{ job_title }}" position at {{ company_name }} has been filled and is now closed to new applications.
+Browse open jobs: {{ jobs_url }}
+
+Sondhan
+Skill-first hiring

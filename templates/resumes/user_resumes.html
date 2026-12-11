@@ -40,7 +40,7 @@
                                 </a>
                                 <div class="resume-card-body">
                                     <div>
-                                        <h2>{{ resume.name }}</h2>
+                                        <h2>{{ resume.name }}{% if resume.is_default %} <span class="badge">{% trans "Default" %}</span>{% endif %}</h2>
                                         <p class="resume-card-meta">
                                             {{ resume.template.name }}
                                             · Updated {{ resume.updated_at|timesince }} ago

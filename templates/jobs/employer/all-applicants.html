@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 {% block title %}
     Applicants
 {% endblock %}
@@ -13,96 +13,112 @@
         <div class="container">
             <div class="employer-shell">
                 <a href="{% url 'jobs:employer-dashboard' %}" class="employer-back">
-                    <i class="fa fa-chevron-left" aria-hidden="true"></i> Back to dashboard
-                </a>
+                    <i class="fa fa-chevron-left" aria-hidden="true"></i>{% trans "Back to dashboard" %}</a>
 
                 <header class="employer-intro">
                     <div>
-                        <h1>All applicants</h1>
-                        <p>Everyone who has applied to your open positions.</p>
+                        <h1>{% trans "All applicants" %}</h1>
+                        <p>{% trans "Everyone who has applied to your open positions." %}</p>
                     </div>
                 </header>
 
                 <form method="get" action="" class="employer-filter">
                     <div class="employer-filter-field">
-                        <label for="status">Application status</label>
+                        <label for="status">{% trans "Application status" %}</label>
                         <select id="status" name="status" class="form-control">
-                            <option value="">All statuses</option>
-                            <option value="1" {% if request.GET.status == "1" %} selected {% endif %}>Pending</option>
-                            <option value="2" {% if request.GET.status == "2" %} selected {% endif %}>Accepted</option>
-                            <option value="3" {% if request.GET.status == "3" %} selected {% endif %}>Rejected</option>
+                            <option value="">{% trans "All statuses" %}</option>
+                            <option value="1" {% if request.GET.status == "1" %} selected {% endif %}>{% trans "Pending" %}</option>
+                            <option value="4" {% if request.GET.status == "4" %} selected {% endif %}>{% trans "Shortlisted" %}</option>
+                            <option value="5" {% if request.GET.status == "5" %} selected {% endif %}>{% trans "Interview" %}</option>
+                            <option value="6" {% if request.GET.status == "6" %} selected {% endif %}>{% trans "Offer" %}</option>
+                            <option value="2" {% if request.GET.status == "2" %} selected {% endif %}>{% trans "Accepted" %}</option>
+                            <option value="7" {% if request.GET.status == "7" %} selected {% endif %}>{% trans "Hired" %}</option>
+                            <option value="3" {% if request.GET.status == "3" %} selected {% endif %}>{% trans "Rejected" %}</option>
+                            <option value="8" {% if request.GET.status == "8" %} selected {% endif %}>{% trans "Withdrawn" %}</option>
                         </select>
                     </div>
-                    <button type="submit" class="employer-btn employer-btn--primary">
-                        Filter
-                    </button>
+                    <div class="employer-filter-field">
+                        <label for="q">{% trans "Search name or skill" %}</label>
+                        <input id="q" name="q" class="form-control" value="{{ request.GET.q }}">
+                    </div>
+                    <div class="employer-filter-field">
+                        <label for="job">{% trans "Job" %}</label>
+                        <select id="job" name="job" class="form-control">
+                            <option value="">{% trans "All jobs" %}</option>
+                            {% for job in jobs %}<option value="{{ job.id }}" {% if request.GET.job == job.id|stringformat:"s" %}selected{% endif %}>{{ job.title }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div class="employer-filter-field">
+                        <label for="sort">{% trans "Sort" %}</label>
+                        <select id="sort" name="sort" class="form-control">
+                            <option value="">{% trans "Newest first" %}</option>
+                            <option value="date" {% if request.GET.sort == "date" %}selected{% endif %}>{% trans "Oldest first" %}</option>
+                            <option value="match" {% if request.GET.sort == "match" %}selected{% endif %}>{% trans "By job / match" %}</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="employer-btn employer-btn--primary">{% trans "Filter" %}</button>
                 </form>
+                <form method="post" action="{% url 'jobs:employer-applicants-csv' %}">{% csrf_token %}<button type="submit" class="employer-btn employer-btn--secondary employer-btn--sm">{% trans "Download CSV" %}</button></form>
 
                 {% if applicants %}
+                    <form method="post" action="{% url 'jobs:employer-applicants-bulk' %}">
+                    {% csrf_token %}
+                    <p><button type="submit" name="action" value="accept" class="employer-btn employer-btn--secondary employer-btn--sm">{% trans "Accept selected" %}</button>
+                    <button type="submit" name="action" value="reject" class="employer-btn employer-btn--secondary employer-btn--sm">{% trans "Reject selected" %}</button></p>
                     <div class="employer-applicant-grid">
                         {% for applicant in applicants %}
                             <article class="employer-applicant">
-                                <img src="{% static 'img/avatar.png' %}" alt="" class="employer-applicant-avatar">
+                                {% if applicant.user.avatar %}<img src="{{ applicant.user.avatar.url }}" alt="" class="employer-applicant-avatar">{% else %}<span class="employer-applicant-avatar" aria-hidden="true">{{ applicant.user.first_name|first }}{{ applicant.user.last_name|first }}</span>{% endif %}
+                                <label><input type="checkbox" name="applicant_ids" value="{{ applicant.id }}">{% trans "Select" %}</label>
                                 <div class="employer-applicant-body">
                                     <h2 class="employer-applicant-name">
                                         <a href="{% url 'jobs:applied-applicant-view' applicant.job.id applicant.id %}">
                                             {{ applicant.user.get_full_name|default:applicant.user.email }}
                                         </a>
-                                        {% if applicant.status == 1 %}
-                                            <span class="employer-badge employer-badge--warning">Pending</span>
-                                        {% elif applicant.status == 2 %}
-                                            <span class="employer-badge employer-badge--success">Accepted</span>
-                                        {% else %}
-                                            <span class="employer-badge employer-badge--danger">Rejected</span>
-                                        {% endif %}
+                                        <span class="employer-badge employer-badge--warning">{{ applicant.get_status }}</span>
                                     </h2>
 
-                                    <p class="employer-applicant-meta">
-                                        Applied for <strong>{{ applicant.job.title }}</strong>
+                                    <p class="employer-applicant-meta">{% trans "Applied for" %}<strong>{{ applicant.job.title }}</strong>
                                         · {{ applicant.created_at|date:"M j, Y" }}
                                     </p>
 
-                                    {% if applicant.user.profile.tags.all %}
+                                    {% if applicant.user.skills %}
                                         <div class="employer-skill-list">
-                                            {% for tag in applicant.user.profile.tags.all %}
-                                                <span class="employer-skill">{{ tag.name }}</span>
-                                            {% endfor %}
+                                            <span class="employer-skill">{{ applicant.user.skills }}</span>
                                         </div>
                                     {% endif %}
 
                                     <div class="employer-actions">
                                         <a href="{% url 'jobs:applied-applicant-view' applicant.job.id applicant.id %}"
-                                           class="employer-btn employer-btn--ghost">
-                                            Review
-                                        </a>
+                                           class="employer-btn employer-btn--ghost">{% trans "Review" %}</a>
                                         <a href="mailto:{{ applicant.user.email }}?subject=Regarding {{ applicant.job.title }}"
                                            class="employer-btn employer-btn--ghost">
-                                            <i class="fa fa-envelope" aria-hidden="true"></i> Contact
-                                        </a>
+                                            <i class="fa fa-envelope" aria-hidden="true"></i>{% trans "Contact" %}</a>
                                     </div>
                                 </div>
                             </article>
                         {% endfor %}
                     </div>
+                    </form>
                 {% else %}
                     <div class="employer-panel">
                         <div class="employer-empty">
-                            <h3>No applicants found</h3>
+                            <h3>{% trans "No applicants found" %}</h3>
                             <p>{% if request.GET.status %}Try another status filter, or clear it to see everyone.{% else %}When candidates apply to your jobs, they will show up here.{% endif %}</p>
                         </div>
                     </div>
                 {% endif %}
 
                 {% if is_paginated %}
-                    <nav class="employer-pagination" aria-label="Applicants pagination">
+                    <nav class="employer-pagination" aria-label="{% trans 'Applicants pagination' %}">
                         <ul class="pagination">
                             {% if page_obj.has_previous %}
                                 <li class="page-item">
                                     <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}"
-                                       class="page-link">&laquo;</a>
+                                       class="page-link">{% trans "&laquo;" %}</a>
                                 </li>
                             {% else %}
-                                <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+                                <li class="page-item disabled"><span class="page-link">{% trans "&laquo;" %}</span></li>
                             {% endif %}
                             {% for i in page_obj.paginator.page_range %}
                                 {% if page_obj.number == i %}
@@ -118,16 +134,16 @@
                                            class="page-link">{{ i }}</a>
                                     </li>
                                 {% elif i == page_obj.number|add:'-3' or i == page_obj.number|add:'3' %}
-                                    <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+                                    <li class="page-item disabled"><span class="page-link">{% trans "&hellip;" %}</span></li>
                                 {% endif %}
                             {% endfor %}
                             {% if page_obj.has_next %}
                                 <li class="page-item">
                                     <a href="?page={{ page_obj.next_page_number }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}"
-                                       class="page-link">&raquo;</a>
+                                       class="page-link">{% trans "&raquo;" %}</a>
                                 </li>
                             {% else %}
-                                <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+                                <li class="page-item disabled"><span class="page-link">{% trans "&raquo;" %}</span></li>
                             {% endif %}
                         </ul>
                     </nav>

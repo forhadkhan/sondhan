@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "FAQ" %}{% endblock %}
+{% block content %}
+<section class="jobs-page"><div class="container"><div class="jobs-shell">
+<h1>{% trans "Frequently asked questions" %}</h1>
+<h2>{% trans "How do I apply for a job?" %}</h2><p>{% trans "Create a candidate account, add your skills, then open a job and use the apply form." %}</p>
+<h2>{% trans "How does skill matching work?" %}</h2><p>{% trans "Employers list the skills a job needs. Your profile skills are compared to show a match percentage." %}</p>
+<h2>{% trans "How do I post a job?" %}</h2><p>{% trans "Create an employer account, add a company profile, then post the job from your dashboard." %}</p>
+<h2>{% trans "How will I know my application status changed?" %}</h2><p>{% trans "We email you and show the status in My applications." %}</p>
+<p><a href="{% url 'jobs:contact' %}">{% trans "Contact us" %}</a></p>
+</div></div></section>
+{% endblock %}

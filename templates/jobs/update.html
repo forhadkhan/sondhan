@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 {% load tag_exists %}
 {% block title %}
     {{ title }}
@@ -17,8 +17,8 @@
         <div class="container">
             <div class="job-form-shell">
                 <header class="job-form-intro">
-                    <h1>Update position</h1>
-                    <p>Keep the listing accurate so candidates see the latest requirements and deadline.</p>
+                    <h1>{% trans "Update position" %}</h1>
+                    <p>{% trans "Keep the listing accurate so candidates see the latest requirements and deadline." %}</p>
                 </header>
 
                 {% if form.errors %}
@@ -41,36 +41,75 @@
                         <div class="job-form-section-head">
                             <span class="job-form-step" aria-hidden="true">1</span>
                             <div>
-                                <h2 id="job-details-heading">Job details</h2>
-                                <p>Review the role details before saving your changes.</p>
+                                <h2 id="job-details-heading">{% trans "Job details" %}</h2>
+                                <p>{% trans "Review the role details before saving your changes." %}</p>
                             </div>
                         </div>
 
                         <div class="job-form-grid">
                             <div class="job-form-field job-form-field--full">
-                                <label for="title">Job title</label>
+                                <label for="title">{% trans "Job title" %}</label>
                                 <input id="title" name="title" type="text" class="form-control"
-                                       placeholder="e.g. Senior Frontend Engineer"
+                                       placeholder="{% trans 'e.g. Senior Frontend Engineer' %}"
                                        value="{{ form.title.value|default_if_none:"" }}">
                             </div>
 
                             <div class="job-form-field job-form-field--full">
-                                <label for="description">Job description</label>
+                                <label for="description">{% trans "Job description" %}</label>
                                 <textarea id="description" name="description" rows="5"
                                           class="form-control">{{ form.description.value|default_if_none:"" }}</textarea>
                             </div>
 
-                            <div class="job-form-field">
-                                <label for="salary">Salary <span class="job-form-hint">(optional if negotiable)</span></label>
-                                <input id="salary" name="salary" type="number" min="1000" class="form-control"
-                                       placeholder="e.g. 50000"
-                                       value="{{ form.salary.value|default_if_none:"" }}">
+                            <div class="job-form-field job-form-field--full">
+                                <label for="responsibilities">{% trans "Responsibilities" %}</label>
+                                <textarea id="responsibilities" name="responsibilities" rows="4"
+                                          class="form-control">{{ form.responsibilities.value|default_if_none:"" }}</textarea>
+                            </div>
+
+                            <div class="job-form-field job-form-field--full">
+                                <label for="requirements">{% trans "Requirements" %}</label>
+                                <textarea id="requirements" name="requirements" rows="4"
+                                          class="form-control">{{ form.requirements.value|default_if_none:"" }}</textarea>
                             </div>
 
                             <div class="job-form-field">
-                                <label for="tags">Required skills</label>
+                                <label for="salary">{% trans "Salary" %}<span class="job-form-hint">{% trans "(optional if negotiable)" %}</span></label>
+                                <input id="salary" name="salary" type="number" min="1000" class="form-control"
+                                       placeholder="{% trans 'e.g. 50000' %}"
+                                       value="{% if form.salary.value and form.salary.value != 0 %}{{ form.salary.value }}{% endif %}">
+                            </div>
+
+                            <div class="job-form-field">
+                                <label for="website">{% trans "External apply link" %}<span class="job-form-hint">{% trans "(optional)" %}</span></label>
+                                <input id="website" name="website" type="url" class="form-control"
+                                       placeholder="{% trans 'https://example.com/apply' %}"
+                                       value="{{ form.website.value|default_if_none:"" }}">
+                            </div>
+
+                            <div class="job-form-field--full">
+                                <label for="screening_questions">{% trans "Screening questions" %}<span class="job-form-hint">{% trans "(one per line, optional)" %}</span></label>
+                                <textarea id="screening_questions" name="screening_questions" rows="3"
+                                          class="form-control">{{ form.screening_questions.value|default_if_none:"" }}</textarea>
+                            </div>
+
+                            <div class="job-form-field">
+                                <label for="salary_min">{% trans "Salary minimum" %}<span class="job-form-hint">{% trans "(optional)" %}</span></label>
+                                <input id="salary_min" name="salary_min" type="number" min="0" class="form-control"
+                                       placeholder="{% trans 'e.g. 30000' %}"
+                                       value="{{ form.salary_min.value|default_if_none:"" }}">
+                            </div>
+
+                            <div class="job-form-field">
+                                <label for="salary_max">{% trans "Salary maximum" %}<span class="job-form-hint">{% trans "(optional)" %}</span></label>
+                                <input id="salary_max" name="salary_max" type="number" min="0" class="form-control"
+                                       placeholder="{% trans 'e.g. 50000' %}"
+                                       value="{{ form.salary_max.value|default_if_none:"" }}">
+                            </div>
+
+                            <div class="job-form-field">
+                                <label for="tags">{% trans "Required skills" %}</label>
                                 <select id="tags" class="js-select2 form-control" name="tags"
-                                        multiple="multiple" data-placeholder="Select skills">
+                                        multiple="multiple" data-placeholder="{% trans 'Select skills' %}">
                                     {% for tag in tags %}
                                         {% tag_exists tag.id form.tags.value as tag_already_exists %}
                                         <option value="{{ tag.id }}" {% if tag in job.tags.all or tag_already_exists %} selected {% endif %}>{{ tag.name }}</option>
@@ -79,26 +118,26 @@
                             </div>
 
                             <div class="job-form-field">
-                                <label for="location">Location</label>
+                                <label for="location">{% trans "Location" %}</label>
                                 <input id="location" name="location" type="text"
-                                       placeholder="e.g. Dhaka, Bangladesh"
+                                       placeholder="{% trans 'e.g. Dhaka, Bangladesh' %}"
                                        class="form-control"
                                        value="{{ form.location.value|default_if_none:"" }}">
                             </div>
 
                             <div class="job-form-field">
-                                <label for="type">Employment type</label>
+                                <label for="type">{% trans "Employment type" %}</label>
                                 <select id="type" name="type" class="form-control">
-                                    <option value="1" {% if form.type.value == "1" %} selected {% endif %}>Full time</option>
-                                    <option value="2" {% if form.type.value == "2" %} selected {% endif %}>Part time</option>
-                                    <option value="3" {% if form.type.value == "3" %} selected {% endif %}>Internship</option>
+                                    <option value="1" {% if form.type.value == "1" %} selected {% endif %}>{% trans "Full time" %}</option>
+                                    <option value="2" {% if form.type.value == "2" %} selected {% endif %}>{% trans "Part time" %}</option>
+                                    <option value="3" {% if form.type.value == "3" %} selected {% endif %}>{% trans "Internship" %}</option>
                                 </select>
                             </div>
 
                             <div class="job-form-field">
-                                <label for="id_category">Category</label>
+                                <label for="id_category">{% trans "Category" %}</label>
                                 <select id="id_category" name="category" class="form-control" required>
-                                    <option value="">Select a category</option>
+                                    <option value="">{% trans "Select a category" %}</option>
                                     {% for category in categories %}
                                         <option value="{{ category.id }}"
                                             {% if form.category.value|stringformat:"s" == category.id|stringformat:"s" %} selected{% endif %}>
@@ -109,61 +148,61 @@
                             </div>
 
                             <div class="job-form-field">
-                                <label for="id_workplace_type">Workplace type</label>
+                                <label for="id_workplace_type">{% trans "Workplace type" %}</label>
                                 <select id="id_workplace_type" name="workplace_type" class="form-control">
-                                    <option value="on_site" {% if form.workplace_type.value == "on_site" %} selected {% endif %}>On-site</option>
-                                    <option value="remote" {% if form.workplace_type.value == "remote" %} selected {% endif %}>Remote</option>
-                                    <option value="hybrid" {% if form.workplace_type.value == "hybrid" %} selected {% endif %}>Hybrid</option>
+                                    <option value="on_site" {% if form.workplace_type.value == "on_site" %} selected {% endif %}>{% trans "On-site" %}</option>
+                                    <option value="remote" {% if form.workplace_type.value == "remote" %} selected {% endif %}>{% trans "Remote" %}</option>
+                                    <option value="hybrid" {% if form.workplace_type.value == "hybrid" %} selected {% endif %}>{% trans "Hybrid" %}</option>
                                 </select>
                             </div>
 
                             <div class="job-form-field">
-                                <label for="id_experience_level">Experience level</label>
+                                <label for="id_experience_level">{% trans "Experience level" %}</label>
                                 <select id="id_experience_level" name="experience_level" class="form-control">
-                                    <option value="entry" {% if form.experience_level.value == "entry" %} selected {% endif %}>Entry level</option>
-                                    <option value="mid" {% if form.experience_level.value == "mid" %} selected {% endif %}>Mid level</option>
-                                    <option value="senior" {% if form.experience_level.value == "senior" %} selected {% endif %}>Senior level</option>
-                                    <option value="lead" {% if form.experience_level.value == "lead" %} selected {% endif %}>Lead/Staff</option>
+                                    <option value="entry" {% if form.experience_level.value == "entry" %} selected {% endif %}>{% trans "Entry level" %}</option>
+                                    <option value="mid" {% if form.experience_level.value == "mid" %} selected {% endif %}>{% trans "Mid level" %}</option>
+                                    <option value="senior" {% if form.experience_level.value == "senior" %} selected {% endif %}>{% trans "Senior level" %}</option>
+                                    <option value="lead" {% if form.experience_level.value == "lead" %} selected {% endif %}>{% trans "Lead/Staff" %}</option>
                                 </select>
                             </div>
 
                             <div class="job-form-field">
-                                <label for="vacancy">Openings</label>
+                                <label for="vacancy">{% trans "Openings" %}</label>
                                 <input id="vacancy" name="vacancy" type="number" min="1" class="form-control"
                                        value="{{ form.vacancy.value|default_if_none:"" }}">
                             </div>
 
                             <div class="job-form-field">
-                                <label for="id_salary_currency">Salary currency</label>
+                                <label for="id_salary_currency">{% trans "Salary currency" %}</label>
                                 <select id="id_salary_currency" name="salary_currency" class="form-control">
-                                    <option value="BDT" {% if form.salary_currency.value == "BDT" or not form.salary_currency.value %} selected {% endif %}>BDT</option>
-                                    <option value="USD" {% if form.salary_currency.value == "USD" %} selected {% endif %}>USD</option>
-                                    <option value="EUR" {% if form.salary_currency.value == "EUR" %} selected {% endif %}>EUR</option>
-                                    <option value="GBP" {% if form.salary_currency.value == "GBP" %} selected {% endif %}>GBP</option>
-                                    <option value="INR" {% if form.salary_currency.value == "INR" %} selected {% endif %}>INR</option>
+                                    <option value="BDT" {% if form.salary_currency.value == "BDT" or not form.salary_currency.value %} selected {% endif %}>{% trans "BDT" %}</option>
+                                    <option value="USD" {% if form.salary_currency.value == "USD" %} selected {% endif %}>{% trans "USD" %}</option>
+                                    <option value="EUR" {% if form.salary_currency.value == "EUR" %} selected {% endif %}>{% trans "EUR" %}</option>
+                                    <option value="GBP" {% if form.salary_currency.value == "GBP" %} selected {% endif %}>{% trans "GBP" %}</option>
+                                    <option value="INR" {% if form.salary_currency.value == "INR" %} selected {% endif %}>{% trans "INR" %}</option>
                                 </select>
                             </div>
 
                             <div class="job-form-field">
-                                <label for="id_salary_period">Salary period</label>
+                                <label for="id_salary_period">{% trans "Salary period" %}</label>
                                 <select id="id_salary_period" name="salary_period" class="form-control">
-                                    <option value="month" {% if form.salary_period.value == "month" or not form.salary_period.value %} selected {% endif %}>Per month</option>
-                                    <option value="year" {% if form.salary_period.value == "year" %} selected {% endif %}>Per year</option>
-                                    <option value="hour" {% if form.salary_period.value == "hour" %} selected {% endif %}>Per hour</option>
+                                    <option value="month" {% if form.salary_period.value == "month" or not form.salary_period.value %} selected {% endif %}>{% trans "Per month" %}</option>
+                                    <option value="year" {% if form.salary_period.value == "year" %} selected {% endif %}>{% trans "Per year" %}</option>
+                                    <option value="hour" {% if form.salary_period.value == "hour" %} selected {% endif %}>{% trans "Per hour" %}</option>
                                 </select>
                             </div>
 
                             <div class="job-form-field">
-                                <label for="id_status">Status</label>
+                                <label for="id_status">{% trans "Status" %}</label>
                                 <select id="id_status" name="status" class="form-control">
-                                    <option value="published" {% if form.status.value == "published" or not form.status.value %} selected {% endif %}>Published</option>
-                                    <option value="draft" {% if form.status.value == "draft" %} selected {% endif %}>Draft</option>
-                                    <option value="closed" {% if form.status.value == "closed" %} selected {% endif %}>Closed</option>
+                                    <option value="published" {% if form.status.value == "published" or not form.status.value %} selected {% endif %}>{% trans "Published" %}</option>
+                                    <option value="draft" {% if form.status.value == "draft" %} selected {% endif %}>{% trans "Draft" %}</option>
+                                    <option value="closed" {% if form.status.value == "closed" %} selected {% endif %}>{% trans "Closed" %}</option>
                                 </select>
                             </div>
 
                             <div class="job-form-field">
-                                <label for="id_application_deadline">Application deadline</label>
+                                <label for="id_application_deadline">{% trans "Application deadline" %}</label>
                                 <input id="id_application_deadline" name="application_deadline" type="date" class="form-control"
                                        value="{% if form.is_bound %}{{ form.application_deadline.value|date:'Y-m-d'|default:form.application_deadline.value }}{% else %}{{ job.application_deadline|date:'Y-m-d' }}{% endif %}">
                             </div>
@@ -174,25 +213,23 @@
                         <div class="job-form-section-head">
                             <span class="job-form-step" aria-hidden="true">2</span>
                             <div>
-                                <h2 id="company-details-heading">Company</h2>
-                                <p>Confirm the company profile linked to this position.</p>
+                                <h2 id="company-details-heading">{% trans "Company" %}</h2>
+                                <p>{% trans "Confirm the company profile linked to this position." %}</p>
                             </div>
                         </div>
 
                         <div class="job-form-grid">
                             <div class="job-form-field job-form-field--full">
-                                <label for="id_company">Company profile</label>
+                                <label for="id_company">{% trans "Company profile" %}</label>
                                 {{ form.company }}
                             </div>
                         </div>
                     </section>
 
                     <div class="job-form-actions">
-                        <p class="job-form-actions-note">Changes appear on the public listing after you save.</p>
-                        <button type="submit" class="job-form-submit">
-                            <i class="fa fa-check" aria-hidden="true"></i>
-                            Save changes
-                        </button>
+                        <p class="job-form-actions-note">{% trans "Changes appear on the public listing after you save." %}</p>
+                        <button type="submit" class="job-form-submit"><span class="job-submit-label">Save job</span>
+                            <i class="fa fa-check" aria-hidden="true"></i>{% trans "Save changes" %}</button>
                     </div>
                 </form>
             </div>
@@ -205,6 +242,15 @@
     <script>
         $(document).ready(function () {
             $('.js-select2').select2();
+            var statusSel = document.getElementById('id_status');
+            var submitBtn = document.querySelector('.job-form-submit');
+            function syncLabel() {
+                if (!statusSel || !submitBtn) return;
+                submitBtn.childNodes.forEach(function (n) {});
+                var labelEl = submitBtn.querySelector('.job-submit-label');
+                if (labelEl) labelEl.textContent = statusSel.value === 'draft' ? 'Save draft' : (statusSel.value === 'published' ? 'Save and publish' : 'Save job');
+            }
+            if (statusSel) { statusSel.addEventListener('change', syncLabel); syncLabel(); }
         });
     </script>
 {% endblock %}

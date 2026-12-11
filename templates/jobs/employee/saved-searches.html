@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+{% block title %}{% trans "Saved searches and job alerts" %}{% endblock %}
+{% block content %}
+<section class="employee-page"><div class="container"><div class="employee-shell">
+{% include "jobs/employee/_tabs.html" %}
+<h1>{% trans "Saved searches and job alerts" %}</h1>
+<p>{% trans "We email a daily digest of new jobs matching each saved search." %}</p>
+<form method="post" action="{% url 'jobs:employee-saved-search-create' %}">{% csrf_token %}
+<p><label for="keywords">{% trans "Keywords" %}</label><input id="keywords" name="keywords" class="form-control"></p>
+<p><label for="location">{% trans "Location" %}</label><input id="location" name="location" class="form-control"></p>
+<button type="submit" class="employee-btn employee-btn--primary">{% trans "Save search" %}</button></form>
+{% for s in saved_searches %}
+<p>{{ s.keywords }} {{ s.location }} {% if s.category %}{{ s.category.name }}{% endif %}
+<form method="post" action="{% url 'jobs:employee-saved-search-delete' s.id %}" class="d-inline">{% csrf_token %}<button>{% trans "Delete" %}</button></form></p>
+{% empty %}<p>{% trans "No saved searches yet." %}</p>{% endfor %}
+</div></div></section>
+{% endblock %}

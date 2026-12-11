@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 {% block title %}
     Applicants
 {% endblock %}
@@ -13,19 +13,16 @@
         <div class="container">
             <div class="employer-shell">
                 <a href="{% url 'jobs:employer-dashboard' %}" class="employer-back">
-                    <i class="fa fa-chevron-left" aria-hidden="true"></i> Back to dashboard
-                </a>
+                    <i class="fa fa-chevron-left" aria-hidden="true"></i>{% trans "Back to dashboard" %}</a>
 
                 <header class="employer-intro">
                     <div>
-                        <h1>Applicants</h1>
-                        <p>People who applied for <strong>{{ job.title }}</strong>, best skill match first.
+                        <h1>{% trans "Applicants" %}</h1>
+                        <p>{% trans "People who applied for" %}<strong>{{ job.title }}</strong>, best skill match first.
                             {% if required_skills %}Required skills: {{ required_skills|join:", " }}.{% endif %}</p>
                     </div>
                     <div class="employer-intro-actions">
-                        <a href="{% url 'jobs:jobs-detail' job.id %}" class="employer-btn employer-btn--secondary">
-                            View job
-                        </a>
+                        <a href="{% url 'jobs:jobs-detail' job.id %}" class="employer-btn employer-btn--secondary">{% trans "View job" %}</a>
                     </div>
                 </header>
 
@@ -40,11 +37,11 @@
                                             {{ applicant.user.get_full_name|default:applicant.user.email }}
                                         </a>
                                         {% if applicant.status == 1 %}
-                                            <span class="employer-badge employer-badge--warning">Pending</span>
+                                            <span class="employer-badge employer-badge--warning">{% trans "Pending" %}</span>
                                         {% elif applicant.status == 2 %}
-                                            <span class="employer-badge employer-badge--success">Accepted</span>
+                                            <span class="employer-badge employer-badge--success">{% trans "Accepted" %}</span>
                                         {% else %}
-                                            <span class="employer-badge employer-badge--danger">Rejected</span>
+                                            <span class="employer-badge employer-badge--danger">{% trans "Rejected" %}</span>
                                         {% endif %}
                                     </h2>
 
@@ -56,15 +53,15 @@
                                         {% if applicant.matched_skills or applicant.missing_skills %}
                                             <div class="employer-skill-list">
                                                 {% for skill in applicant.matched_skills %}
-                                                    <span class="employer-skill" title="Has this skill">{{ skill }}</span>
+                                                    <span class="employer-skill" title="{% trans 'Has this skill' %}">{{ skill }}</span>
                                                 {% endfor %}
                                                 {% for skill in applicant.missing_skills %}
-                                                    <span class="employer-skill" style="opacity:.5" title="Missing skill">{{ skill }}</span>
+                                                    <span class="employer-skill" style="opacity:.5" title="{% trans 'Missing skill' %}">{{ skill }}</span>
                                                 {% endfor %}
                                             </div>
                                         {% endif %}
                                     {% else %}
-                                        <p class="employer-applicant-meta">Skill match: not available (this job lists no skills)</p>
+                                        <p class="employer-applicant-meta">{% trans "Skill match: not available (this job lists no skills)" %}</p>
                                     {% endif %}
 
                                     <p class="employer-applicant-meta">
@@ -73,13 +70,10 @@
 
                                     <div class="employer-actions">
                                         <a href="{% url 'jobs:applied-applicant-view' applicant.job.id applicant.id %}"
-                                           class="employer-btn employer-btn--ghost">
-                                            Review
-                                        </a>
+                                           class="employer-btn employer-btn--ghost">{% trans "Review" %}</a>
                                         <a href="mailto:{{ applicant.user.email }}?subject=Regarding {{ job.title }}"
                                            class="employer-btn employer-btn--ghost">
-                                            <i class="fa fa-envelope" aria-hidden="true"></i> Contact
-                                        </a>
+                                            <i class="fa fa-envelope" aria-hidden="true"></i>{% trans "Contact" %}</a>
                                     </div>
                                 </div>
                             </article>
@@ -88,21 +82,21 @@
                 {% else %}
                     <div class="employer-panel">
                         <div class="employer-empty">
-                            <h3>No applicants yet</h3>
-                            <p>When candidates apply to this role, they will appear here.</p>
+                            <h3>{% trans "No applicants yet" %}</h3>
+                            <p>{% trans "When candidates apply to this role, they will appear here." %}</p>
                         </div>
                     </div>
                 {% endif %}
 
                 {% if is_paginated %}
-                    <nav class="employer-pagination" aria-label="Applicants pagination">
+                    <nav class="employer-pagination" aria-label="{% trans 'Applicants pagination' %}">
                         <ul class="pagination">
                             {% if page_obj.has_previous %}
                                 <li class="page-item">
-                                    <a href="?page={{ page_obj.previous_page_number }}" class="page-link">&laquo;</a>
+                                    <a href="?page={{ page_obj.previous_page_number }}" class="page-link">{% trans "&laquo;" %}</a>
                                 </li>
                             {% else %}
-                                <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+                                <li class="page-item disabled"><span class="page-link">{% trans "&laquo;" %}</span></li>
                             {% endif %}
                             {% for i in page_obj.paginator.page_range %}
                                 {% if page_obj.number == i %}
@@ -112,15 +106,15 @@
                                 {% elif i == 1 or i == page_obj.paginator.num_pages %}
                                     <li class="page-item"><a href="?page={{ i }}" class="page-link">{{ i }}</a></li>
                                 {% elif i == page_obj.number|add:'-3' or i == page_obj.number|add:'3' %}
-                                    <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+                                    <li class="page-item disabled"><span class="page-link">{% trans "&hellip;" %}</span></li>
                                 {% endif %}
                             {% endfor %}
                             {% if page_obj.has_next %}
                                 <li class="page-item">
-                                    <a href="?page={{ page_obj.next_page_number }}" class="page-link">&raquo;</a>
+                                    <a href="?page={{ page_obj.next_page_number }}" class="page-link">{% trans "&raquo;" %}</a>
                                 </li>
                             {% else %}
-                                <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+                                <li class="page-item disabled"><span class="page-link">{% trans "&raquo;" %}</span></li>
                             {% endif %}
                         </ul>
                     </nav>

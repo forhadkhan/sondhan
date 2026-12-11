@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 {% block title %}
     Dashboard
 {% endblock %}
@@ -14,19 +14,18 @@
             <div class="employer-shell">
                 <header class="employer-intro">
                     <div>
-                        <h1>Dashboard</h1>
-                        <p>Manage your companies and job postings from one place.</p>
+                        <h1>{% trans "Dashboard" %}</h1>
+                        <p>{% trans "Manage your companies and job postings from one place." %}</p>
                     </div>
                     <div class="employer-intro-actions">
                         <a href="{% url 'jobs:employer-jobs-create' %}" class="employer-btn employer-btn--primary">
-                            <i class="fa fa-plus" aria-hidden="true"></i> Add position
-                        </a>
+                            <i class="fa fa-plus" aria-hidden="true"></i>{% trans "Add position" %}</a>
                         <a href="{% url 'jobs:employer-analytics' %}" class="employer-btn employer-btn--secondary">
-                            <i class="fa fa-bar-chart" aria-hidden="true"></i> Analytics
-                        </a>
+                            <i class="fa fa-bar-chart" aria-hidden="true"></i>{% trans "Analytics" %}</a>
                         <a href="{% url 'jobs:company-create' %}" class="employer-btn employer-btn--secondary">
-                            <i class="fa fa-building" aria-hidden="true"></i> Create company
-                        </a>
+                            <i class="fa fa-building" aria-hidden="true"></i>{% trans "Create company" %}</a>
+                        <a href="{% url 'jobs:employer-candidates' %}" class="employer-btn employer-btn--secondary">{% trans "Find candidates" %}</a>
+                        {% if new_applications_count %}<span class="employer-badge employer-badge--warning">{{ new_applications_count }} new application{{ new_applications_count|pluralize }}</span>{% endif %}
                     </div>
                 </header>
 
@@ -34,7 +33,7 @@
                     <section class="employer-panel" aria-labelledby="companies-heading">
                         <div class="employer-panel-head">
                             <div>
-                                <h2 id="companies-heading">My companies</h2>
+                                <h2 id="companies-heading">{% trans "My companies" %}</h2>
                                 <p>{{ companies|length }} profile{{ companies|length|pluralize }}</p>
                             </div>
                         </div>
@@ -42,10 +41,10 @@
                             <table class="employer-table">
                                 <thead>
                                 <tr>
-                                    <th>Company</th>
-                                    <th>Industry</th>
-                                    <th>Size</th>
-                                    <th>Actions</th>
+                                    <th>{% trans "Company" %}</th>
+                                    <th>{% trans "Industry" %}</th>
+                                    <th>{% trans "Size" %}</th>
+                                    <th>{% trans "Actions" %}</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -59,7 +58,7 @@
                                                 <div>
                                                     <a href="{% url 'jobs:company-detail' company.id %}">{{ company.name }}</a>
                                                     {% if company.featured %}
-                                                        <span class="employer-badge employer-badge--warning">Featured</span>
+                                                        <span class="employer-badge employer-badge--warning">{% trans "Featured" %}</span>
                                                     {% endif %}
                                                 </div>
                                             </div>
@@ -68,8 +67,10 @@
                                         <td>{{ company.get_size_display|default:"-" }}</td>
                                         <td>
                                             <div class="employer-actions">
-                                                <a href="{% url 'jobs:company-detail' company.id %}" class="employer-btn employer-btn--ghost">View</a>
-                                                <a href="{% url 'jobs:company-edit' company.id %}" class="employer-btn employer-btn--ghost">Edit</a>
+                                                <a href="{% url 'jobs:company-detail' company.id %}" class="employer-btn employer-btn--ghost">{% trans "View" %}</a>
+                                                <a href="{% url 'jobs:company-edit' company.id %}" class="employer-btn employer-btn--ghost">{% trans "Edit" %}</a>
+                                                <span class="text-muted small">{{ company.open_jobs }} open</span>
+                                                <form method="post" action="{% url 'jobs:company-delete' company.id %}" class="d-inline" onsubmit="return confirm('Delete this company and its jobs?')">{% csrf_token %}<button type="submit" class="employer-btn employer-btn--ghost">{% trans "Delete" %}</button></form>
                                             </div>
                                         </td>
                                     </tr>
@@ -83,12 +84,10 @@
                 <section class="employer-panel" aria-labelledby="jobs-heading">
                     <div class="employer-panel-head">
                         <div>
-                            <h2 id="jobs-heading">My jobs</h2>
-                            <p>Openings you have posted</p>
+                            <h2 id="jobs-heading">{% trans "My jobs" %}</h2>
+                            <p>{% trans "Openings you have posted" %}</p>
                         </div>
-                        <a href="{% url 'jobs:employer-all-applicants' %}" class="employer-btn employer-btn--secondary employer-btn--sm">
-                            View all applicants
-                        </a>
+                        <a href="{% url 'jobs:employer-all-applicants' %}" class="employer-btn employer-btn--secondary employer-btn--sm">{% trans "View all applicants" %}</a>
                     </div>
 
                     {% if jobs %}
@@ -96,13 +95,13 @@
                             <table class="employer-table">
                                 <thead>
                                 <tr>
-                                    <th>Job title</th>
-                                    <th>Status</th>
-                                    <th>Posted</th>
-                                    <th>Deadline</th>
-                                    <th>Openings</th>
-                                    <th>Applicants</th>
-                                    <th>Actions</th>
+                                    <th>{% trans "Job title" %}</th>
+                                    <th>{% trans "Status" %}</th>
+                                    <th>{% trans "Posted" %}</th>
+                                    <th>{% trans "Deadline" %}</th>
+                                    <th>{% trans "Openings" %}</th>
+                                    <th>{% trans "Applicants" %}</th>
+                                    <th>{% trans "Actions" %}</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -116,9 +115,13 @@
                                         </td>
                                         <td>
                                             {% if job.filled %}
-                                                <span class="employer-badge employer-badge--success">Filled</span>
+                                                <span class="employer-badge employer-badge--success">{% trans "Filled" %}</span>
+                                            {% elif job.status == 'published' %}
+                                                <span class="employer-badge employer-badge--success">{% trans "Published" %}</span>
+                                            {% elif job.status == 'draft' %}
+                                                <span class="employer-badge employer-badge--warning">{% trans "Draft" %}</span>
                                             {% else %}
-                                                <span class="employer-badge employer-badge--neutral">{{ job.get_status_display|default:"Open" }}</span>
+                                                <span class="employer-badge employer-badge--neutral">{% trans "Closed" %}</span>
                                             {% endif %}
                                         </td>
                                         <td>{{ job.created_at|date:"M j, Y" }}</td>
@@ -128,18 +131,24 @@
                                             <a href="{% url 'jobs:employer-dashboard-applicants' job.id %}"
                                                class="employer-btn employer-btn--ghost">
                                                 <i class="fa fa-users" aria-hidden="true"></i>
-                                                {{ job.applicants.count }}
+                                                {{ job.applicants_count }}
                                             </a>
                                         </td>
                                         <td>
                                             <div class="employer-actions">
-                                                <a href="{% url 'jobs:employer-jobs-edit' job.id %}" class="employer-btn employer-btn--ghost">Edit</a>
-                                                {% if not job.filled %}
-                                                    <form method="post" action="{% url 'jobs:job-mark-filled' job.id %}" class="d-inline">
-                                                        {% csrf_token %}
-                                                        <button type="submit" class="employer-btn employer-btn--ghost">Mark filled</button>
-                                                    </form>
+                                                <a href="{% url 'jobs:employer-jobs-edit' job.id %}" class="employer-btn employer-btn--ghost">{% trans "Edit" %}</a>
+                                                {% if job.status == 'published' and not job.filled %}
+                                                    <form method="post" action="{% url 'jobs:job-close' job.id %}" class="d-inline">{% csrf_token %}<button type="submit" class="employer-btn employer-btn--ghost">{% trans "Close" %}</button></form>
+                                                {% else %}
+                                                    <form method="post" action="{% url 'jobs:job-publish' job.id %}" class="d-inline">{% csrf_token %}<button type="submit" class="employer-btn employer-btn--ghost">{% trans "Publish" %}</button></form>
                                                 {% endif %}
+                                                <form method="post" action="{% url 'jobs:job-duplicate' job.id %}" class="d-inline">{% csrf_token %}<button type="submit" class="employer-btn employer-btn--ghost">{% trans "Duplicate" %}</button></form>
+                                                {% if not job.filled %}
+                                                    <form method="post" action="{% url 'jobs:job-mark-filled' job.id %}" class="d-inline" onsubmit="return confirm('Mark this job as filled? It will close to new applications.')">{% csrf_token %}<button type="submit" class="employer-btn employer-btn--ghost">{% trans "Mark filled" %}</button></form>
+                                                {% else %}
+                                                    <form method="post" action="{% url 'jobs:job-unfill' job.id %}" class="d-inline">{% csrf_token %}<button type="submit" class="employer-btn employer-btn--ghost">{% trans "Undo filled" %}</button></form>
+                                                {% endif %}
+                                                <form method="post" action="{% url 'jobs:job-delete' job.id %}" class="d-inline" onsubmit="return confirm('Delete this job permanently?')">{% csrf_token %}<button type="submit" class="employer-btn employer-btn--ghost">{% trans "Delete" %}</button></form>
                                             </div>
                                         </td>
                                     </tr>
@@ -149,24 +158,23 @@
                         </div>
                     {% else %}
                         <div class="employer-empty">
-                            <h3>No jobs yet</h3>
-                            <p>Post your first opening to start receiving applications.</p>
+                            <h3>{% trans "No jobs yet" %}</h3>
+                            <p>{% trans "Post your first opening to start receiving applications." %}</p>
                             <a href="{% url 'jobs:employer-jobs-create' %}" class="employer-btn employer-btn--primary">
-                                <i class="fa fa-plus" aria-hidden="true"></i> Add position
-                            </a>
+                                <i class="fa fa-plus" aria-hidden="true"></i>{% trans "Add position" %}</a>
                         </div>
                     {% endif %}
                 </section>
 
                 {% if is_paginated %}
-                    <nav class="employer-pagination" aria-label="Job list pagination">
+                    <nav class="employer-pagination" aria-label="{% trans 'Job list pagination' %}">
                         <ul class="pagination">
                             {% if page_obj.has_previous %}
                                 <li class="page-item">
-                                    <a href="?page={{ page_obj.previous_page_number }}" class="page-link" aria-label="Previous">&laquo;</a>
+                                    <a href="?page={{ page_obj.previous_page_number }}" class="page-link" aria-label="{% trans 'Previous' %}">{% trans "&laquo;" %}</a>
                                 </li>
                             {% else %}
-                                <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+                                <li class="page-item disabled"><span class="page-link">{% trans "&laquo;" %}</span></li>
                             {% endif %}
                             {% for i in page_obj.paginator.page_range %}
                                 {% if page_obj.number == i %}
@@ -176,15 +184,15 @@
                                 {% elif i == 1 or i == page_obj.paginator.num_pages %}
                                     <li class="page-item"><a href="?page={{ i }}" class="page-link">{{ i }}</a></li>
                                 {% elif i == page_obj.number|add:'-3' or i == page_obj.number|add:'3' %}
-                                    <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+                                    <li class="page-item disabled"><span class="page-link">{% trans "&hellip;" %}</span></li>
                                 {% endif %}
                             {% endfor %}
                             {% if page_obj.has_next %}
                                 <li class="page-item">
-                                    <a href="?page={{ page_obj.next_page_number }}" class="page-link" aria-label="Next">&raquo;</a>
+                                    <a href="?page={{ page_obj.next_page_number }}" class="page-link" aria-label="{% trans 'Next' %}">{% trans "&raquo;" %}</a>
                                 </li>
                             {% else %}
-                                <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+                                <li class="page-item disabled"><span class="page-link">{% trans "&raquo;" %}</span></li>
                             {% endif %}
                         </ul>
                     </nav>

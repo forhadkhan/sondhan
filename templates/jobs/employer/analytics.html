@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 {% block title %}
     Analytics
 {% endblock %}
@@ -13,13 +13,12 @@
         <div class="container">
             <div class="employer-shell">
                 <a href="{% url 'jobs:employer-dashboard' %}" class="employer-back">
-                    <i class="fa fa-chevron-left" aria-hidden="true"></i> Back to dashboard
-                </a>
+                    <i class="fa fa-chevron-left" aria-hidden="true"></i>{% trans "Back to dashboard" %}</a>
 
                 <header class="employer-intro">
                     <div>
-                        <h1>Analytics</h1>
-                        <p>Applications per job and how many are pending, accepted or rejected.</p>
+                        <h1>{% trans "Analytics" %}</h1>
+                        <p>{% trans "Applications per job and how many are pending, accepted or rejected." %}</p>
                     </div>
                 </header>
 
@@ -28,11 +27,11 @@
                         <table class="employer-table" data-testid="analytics-table">
                             <thead>
                             <tr>
-                                <th>Job title</th>
-                                <th>Applications</th>
-                                <th>Pending</th>
-                                <th>Accepted</th>
-                                <th>Rejected</th>
+                                <th>{% trans "Job title" %}</th>
+                                <th>{% trans "Applications" %}</th>
+                                <th>{% trans "Pending" %}</th>
+                                <th>{% trans "Accepted" %}</th>
+                                <th>{% trans "Rejected" %}</th><th>{% trans "Views" %}</th><th>{% trans "Conversion" %}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -42,11 +41,11 @@
                                     <td>{{ job.total }}</td>
                                     <td>{{ job.pending }}</td>
                                     <td>{{ job.accepted }}</td>
-                                    <td>{{ job.rejected }}</td>
+                                    <td>{{ job.rejected }}</td><td>{{ job.views_count }}</td><td>{% if job.total %}{{ job.accepted|add:job.hired }} / {{ job.total }}{% else %}-{% endif %}</td><td>{{ job.shortlisted }}</td><td>{{ job.interview }}/{{ job.offer }}</td><td>{{ job.hired }}</td><td>{{ job.withdrawn }}</td>
                                 </tr>
                             {% empty %}
                                 <tr>
-                                    <td colspan="5">You have not posted any jobs yet.</td>
+                                    <td colspan="5">{% trans "You have not posted any jobs yet." %}</td>
                                 </tr>
                             {% endfor %}
                             </tbody>
@@ -57,7 +56,7 @@
                                     <th>{{ totals.total }}</th>
                                     <th>{{ totals.pending }}</th>
                                     <th>{{ totals.accepted }}</th>
-                                    <th>{{ totals.rejected }}</th>
+                                    <th>{{ totals.rejected }}</th><th>{{ totals.shortlisted }}</th><th>{{ totals.interview }}/{{ totals.offer }}</th><th>{{ totals.hired }}</th><th>{{ totals.withdrawn }}</th>
                                 </tr>
                                 </tfoot>
                             {% endif %}

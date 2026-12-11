@@ -1,0 +1,7 @@
+Hello {{ recipient_name }},
+
+Applications for "{{ job_title }}" at {{ company_name }} close on {{ deadline_at }}.
+Apply here: {{ job_url }}
+
+Sondhan
+Skill-first hiring

@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 {% block title %}
     Applicant details
 {% endblock %}
@@ -13,34 +13,27 @@
         <div class="container">
             <div class="employer-shell">
                 <a href="{% url 'jobs:employer-dashboard-applicants' applicant.job.id %}" class="employer-back">
-                    <i class="fa fa-chevron-left" aria-hidden="true"></i> Back to applicants
-                </a>
+                    <i class="fa fa-chevron-left" aria-hidden="true"></i>{% trans "Back to applicants" %}</a>
 
                 <header class="employer-intro">
                     <div>
                         <h1>{{ applicant.user.get_full_name|default:applicant.user.email }}</h1>
-                        <p>Applied for <strong>{{ applicant.job.title }}</strong> · {{ applicant.created_at|date:"M j, Y" }}</p>
+                        <p>{% trans "Applied for" %}<strong>{{ applicant.job.title }}</strong> · {{ applicant.created_at|date:"M j, Y" }}</p>
                     </div>
                     <div class="employer-intro-actions">
-                        {% if applicant.status == 1 %}
-                            <span class="employer-badge employer-badge--warning">Pending</span>
-                        {% elif applicant.status == 2 %}
-                            <span class="employer-badge employer-badge--success">Accepted</span>
-                        {% else %}
-                            <span class="employer-badge employer-badge--danger">Rejected</span>
-                        {% endif %}
+                        <span class="employer-badge employer-badge--warning">{{ applicant.get_status }}</span>
                     </div>
                 </header>
 
                 <div class="employer-detail-layout">
                     <div class="employer-detail-main">
-                        <h2>Application summary</h2>
+                        <h2>{% trans "Application summary" %}</h2>
                         <p class="employer-info-row">
-                            <strong>Role</strong>
+                            <strong>{% trans "Role" %}</strong>
                             <a href="{% url 'jobs:jobs-detail' applicant.job.id %}">{{ applicant.job.title }}</a>
                         </p>
                         <p class="employer-info-row">
-                            <strong>Company</strong>
+                            <strong>{% trans "Company" %}</strong>
                             {% if applicant.job.company %}
                                 <a href="{% url 'jobs:company-detail' applicant.job.company.id %}">{{ applicant.job.company.name }}</a>
                             {% else %}
@@ -48,40 +41,58 @@
                             {% endif %}
                         </p>
                         <p class="employer-info-row">
-                            <strong>Applied on</strong>
+                            <strong>{% trans "Applied on" %}</strong>
                             {{ applicant.created_at|date:"F j, Y" }}
                         </p>
 
                         {% if applicant.comment %}
-                            <h2 class="mt-4">Your previous comment</h2>
+                            <h2 class="mt-4">{% trans "Your previous comment" %}</h2>
                             <p class="employer-comment">{{ applicant.comment }}</p>
                         {% endif %}
 
-                        <div class="employer-empty employer-note-box">
-                            <h3>Resume file not attached</h3>
-                            <p class="mb-0">This application does not include an uploaded CV. Contact the candidate by email if you need more details.</p>
-                        </div>
+                        {% if applicant.cover_letter %}
+                            <h2 class="mt-4">{% trans "Cover note" %}</h2>
+                            <div class="employer-comment">{{ applicant.cover_letter|linebreaks }}</div>
+                        {% endif %}
+                        {% if applicant.screening_answers %}
+                            <h2 class="mt-4">{% trans "Screening answers" %}</h2>
+                            <div class="employer-comment">{{ applicant.screening_answers|linebreaks }}</div>
+                        {% endif %}
+                        <h2 class="mt-4">{% trans "Resume" %}</h2>
+                        {% if applicant.resume_file %}
+                            <p><a href="{{ applicant.resume_file.url }}">{% trans "Download uploaded PDF" %}</a></p>
+                        {% elif applicant.resume %}
+                            <p><a href="{% url 'jobs:employee-resume-pdf' applicant.resume.id %}">{% trans "Download built resume (PDF)" %}</a></p>
+                        {% else %}
+                            <p class="mb-0">{% trans "No resume attached to this application. Profile details are shown on the right." %}</p>
+                        {% endif %}
+                        {% if applicant.user.headline %}<p class="employer-info-row"><strong>{% trans "Headline" %}</strong> {{ applicant.user.headline }}</p>{% endif %}
+                        {% if applicant.user.summary %}<p class="employer-info-row"><strong>{% trans "Summary" %}</strong> {{ applicant.user.summary }}</p>{% endif %}
+                        {% if applicant.user.experience %}<p class="employer-info-row"><strong>{% trans "Experience" %}</strong> {{ applicant.user.experience|linebreaksbr }}</p>{% endif %}
+                        {% if applicant.user.education %}<p class="employer-info-row"><strong>{% trans "Education" %}</strong> {{ applicant.user.education|linebreaksbr }}</p>{% endif %}
+                        {% if applicant.user.portfolio_url %}<p class="employer-info-row"><strong>{% trans "Portfolio" %}</strong> <a href="{{ applicant.user.portfolio_url }}">{{ applicant.user.portfolio_url }}</a></p>{% endif %}
+                        <p class="employer-info-row"><strong>{% trans "Last status change" %}</strong> {{ applicant.status_changed_at|date:"F j, Y"|default:"-" }}</p>
                     </div>
 
                     <aside class="employer-detail-aside">
-                        <h2>Candidate</h2>
+                        <h2>{% trans "Candidate" %}</h2>
                         <p class="employer-info-row">
-                            <strong>Name</strong>
+                            <strong>{% trans "Name" %}</strong>
                             {{ applicant.user.get_full_name|default:"-" }}
                         </p>
+                        {% if applicant.user.phone %}
+                        <p class="employer-info-row"><strong>{% trans "Phone" %}</strong> <a href="tel:{{ applicant.user.phone }}">{{ applicant.user.phone }}</a></p>
+                        {% endif %}
+                        {% if applicant.user.location %}
+                        <p class="employer-info-row"><strong>{% trans "Location" %}</strong> {{ applicant.user.location }}</p>
+                        {% endif %}
                         <p class="employer-info-row">
-                            <strong>Email</strong>
+                            <strong>{% trans "Email" %}</strong>
                             <a href="mailto:{{ applicant.user.email }}">{{ applicant.user.email }}</a>
                         </p>
-                        {% if applicant.user.gender %}
-                            <p class="employer-info-row">
-                                <strong>Gender</strong>
-                                {{ applicant.user.get_gender_display|default:applicant.user.gender }}
-                            </p>
-                        {% endif %}
 
                         <p class="employer-info-row">
-                            <strong>Skill match</strong>
+                            <strong>{% trans "Skill match" %}</strong>
                             {% if applicant.match_percent is not None %}
                                 {{ applicant.match_percent }}%
                             {% else %}
@@ -89,53 +100,37 @@
                             {% endif %}
                         </p>
                         {% if applicant.user.skills %}
-                            <p class="employer-info-row"><strong>Skills</strong> {{ applicant.user.skills }}</p>
+                            <p class="employer-info-row"><strong>{% trans "Skills" %}</strong> {{ applicant.user.skills }}</p>
                         {% endif %}
                         {% if applicant.missing_skills %}
-                            <p class="employer-info-row"><strong>Missing</strong> {{ applicant.missing_skills|join:", " }}</p>
+                            <p class="employer-info-row"><strong>{% trans "Missing" %}</strong> {{ applicant.missing_skills|join:", " }}</p>
                         {% endif %}
 
                         <p class="employer-info-row">
-                            <strong>Status</strong>
-                            {% if applicant.status == 1 %}
-                                <span class="employer-badge employer-badge--warning">Pending</span>
-                            {% elif applicant.status == 2 %}
-                                <span class="employer-badge employer-badge--success">Accepted</span>
-                            {% else %}
-                                <span class="employer-badge employer-badge--danger">Rejected</span>
-                            {% endif %}
+                            <strong>{% trans "Status" %}</strong>
+                            <span class="employer-badge employer-badge--warning">{{ applicant.get_status }}</span>
                         </p>
 
                         <div class="employer-actions employer-actions--stack">
                             <a href="mailto:{{ applicant.user.email }}?subject=Regarding {{ applicant.job.title }}"
                                class="employer-btn employer-btn--secondary employer-btn--block">
-                                <i class="fa fa-envelope" aria-hidden="true"></i> Contact
-                            </a>
-                            {% if applicant.status == 1 %}
-                                <button type="button"
-                                        class="employer-btn employer-btn--primary employer-btn--block"
-                                        data-toggle="modal"
-                                        data-target="#responseModal">
-                                    Send response
-                                </button>
-                            {% else %}
-                                <button type="button" class="employer-btn employer-btn--secondary employer-btn--block" disabled>
-                                    Response sent
-                                </button>
-                            {% endif %}
+                                <i class="fa fa-envelope" aria-hidden="true"></i>{% trans "Contact" %}</a>
+                            <button type="button"
+                                    class="employer-btn employer-btn--primary employer-btn--block"
+                                    data-toggle="modal"
+                                    data-target="#responseModal">{% trans "Send / update response" %}</button>
                         </div>
                     </aside>
                 </div>
 
-                {% if applicant.status == 1 %}
-                    <div class="modal fade" id="responseModal" tabindex="-1" role="dialog"
+                <div class="modal fade" id="responseModal" tabindex="-1" role="dialog"
                          aria-labelledby="responseModalLabel" aria-hidden="true">
                         <div class="modal-dialog" role="document">
                             <div class="modal-content">
                                 <div class="modal-header">
-                                    <h5 class="modal-title" id="responseModalLabel">Send response</h5>
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
+                                    <h5 class="modal-title" id="responseModalLabel">{% trans "Send response" %}</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="{% trans 'Close' %}">
+                                        <span aria-hidden="true">{% trans "&times;" %}</span>
                                     </button>
                                 </div>
                                 <form action="{% url 'jobs:applicant-send-response' applicant.id %}" method="post">
@@ -143,31 +138,49 @@
                                     <div class="modal-body">
                                         <input type="hidden" name="job_id" value="{{ applicant.job.id }}">
                                         <div class="employer-field">
-                                            <label for="status">Status</label>
+                                            <label for="status">{% trans "Status" %}</label>
                                             <select id="status" name="status" class="form-control">
-                                                <option value="2">Accepted</option>
-                                                <option value="3">Rejected</option>
+                                                <option value="1"{% if applicant.status == 1 %} selected{% endif %}>{% trans "Pending" %}</option>
+                                                <option value="4"{% if applicant.status == 4 %} selected{% endif %}>{% trans "Shortlisted" %}</option>
+                                                <option value="5"{% if applicant.status == 5 %} selected{% endif %}>{% trans "Interview" %}</option>
+                                                <option value="6"{% if applicant.status == 6 %} selected{% endif %}>{% trans "Offer" %}</option>
+                                                <option value="2"{% if applicant.status == 2 %} selected{% endif %}>{% trans "Accepted" %}</option>
+                                                <option value="7"{% if applicant.status == 7 %} selected{% endif %}>{% trans "Hired" %}</option>
+                                                <option value="3"{% if applicant.status == 3 %} selected{% endif %}>{% trans "Rejected" %}</option>
                                             </select>
                                         </div>
+                                        <div class="employer-field">
+                                            <label for="internal_note">{% trans "Internal note (not sent to candidate)" %}</label>
+                                            <textarea id="internal_note" name="internal_note" rows="2" class="form-control">{{ applicant.internal_note }}</textarea>
+                                        </div>
+                                        <div class="employer-field">
+                                            <label for="interview_at">{% trans "Interview date/time" %}</label>
+                                            <input id="interview_at" name="interview_at" type="datetime-local" class="form-control" value="{{ applicant.interview_at|date:'Y-m-d\TH:i' }}">
+                                        </div>
+                                        <div class="employer-field">
+                                            <label for="interview_place">{% trans "Interview place" %}</label>
+                                            <input id="interview_place" name="interview_place" class="form-control" value="{{ applicant.interview_place }}">
+                                        </div>
                                         <div class="employer-field mb-0">
-                                            <label for="Comment">Comment</label>
-                                            <textarea id="Comment" name="comment" rows="3" required
+                                            <label for="interview_link">{% trans "Interview link" %}</label>
+                                            <input id="interview_link" name="interview_link" type="url" class="form-control" value="{{ applicant.interview_link }}">
+                                        </div>
+                                        <div class="employer-field mb-0">
+                                            <label for="Comment">{% trans "Message to candidate (comment)" %}</label>
+                                            <textarea id="Comment" name="comment" rows="3"
                                                       class="form-control"
-                                                      placeholder="Share a short note with the candidate.">{{ applicant.comment|default_if_none:"" }}</textarea>
+                                                      placeholder="{% trans 'Share a short note with the candidate.' %}">{{ applicant.comment|default_if_none:"" }}</textarea>
                                         </div>
                                     </div>
                                     <div class="modal-footer">
                                         <button type="button" class="employer-btn employer-btn--secondary employer-btn--sm"
-                                                data-dismiss="modal">Cancel</button>
-                                        <button type="submit" class="employer-btn employer-btn--primary employer-btn--sm">
-                                            Send
-                                        </button>
+                                                data-dismiss="modal">{% trans "Cancel" %}</button>
+                                        <button type="submit" class="employer-btn employer-btn--primary employer-btn--sm">{% trans "Send" %}</button>
                                     </div>
                                 </form>
                             </div>
                         </div>
                     </div>
-                {% endif %}
             </div>
         </div>
     </section>

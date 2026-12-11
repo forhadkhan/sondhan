@@ -1,0 +1,6 @@
+Hello {{ recipient_name }},
+
+Confirm your email address: {{ verification_url }}
+
+Sondhan
+Skill-first hiring

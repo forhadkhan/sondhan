@@ -12,7 +12,10 @@
     <meta name="theme-color" content="#0B6E4F">
     <meta property="og:site_name" content="Sondhan">
     <meta property="og:title" content="Sondhan: skill-first hiring">
-    <meta property="og:image" content="{% static 'img/logo-mark.png' %}">
+    <meta property="og:description" content="{% trans 'Sondhan: skill-first hiring. Employers post jobs and review applicants, job seekers search and apply.' %}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:image" content="{% if SITE_URL %}{{ SITE_URL }}{% endif %}{% static 'img/logo-mark.png' %}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="all,follow">
     <!-- Bootstrap CSS-->
@@ -223,7 +226,7 @@
                 {% for message in messages %}
                     <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
                         {{ message }}
-                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="{% trans 'Close' %}">
                             <span aria-hidden="true">&times;</span>
                         </button>
                     </div>
@@ -251,6 +254,8 @@
                         <li><a href="{% url 'jobs:company-list' %}">{% trans "Companies" %}</a></li>
                         <li><a href="{% url 'jobs:employee-resume-templates' %}">{% trans "Resume builder" %}</a></li>
                         <li><a href="/{{ LANGUAGE_CODE }}/about-us/">{% trans "About us" %}</a></li>
+                        <li><a href="{% url 'jobs:faq' %}">{% trans "FAQ" %}</a></li>
+                        <li><a href="{% url 'jobs:contact' %}">{% trans "Contact" %}</a></li>
                     </ul>
                 </nav>
                 <nav class="site-footer__col" aria-label="{% trans "For employers" %}">
@@ -268,8 +273,7 @@
                     <ul class="site-footer__links">
                         <li>
                             <a href="mailto:support@sondhan.test">
-                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg> support@sondhan.test
-                            </a>
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg>support@sondhan.test</a>
                         </li>
                     </ul>
                 </div>

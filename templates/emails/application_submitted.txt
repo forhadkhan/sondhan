@@ -1,0 +1,7 @@
+Hello {{ recipient_name }},
+
+Your application for "{{ job_title }}" at {{ company_name }} has been submitted.
+View my applications: {{ applications_url }}
+
+Sondhan
+Skill-first hiring

@@ -57,6 +57,11 @@
                                                    {% if field.value == 'female' %}checked{% endif %}>
                                             {% trans "Female" %}
                                         </label>
+                                        <label class="auth-radio" for="gender-prefer">
+                                            <input type="radio" name="gender" id="gender-prefer" value="prefer_not_to_say"
+                                                   {% if field.value == 'prefer_not_to_say' %}checked{% endif %}>
+                                            {% trans "Prefer not to say" %}
+                                        </label>
                                     </div>
                                     {% for error in field.errors %}
                                         <span class="auth-field-error">{{ error|escape }}</span>

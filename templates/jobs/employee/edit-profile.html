@@ -30,23 +30,26 @@
                         {% endfor %}
                     {% endif %}
 
-                    <form action="" method="post">
+                    <p>Profile completeness: {{ user.profile_completeness }}%</p>
+                    {% if user.profile_completeness < 100 %}<p>Add phone, location, headline, summary, experience and education so employers can hire from your profile.</p>{% endif %}
+                    <datalist id="skill-suggestions">{% for tag in skill_tags %}<option value="{{ tag.name }}">{% endfor %}</datalist>
+
+                    <form action="" method="post" enctype="multipart/form-data">
                         {% csrf_token %}
                         {% for field in form %}
                             {% if field.name == 'gender' %}
                                 <div class="employee-field">
-                                    <label>Gender</label>
+                                    <label>{% trans "Gender" %}</label>
                                     <div class="employee-radio-group">
                                         <label class="employee-radio" for="gender-male">
                                             <input type="radio" name="gender" id="gender-male" value="male"
-                                                   {% if field.value == 'male' %}checked{% endif %}>
-                                            Male
-                                        </label>
+                                                   {% if field.value == 'male' %}checked{% endif %}>{% trans "Male" %}</label>
                                         <label class="employee-radio" for="gender-female">
                                             <input type="radio" name="gender" id="gender-female" value="female"
-                                                   {% if field.value == 'female' %}checked{% endif %}>
-                                            Female
-                                        </label>
+                                                   {% if field.value == 'female' %}checked{% endif %}>{% trans "Female" %}</label>
+                                        <label class="employee-radio" for="gender-prefer">
+                                            <input type="radio" name="gender" id="gender-prefer" value="prefer_not_to_say"
+                                                   {% if field.value == 'prefer_not_to_say' %}checked{% endif %}>{% trans "Prefer not to say" %}</label>
                                     </div>
                                 </div>
                             {% else %}
@@ -56,14 +59,12 @@
                                            class="form-control"
                                            name="{{ field.name }}"
                                            id="id_{{ field.name }}"
-                                           value="{{ field.value|default_if_none:'' }}"
-                                           placeholder="{{ field.field.widget.attrs.placeholder }}">
+                                           {% if field.field.widget.input_type != 'file' %}value="{{ field.value|default_if_none:'' }}"{% endif %}"
+                                           placeholder="{{ field.field.widget.attrs.placeholder }}"{% if field.name == 'skills' %} list="skill-suggestions"{% endif %}>
                                 </div>
                             {% endif %}
                         {% endfor %}
-                        <button type="submit" class="employee-btn employee-btn--primary employee-submit">
-                            Save changes
-                        </button>
+                        <button type="submit" class="employee-btn employee-btn--primary employee-submit">{% trans "Save changes" %}</button>
                     </form>
                 </div>
             </div>
