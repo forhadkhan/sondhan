@@ -327,7 +327,6 @@
 .employer-page .employer-filter-field .form-control {
     border: 1px solid var(--ep-line);
     border-radius: var(--ep-radius);
-    min-height: 2.5rem;
     box-shadow: none;
     color: var(--ep-ink);
 }
@@ -549,7 +548,6 @@
 .employer-page .employer-field .form-control {
     border: 1px solid var(--ep-line);
     border-radius: var(--ep-radius);
-    min-height: 2.6rem;
     box-shadow: none;
 }
 
@@ -629,4 +627,46 @@
     .employer-page .employer-filter-field {
         width: 100%;
     }
+}
+
+/* All-applicants: avatar fallback, smart select, toolbar, grid/list */
+.employer-page .employer-applicant-avatar--fallback {
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--ep-muted, #5B6B63); font-size: 22px; background: var(--ep-neutral-soft, #EEF3EF);
+}
+.employer-page .applicant-select {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    min-height: 44px; cursor: pointer; margin: 0; font-weight: 400;
+}
+.employer-page .applicant-select input[type="checkbox"] {
+    appearance: none; -webkit-appearance: none; flex: none; margin: 0;
+    width: 24px; height: 24px; border: 1.5px solid var(--ep-line, #D5DDD7);
+    border-radius: 6px; background: #fff; cursor: pointer;
+}
+.employer-page .applicant-select input[type="checkbox"]:checked {
+    background-color: var(--sd-primary, #0B6E4F); border-color: var(--sd-primary, #0B6E4F);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: center; background-size: 14px;
+}
+.employer-page .applicant-select input[type="checkbox"]:focus-visible { outline: 2px solid var(--sd-primary, #0B6E4F); outline-offset: 2px; }
+.employer-page .employer-applicant.is-selected { border-color: var(--sd-primary, #0B6E4F); box-shadow: 0 0 0 1px var(--sd-primary, #0B6E4F); }
+.employer-page .applicant-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0 0 1rem; }
+.employer-page .applicant-toolbar form { display: contents; }
+.employer-page .employer-btn--danger-outline {
+    border: 1.5px solid var(--sd-danger, #B3261E); color: var(--sd-danger, #B3261E); background: transparent;
+}
+.employer-page .employer-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.employer-page .applicant-view-toggle {
+    display: inline-flex; border: 1px solid var(--ep-line, #D5DDD7); border-radius: 8px; overflow: hidden; margin-left: auto;
+}
+.employer-page .applicant-view-toggle a {
+    display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 0.9rem;
+    color: var(--ep-muted, #5B6B63); background: #fff; text-decoration: none;
+}
+.employer-page .applicant-view-toggle a[aria-pressed="true"] { background: var(--sd-sage, #DDE9E1); color: var(--sd-primary, #0B6E4F); font-weight: 600; }
+.employer-page .employer-applicant-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.employer-page .employer-applicant-list .employer-applicant { align-items: center; }
+@media (max-width: 767.98px) {
+    .employer-page .applicant-toolbar { align-items: stretch; }
+    .employer-page .applicant-view-toggle { margin-left: 0; }
 }

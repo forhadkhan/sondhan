@@ -65,14 +65,35 @@ def rank_applicants(applicants, job):
     skills) keep their original order. The sort is stable, so equal scores stay in application order.
     """
     required = [tag.name for tag in job.tags.all()]
+    must_have = [tag.name for tag in job.must_have_tags.all()] if hasattr(job, "must_have_tags") else []
     ranked = []
     for applicant in applicants:
-        percent, matched, missing = skill_match(required, parse_skills(applicant.user.skills))
+        have = parse_skills(applicant.user.skills)
+        percent, matched, missing = skill_match(required, have)
         applicant.match_percent = percent
         applicant.matched_skills = matched
         applicant.missing_skills = missing
+        # Must-have skills outrank the overall score: a candidate missing a
+        # must-have sorts below one who has them all.
+        m_percent, m_matched, m_missing = skill_match(must_have, have)
+        applicant.must_have_percent = m_percent
+        applicant.must_have_matched = m_matched
+        applicant.must_have_missing = m_missing
+        # Years-of-experience flag (None = not assessed on either side).
+        min_years = getattr(job, "min_years_experience", None)
+        user_years = getattr(applicant.user, "years_experience", None)
+        applicant.meets_min_experience = None
+        if min_years is not None and user_years is not None:
+            applicant.meets_min_experience = user_years >= min_years
         ranked.append(applicant)
-    ranked.sort(key=lambda a: -1 if a.match_percent is None else a.match_percent, reverse=True)
+
+    def sort_key(applicant):
+        return (
+            applicant.must_have_percent if applicant.must_have_percent is not None else -1,
+            applicant.match_percent if applicant.match_percent is not None else -1,
+        )
+
+    ranked.sort(key=sort_key, reverse=True)
     return ranked
 
 

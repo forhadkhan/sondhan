@@ -59,6 +59,7 @@ class User(AbstractUser):
     profile_public = models.BooleanField(default=False)
     email_verified = models.BooleanField(default=False)
     pending_email = models.EmailField(max_length=254, blank=True, default="")
+    years_experience = models.PositiveIntegerField(null=True, blank=True)
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []

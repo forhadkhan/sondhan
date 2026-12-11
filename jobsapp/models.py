@@ -166,6 +166,8 @@ class Job(models.Model):
     filled_count = models.IntegerField(default=0)
     # Employer-defined screening questions, one per line; answered at apply time.
     screening_questions = models.TextField(blank=True, default="")
+    must_have_tags = models.ManyToManyField(Tag, blank=True, related_name="must_have_jobs")
+    min_years_experience = models.PositiveIntegerField(null=True, blank=True)
 
     objects = JobManager()
 

@@ -259,6 +259,7 @@
 }
 
 .resumes-page .modal-body .form-control {
+    min-height: var(--sd-control-h, 44px);
     border: 1px solid var(--rp-line);
     border-radius: var(--rp-radius);
     box-shadow: none;

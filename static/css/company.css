@@ -99,7 +99,6 @@
 .company-page .company-field select.form-control {
     border: 1px solid var(--cp-line);
     border-radius: var(--cp-radius);
-    min-height: 2.6rem;
     box-shadow: none;
     color: var(--cp-ink);
 }

@@ -409,3 +409,100 @@ class OwnerReviewFixTests(TestCase):
         self.assertTrue(_re.search(r"We found \d+ open job", body))
         body = self.client.get("/en/search/").content.decode("utf-8", "ignore")
         self.assertTrue(_re.search(r"We found \d+ job", body))
+
+
+class AllApplicantsUpgradeTests(TestCase):
+    def test_grid_list_view_param_and_avatar_fallback(self):
+        employer = make_employer()
+        seeker = make_employee()
+        job = make_job(employer)
+        apply(seeker, job)
+        self.client.force_login(employer)
+        url = reverse("jobs:employer-all-applicants")
+        response = self.client.get(url + "?view=list")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "employer-applicant-list")
+        self.assertContains(response, "fa-user")
+        response = self.client.get(url + "?view=bogus")
+        self.assertContains(response, "employer-applicant-grid")
+        response = self.client.get(url)
+        self.assertContains(response, "select-all-applicants")
+        self.assertContains(response, "data-bulk-action")
+
+
+class EmailSelfContainedTests(TestCase):
+    def test_all_email_templates_have_no_remote_assets(self):
+        from django.template.loader import render_to_string
+        from django.utils import translation
+
+        context = {
+            "recipient_name": "Test User",
+            "support_email": "support@sondhan.test",
+            "site_url": "",
+            "job_title": "Example Job",
+            "company_name": "Example Co",
+            "status_label": "Accepted",
+            "status_key": "accepted",
+            "employer_comment": "Welcome",
+            "applications_url": "http://testserver/en/employee/my-applications",
+            "verification_url": "http://testserver/verify/",
+            "account_type_display": "Candidate",
+            "email_address": "test@example.com",
+            "expiry_hours": 24,
+            "reset_url": "http://testserver/reset/",
+            "changed_at": "2026-12-11",
+            "account_url": "http://testserver/account/",
+            "applicant_name": "Test User",
+            "match_percent": 80,
+            "matched_skills": ["python"],
+            "application_review_url": "http://testserver/review/",
+            "applicants_url": "http://testserver/applicants/",
+            "jobs_url": "http://testserver/jobs/",
+            "job_url": "http://testserver/job/",
+            "deadline_at": "2026-12-31",
+            "days": 3,
+            "days_left": 3,
+            "applied_at": "2026-12-11",
+        }
+        templates = [
+            "verify_email", "password_reset", "password_changed", "application_submitted",
+            "new_application", "application_status", "job_filled", "deadline_reminder",
+        ]
+        for lang in ("en", "bn"):
+            with translation.override(lang):
+                for name in templates:
+                    with self.subTest(template=name, lang=lang):
+                        html = render_to_string(f"emails/{name}.html", context)
+                        self.assertNotIn('src="http', html)
+                        self.assertNotIn("url(http", html)
+                        self.assertNotIn("@import", html)
+                        self.assertNotIn("<link", html)
+                        self.assertNotIn("<svg", html)
+                        self.assertIn("Sondhan", html)
+
+
+class MatchingRealismTests(TestCase):
+    def test_must_have_ranks_first_and_years_flag(self):
+        from jobsapp.matching import rank_applicants
+
+        employer = make_employer()
+        job = make_job(employer, skills=("python", "django", "sql"))
+        must = Tag.objects.get(name="python")
+        job.must_have_tags.add(must)
+        job.min_years_experience = 3
+        job.save()
+        weak = make_employee("weak@example.com", skills="django, sql, javascript")
+        weak.years_experience = 5
+        weak.save()
+        strong = make_employee("strong@example.com", skills="python")
+        strong.years_experience = 1
+        strong.save()
+        a_weak = apply(weak, job)
+        a_strong = apply(strong, job)
+        ranked = rank_applicants([a_weak, a_strong], job)
+        # strong has the must-have (python) so ranks first despite lower overall match
+        self.assertIs(ranked[0], a_strong)
+        self.assertEqual(ranked[0].must_have_percent, 100)
+        self.assertEqual(ranked[1].must_have_missing, ["python"])
+        self.assertFalse(a_strong.meets_min_experience)
+        self.assertTrue(a_weak.meets_min_experience)

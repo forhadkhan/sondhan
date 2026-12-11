@@ -87,7 +87,6 @@
 .employee-page .employee-filter-field .form-control {
     border: 1px solid var(--em-line);
     border-radius: var(--em-radius);
-    min-height: 2.5rem;
     box-shadow: none;
 }
 
@@ -303,7 +302,6 @@
 .employee-page .employee-field .form-control {
     border: 1px solid var(--em-line);
     border-radius: var(--em-radius);
-    min-height: 2.6rem;
     box-shadow: none;
 }
 

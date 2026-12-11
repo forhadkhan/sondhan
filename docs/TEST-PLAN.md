@@ -1,12 +1,12 @@
 # Test plan and results
 
-Run on Linux (Python 3.12, Django 6.1.4, SQLite) on 2026-12-11 after the TODO P0/P1/P2 implementation: `Ran 202 tests ... OK`. Not run on Windows. Manual/heavy checks are tracked in `../TOTEST.md`.
+Run on Linux (Python 3.12, Django 6.1.4, SQLite) on 2026-12-11 after the TODO P0/P1/P2 implementation: `Ran 212 tests ... OK`. Not run on Windows. Manual/heavy checks are tracked in `../TOTEST.md`.
 
 ## Summary
 
 - Upstream project before our changes (baseline): `Ran 50 tests ... FAILED (errors=2)`. The two errors are upstream bugs: the
   tests ask for a fixture file (`accounts_initial_data.json`) that upstream deleted. We removed that reference.
-- This project: 202 tests, last full run 2026-12-11 (`Ran 202 tests`, `OK`). The 2026-12-11 reviews added
+- This project: 212 tests, last full run 2026-12-11 (`Ran 212 tests`, `OK`). The 2026-12-11 reviews added
   `tests/test_todo_regressions.py` (35 tests): live-job scope, security bundle, resume create, malformed-input
   handling, API hardening, pipeline reversibility/withdraw, health/robots/sitemap.
 

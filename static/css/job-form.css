@@ -147,9 +147,6 @@
     border: 1px solid var(--jf-line);
     border-radius: var(--jf-radius);
     color: var(--jf-ink);
-    font-size: 0.95rem;
-    min-height: 44px;
-    padding: 0.55rem 0.85rem;
     box-shadow: none;
     transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
 }

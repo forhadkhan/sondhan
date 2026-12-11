@@ -110,6 +110,22 @@
                             </div>
 
                             <div class="job-form-field">
+                                <label for="must_have_tags">{% trans "Must-have skills" %} <span class="job-form-hint">({% trans "subset of required skills, optional" %})</span></label>
+                                <select id="must_have_tags" class="js-select2 form-control" name="must_have_tags" multiple="multiple" data-placeholder="{% trans 'Select must-have skills' %}">
+                                    {% for tag in tags %}
+                                        <option value="{{ tag.id }}" {% if tag.id in form.must_have_tags.value or tag.id|stringformat:"s" in form.must_have_tags.value %}selected{% endif %}>{{ tag.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="job-form-field">
+                                <label for="min_years_experience">{% trans "Minimum years of experience" %} <span class="job-form-hint">({% trans "optional" %})</span></label>
+                                <input id="min_years_experience" name="min_years_experience" type="number" min="0" class="form-control"
+                                       placeholder="{% trans 'e.g. 2' %}"
+                                       value="{{ form.min_years_experience.value|default_if_none:'' }}">
+                            </div>
+
+                            <div class="job-form-field">
                                 <label for="location">{% trans "Location" %}</label>
                                 <input id="location" name="location" type="text"
                                        placeholder="{% trans 'e.g. Dhaka, Bangladesh' %}"

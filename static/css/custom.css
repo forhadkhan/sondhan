@@ -1,4 +1,5 @@
 :root {
+    --sd-control-h: 44px;
     /* Sondhan palette: the one place the brand colours are defined. */
     --sd-primary: #0B6E4F;        /* deep emerald; white text on it is 6.2:1 */
     --sd-primary-hover: #095A41;
@@ -321,6 +322,10 @@ a:hover, a:focus { color: var(--sd-primary-hover); }
 }
 
 .navbar .nav-lang > .dropdown-toggle {
+    border: 1px solid var(--sd-border);
+    border-radius: 8px;
+    min-height: 40px;
+    padding: 0.35rem 0.7rem;
     gap: 0.4rem;
     color: var(--sd-muted);
     font-size: 0.875rem;
@@ -348,7 +353,10 @@ a:hover, a:focus { color: var(--sd-primary-hover); }
     width: 12px;
     height: 12px;
     opacity: 0.7;
+    transition: transform var(--sd-ease);
 }
+.navbar .nav-lang > .dropdown-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+.navbar .nav-lang > .dropdown-toggle:focus-visible { outline: 2px solid var(--sd-primary); outline-offset: 1px; }
 
 /* mobile-panel furniture; hidden while the bar is wide */
 .navbar .nav-lang-row,
@@ -809,6 +817,7 @@ a:hover, a:focus { color: var(--sd-primary-hover); }
         transition: background-color 0.15s ease, color 0.15s ease;
     }
 
+    .navbar .lang-seg:not(.is-active):hover { background: var(--sd-border); }
     .navbar .lang-seg.is-active {
         background: var(--sd-primary);
         color: #fff;
@@ -1220,6 +1229,14 @@ label, .control-label { font-size: var(--sd-fs-sm); font-weight: 600; color: var
     transition: border-color var(--sd-ease), background-color var(--sd-ease);
 }
 textarea.form-control { min-height: 120px; }
+/* One control height site-wide: fixed 44px for every single-line control (textareas/multi-selects grow). */
+input.form-control, select.form-control, select.custom-select, select {
+    height: var(--sd-control-h);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+textarea.form-control { min-height: 120px; }
+select[multiple] { height: auto; min-height: var(--sd-control-h); }
 .form-control::placeholder { color: #6E7C75; opacity: 1; }
 .form-control:hover { border-color: #9FB0A6; }
 .form-control:focus, .custom-select:focus, .form-control:focus-visible {
@@ -1366,7 +1383,7 @@ section.section-divider .btn:focus {
 }
 
 /* select fields: native arrow replaced by one chevron so every select matches */
-select.form-control, select.custom-select {
+select, select.form-control, select.custom-select {
     -webkit-appearance: none;
     appearance: none;
     padding-right: 40px;
@@ -1375,7 +1392,11 @@ select.form-control, select.custom-select {
     background-position: right 14px center;
     background-size: 16px;
 }
-select[multiple].form-control { background-image: none; padding-right: 14px; }
+select[multiple], select[multiple].form-control { background-image: none; padding-right: 14px; height: auto; min-height: var(--sd-control-h); }
+select:hover { border-color: #9FB0A6; }
+select.form-control:focus-visible, select:focus-visible { outline: 2px solid var(--sd-primary); outline-offset: 1px; border-color: var(--sd-primary); }
+select:disabled { background-color: #EEF1EE; color: var(--sd-muted); }
+select.is-invalid, select.form-control.is-invalid { border-color: var(--sd-danger); }
 .btn.active, .btn:not(:disabled):not(.disabled).active:focus { box-shadow: none; }
 
 /* Page-level panels and cards share one radius and one shadow; page buttons share the 44px size */
@@ -1425,7 +1446,7 @@ body {
 /* TODO batch: mobile tables, 44px targets, sticky apply bar */
 .job-favorite { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .pagination .page-link { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-.site-footer a:not(.site-footer__mark) { padding-top: 6px; padding-bottom: 6px; display: inline-block; }
+.site-footer a:not(.site-footer__mark) { padding-top: 6px; padding-bottom: 6px; }
 .site-footer__links svg { vertical-align: -0.18em; }
 .learn-more-link { display: inline-block; padding-top: 12px; padding-bottom: 12px; min-height: 44px; }
 .sticky-apply-bar {
@@ -1459,3 +1480,20 @@ body {
 .faq-item[open] .faq-chevron { transform: rotate(180deg); }
 .faq-item p { margin: 12px 0 4px; }
 .faq-more { margin-top: 28px; text-align: left; }
+
+/* Hide navbar on scroll down, reveal on scroll up (transform only, no layout shift) */
+.site-header { transition: transform 0.2s ease; }
+.site-header--hidden { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }
+
+/* Select2 matches the shared controls (44px single, token border/primary focus) */
+.select2-container--default .select2-selection--single {
+    height: var(--sd-control-h); border: 1px solid #C3CEC7; border-radius: var(--sd-radius-sm);
+}
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: var(--sd-control-h); padding-left: 14px;
+}
+.select2-container--default .select2-selection--single .select2-selection__arrow { height: var(--sd-control-h); }
+.select2-container--default .select2-selection--multiple { min-height: var(--sd-control-h); border-color: #C3CEC7; border-radius: var(--sd-radius-sm); }
+.select2-container--default.select2-container--focus .select2-selection--single,
+.select2-container--default.select2-container--focus .select2-selection--multiple { border-color: var(--sd-primary); }

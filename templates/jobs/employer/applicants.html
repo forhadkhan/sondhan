@@ -63,6 +63,14 @@
                                     {% else %}
                                         <p class="employer-applicant-meta">{% trans "Skill match: not available (this job lists no skills)" %}</p>
                                     {% endif %}
+                                    {% if applicant.must_have_missing %}
+                                        <p class="employer-applicant-meta"><strong>{% trans "Missing must-have skills:" %}</strong> {{ applicant.must_have_missing|join:", " }}</p>
+                                    {% endif %}
+                                    {% if applicant.meets_min_experience == False %}
+                                        <p class="employer-applicant-meta">{% trans "Below the minimum years of experience for this job." %}</p>
+                                    {% elif applicant.meets_min_experience == True %}
+                                        <p class="employer-applicant-meta">{% trans "Meets the minimum years of experience." %}</p>
+                                    {% endif %}
 
                                     <p class="employer-applicant-meta">
                                         Applied {{ applicant.created_at|date:"M j, Y" }}

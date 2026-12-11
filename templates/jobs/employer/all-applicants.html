@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static i18n %}
+{% load static i18n url_replace %}
 {% block title %}
     Applicants
 {% endblock %}
@@ -58,18 +58,26 @@
                     </div>
                     <button type="submit" class="employer-btn employer-btn--primary">{% trans "Filter" %}</button>
                 </form>
-                <form method="post" action="{% url 'jobs:employer-applicants-csv' %}">{% csrf_token %}<button type="submit" class="employer-btn employer-btn--secondary employer-btn--sm">{% trans "Download CSV" %}</button></form>
 
                 {% if applicants %}
                     <form method="post" action="{% url 'jobs:employer-applicants-bulk' %}">
                     {% csrf_token %}
-                    <p><button type="submit" name="action" value="accept" class="employer-btn employer-btn--secondary employer-btn--sm">{% trans "Accept selected" %}</button>
-                    <button type="submit" name="action" value="reject" class="employer-btn employer-btn--secondary employer-btn--sm">{% trans "Reject selected" %}</button></p>
-                    <div class="employer-applicant-grid">
+                    <div class="applicant-toolbar">
+                        <label class="applicant-select"><input type="checkbox" id="select-all-applicants"><span>{% trans "Select all on this page" %}</span></label>
+                        <span id="selected-count" data-label="{% trans 'selected' %}">0 {% trans "selected" %}</span>
+                        <button type="submit" name="action" value="accept" data-bulk-action class="employer-btn employer-btn--primary employer-btn--sm" disabled>{% trans "Accept selected" %}</button>
+                        <button type="submit" name="action" value="reject" data-bulk-action class="employer-btn employer-btn--danger-outline employer-btn--sm" disabled>{% trans "Reject selected" %}</button>
+                        <button type="submit" formaction="{% url 'jobs:employer-applicants-csv' %}" class="employer-btn employer-btn--secondary employer-btn--sm"><i class="fa fa-download" aria-hidden="true"></i> {% trans "Download CSV" %}</button>
+                        <span class="applicant-view-toggle" role="group" aria-label="{% trans 'Applicants view' %}">
+                            <a href="?{% url_replace 'view' 'grid' %}" aria-pressed="{% if view_mode == 'grid' %}true{% else %}false{% endif %}"><i class="fa fa-th-large" aria-hidden="true"></i> {% trans "Grid" %}</a>
+                            <a href="?{% url_replace 'view' 'list' %}" aria-pressed="{% if view_mode == 'list' %}true{% else %}false{% endif %}"><i class="fa fa-list" aria-hidden="true"></i> {% trans "List" %}</a>
+                        </span>
+                    </div>
+                    {% if view_mode == 'list' %}<div class="employer-applicant-list">{% else %}<div class="employer-applicant-grid">{% endif %}
                         {% for applicant in applicants %}
                             <article class="employer-applicant">
-                                {% if applicant.user.avatar %}<img src="{{ applicant.user.avatar.url }}" alt="" class="employer-applicant-avatar">{% else %}<span class="employer-applicant-avatar" aria-hidden="true">{{ applicant.user.first_name|first }}{{ applicant.user.last_name|first }}</span>{% endif %}
-                                <label><input type="checkbox" name="applicant_ids" value="{{ applicant.id }}">{% trans "Select" %}</label>
+                                {% if applicant.user.avatar %}<img src="{{ applicant.user.avatar.url }}" alt="" class="employer-applicant-avatar">{% else %}<span class="employer-applicant-avatar employer-applicant-avatar--fallback" aria-hidden="true"><i class="fa fa-user" aria-hidden="true"></i></span>{% endif %}
+                                <label class="applicant-select"><input type="checkbox" class="applicant-checkbox" name="applicant_ids" value="{{ applicant.id }}"><span>{% trans "Select" %}</span></label>
                                 <div class="employer-applicant-body">
                                     <h2 class="employer-applicant-name">
                                         <a href="{% url 'jobs:applied-applicant-view' applicant.job.id applicant.id %}">
@@ -114,7 +122,7 @@
                         <ul class="pagination">
                             {% if page_obj.has_previous %}
                                 <li class="page-item">
-                                    <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}"
+                                    <a href="?{% url_replace 'page' page_obj.previous_page_number %}"
                                        class="page-link">{% trans "&laquo;" %}</a>
                                 </li>
                             {% else %}
@@ -125,12 +133,12 @@
                                     <li class="page-item active"><span class="page-link">{{ i }}</span></li>
                                 {% elif i > page_obj.number|add:'-3' and i < page_obj.number|add:'3' %}
                                     <li class="page-item">
-                                        <a href="?page={{ i }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}"
+                                        <a href="?{% url_replace 'page' i %}"
                                            class="page-link">{{ i }}</a>
                                     </li>
                                 {% elif i == 1 or i == page_obj.paginator.num_pages %}
                                     <li class="page-item">
-                                        <a href="?page={{ i }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}"
+                                        <a href="?{% url_replace 'page' i %}"
                                            class="page-link">{{ i }}</a>
                                     </li>
                                 {% elif i == page_obj.number|add:'-3' or i == page_obj.number|add:'3' %}
@@ -139,7 +147,7 @@
                             {% endfor %}
                             {% if page_obj.has_next %}
                                 <li class="page-item">
-                                    <a href="?page={{ page_obj.next_page_number }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}"
+                                    <a href="?{% url_replace 'page' page_obj.next_page_number %}"
                                        class="page-link">{% trans "&raquo;" %}</a>
                                 </li>
                             {% else %}
@@ -151,4 +159,32 @@
             </div>
         </div>
     </section>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+(function () {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll(".applicant-checkbox"));
+    var all = document.getElementById("select-all-applicants");
+    var countEl = document.getElementById("selected-count");
+    var bulkButtons = document.querySelectorAll("[data-bulk-action]");
+    function sync() {
+        var n = 0;
+        boxes.forEach(function (box) {
+            var card = box.closest(".employer-applicant");
+            if (card) card.classList.toggle("is-selected", box.checked);
+            if (box.checked) n += 1;
+        });
+        if (countEl) countEl.textContent = n + " " + (countEl.getAttribute("data-label") || "selected");
+        bulkButtons.forEach(function (btn) { btn.disabled = n === 0; });
+        if (all) all.checked = boxes.length > 0 && n === boxes.length;
+    }
+    boxes.forEach(function (box) { box.addEventListener("change", sync); });
+    if (all) all.addEventListener("change", function () {
+        boxes.forEach(function (box) { box.checked = all.checked; });
+        sync();
+    });
+    sync();
+})();
+</script>
 {% endblock %}

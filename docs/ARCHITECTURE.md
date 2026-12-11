@@ -17,7 +17,7 @@ It is a **demo** that is presented as deployment-ready.
 | Static files | WhiteNoise |
 | i18n | `LocaleMiddleware`, URL prefix `/en/` and `/bn/`, `locale/bn/LC_MESSAGES/django.po` and `.mo` |
 | Fonts | self-hosted: Inter (English), Noto Sans Bengali (Bangla), in `static/fonts`, wired by `static/css/fonts.css` |
-| Tests | Django test runner, factory_boy, Faker (`tests/`, 202 tests) |
+| Tests | Django test runner, factory_boy, Faker (`tests/`, 212 tests) |
 
 Runs on Windows 10, Linux, macOS (`setup.bat`, `run.bat`, `docs/RUN-ON-WINDOWS.md`). No compiler needed.
 
@@ -135,7 +135,7 @@ Bangla check per page is in `TOTEST.md`.**
 ## 8. Running, testing, shipping
 
 - Run: `python manage.py migrate && python manage.py runserver` (or `run.bat` on Windows).
-- Test: `python manage.py test` (202 tests; `test_branding.py` guards branding, hero, footer and no-social-login markup;
+- Test: `python manage.py test` (212 tests; `test_branding.py` guards branding, hero, footer and no-social-login markup;
   `test_todo_regressions.py` covers the 2026-12-11 review fixes).
 - Deploy: one path, `Dockerfile` + `entrypoint.sh` (migrate, collectstatic, gunicorn) + `docker-compose.yml` (web only,
   named volumes for static/media/db). `docs/DEPLOY-FREE.md` covers the free PythonAnywhere route. Security settings

@@ -46,3 +46,10 @@ back into `TODO.md` as fix items.
 - Contact/FAQ/About/footer/resume-gating/count-line fixes from today's owner review are done and tested
   (see TODO.md Done). Server processes cache templates and .mo files: restart the dev server after
   template or translation changes or you will see stale pages.
+- Owner-review round 2 (footer icon, hide-on-scroll navbar, all-applicants upgrade, custom select +
+  uniform 44px controls, self-contained emails, must-have/years matching): implemented, tested
+  (212-test suite OK), measured control heights in browser = 44px single-line.
+- Documents rebuilt: report docx+pdf (82pp, 212 tests, deployment chapter, Appendix C demo script),
+  deck pptx (17 slides incl. deployment checklist, counts/limits corrected), proposal .md updated.
+  Screenshot checks (emulated): footer logo/email alignment fixed and seen inline; contact button styled;
+  FAQ details open/close; mobile dashboard tables stack with actions visible.

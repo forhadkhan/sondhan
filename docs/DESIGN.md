@@ -55,7 +55,8 @@ at least 4.5:1; status colours: published green, pending saffron, closed grey. O
 | Component | Spec |
 |---|---|
 | Buttons | 44px high, radius 8, weight 600, sentence case. Primary emerald, secondary outline emerald, saffron only for the one top CTA per page |
-| Form fields | 44px, 1px border; on focus the border turns emerald and the background lightens (no glow ring); errors red text + border; select uses one custom chevron |
+| Form fields | height `var(--sd-control-h)` = 44px (token in `:root`), border-box, 1rem/1.5, 1px border; on focus the border turns emerald and the background lightens (no glow ring); errors red text + border. Textareas: 120px minimum (200px for long job/company text in the job form); multi-selects keep a 44px minimum and grow with chips. Checkboxes/radios, file inputs and the resume builder editor are exceptions |
+| Selects | One component in `custom.css` on the native `<select>` (never replaced by a custom widget): 44px, one chevron (never an arrow), neutral hover border, emerald `focus-visible` outline, grey disabled, red invalid; `multiple` has no chevron. Page stylesheets keep only width/layout for selects. Language toggles use the same border/radius/hover/sage/focus language at the navbar's 40px row height |
 | Focus (keyboard) | links and buttons get a visible `:focus-visible` outline |
 | Cards | white, radius 12, border + `--sd-shadow-1`, hover lift to `--sd-shadow-2` |
 | Badges / pills | sentence case, 12px, radius pill; meta chips for location, type, workplace; tag chips for skills |
@@ -105,8 +106,9 @@ follow the global image rules (render 4x, box-reduce, PNG when small).
 ## 9. Email templates
 
 - Location: `templates/emails/`. `base.html` is the shared skeleton; each type fills its blocks
-  (preheader, icon, eyebrow, heading, content, call to action, footer note). `_logo_mark.html` is the inline
-  logo-mark partial used when no hosted `logo_url` is passed.
+  (preheader, icon, eyebrow, heading, content, call to action, footer note). The header mark is a CSS tile (emerald rounded square with an "S" glyph) plus the wordmark —
+  every mail is fully self-contained with zero fetched assets, so it renders the same from localhost
+  or any host. There is no hosted-logo branch and no `logo_url` variable.
 - Layout: one 600px white card (radius 16, 1px `--sd-border`, 4px emerald top rule) on `--sd-paper`, built from
   tables with inline styles (email clients ignore linked CSS). Header: logo mark + "Sondhan" left,
   "Skill-first hiring" right. Footer: sign-off, `support@sondhan.test`, automated-message line.
@@ -116,11 +118,11 @@ follow the global image rules (render 4x, box-reduce, PNG when small).
   (Accepted sage/emerald, Rejected `#F9E8E6`/`#B3261E`, Pending `#FCF0D9`/`--sd-accent-text`);
   one emerald button per email (radius 8, 13px/24px padding) plus a pasted-link fallback line where the
   link matters (verify, reset); note boxes (saffron-tinted expiry, red-tinted security warning). Small
-  print is 12px: the footer note and the closing line under the button. Icon tiles are centred on the
-  heading block. Under 620px wide the card padding shrinks, the tagline hides and the button centres.
+  print is 12px: the footer note and the closing line under the button. Icon tiles (CSS tiles with a glyph, never fetched assets or SVG, which several clients strip) sit
+  beside the heading block. Under 620px wide the card padding shrinks, the tagline hides and the button centres.
 - Types: `verify_email`, `password_reset`, `password_changed`, `application_submitted`, `new_application`,
   `application_status` (accepted/rejected/pending branches, employer comment block), `job_filled`,
-  `deadline_reminder`. Common context: `site_url`, optional `logo_url`, `support_email`, `recipient_name`;
+  `deadline_reminder`. Common context: `site_url`, `support_email`, `recipient_name`;
   the rest is per type (URLs, job/company, `status_key`/`status_label`, `match_percent`/`matched_skills`).
 - All types are wired with `.txt` + `.html` multipart parts (`verify_email`, `password_reset` plus subject,
   `password_changed`, `application_submitted`, `new_application`, `application_status`, `job_filled`,

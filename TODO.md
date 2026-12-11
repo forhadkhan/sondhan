@@ -266,12 +266,12 @@ match-score claim — but building is recommended, the engine already exists.
       four stacked full-width rows (~150px of chrome); remove `user-scalable=no, maximum-scale=1.0` from the builder
       viewport. The builder hard-blocks at ≤768px ("doesn't work on mobile") — replace the dead end with a phone-usable
       path (read-only preview + PDF download at minimum; a full mobile editor is P2 below).
-- [ ] **Footer email icon alignment:** in the footer's Contact column the envelope icon and the
+- [x] **Footer email icon alignment:** in the footer's Contact column the envelope icon and the
       `support@sondhan.test` text are not centred on the same line
       (`templates/base.html:275-276`, `.site-footer__links` in `static/css/custom.css`). Centre the icon and the
       email text vertically with each other (and keep the row's accent point aligned), then screenshot-check
       desktop and mobile widths.
-- [ ] **Hide the navbar on scroll down, reveal it on scroll up:** the header (`.site-header`,
+- [x] **Hide the navbar on scroll down, reveal it on scroll up:** the header (`.site-header`,
       `templates/base.html:46-47`, `static/css/custom.css:110-114`) is sticky today. While the user scrolls
       down past the bar, slide it out of view; as soon as they scroll up, bring it back. Keep it visible at
       the top of the page, never hide it while the mobile menu or a dropdown is open or keyboard focus is
@@ -361,7 +361,7 @@ match-score claim — but building is recommended, the engine already exists.
       in `employer/applicants.html:21`, and the split heading in `home.html:356`. Check the rendered
       text (not just the template) in both languages, and add tests asserting a space around the number
       on the three count lines.
-- [ ] **Upgrade the all-applicants page: photo/person avatar, smart bulk select, clearer action buttons,
+- [x] **Upgrade the all-applicants page: photo/person avatar, smart bulk select, clearer action buttons,
       and a grid/list switcher** (`/en/employer/dashboard/all-applicants/`,
       `templates/jobs/employer/all-applicants.html`, `static/css/employer.css:340-363`,
       `ApplicantsListView` in `jobsapp/views/employer.py:226-266`):
@@ -383,7 +383,7 @@ match-score claim — but building is recommended, the engine already exists.
         `sort` and `view` through as well), defaults to grid, and needs no JavaScript to work.
       Screenshot-check grid and list at desktop and mobile widths, in English and Bangla, with zero, one
       and several cards selected.
-- [ ] **Define one custom select UI and use it everywhere, language toggles included, with thin
+- [x] **Define one custom select UI and use it everywhere, language toggles included, with thin
       scrollbars:** today every page stylesheet restyles fields its own way on top of the shared base
       (`static/css/custom.css:1209-1238`, chevron at `:1368-1378`; overrides in `jobs-browse.css:80`,
       `employer.css:327,549`, `employee.css:87,303`, `company.css:99`, `job-form.css:146`,
@@ -409,7 +409,7 @@ match-score claim — but building is recommended, the engine already exists.
       `docs/DESIGN.md` in the same commit, and screenshot-check every select and both lang toggles at
       desktop and mobile widths, in English and Bangla, including open, focused, disabled and invalid
       states.
-- [ ] **Give every input box the same height site-wide:** single-line controls drift today — 44px in the
+- [x] **Give every input box the same height site-wide:** single-line controls drift today — 44px in the
       shared base (`static/css/custom.css:1209-1211`) and the jobs/job-form pages, but 2.5rem (40px) in the
       employer/employee filter fields (`employer.css:330`, `employee.css:90`), 2.6rem in employer/employee/
       company/auth fields (`employer.css:552`, `employee.css:306`, `company.css:102`, `auth.css:85`), and
@@ -429,7 +429,7 @@ match-score claim — but building is recommended, the engine already exists.
       eyeballed — on representative pages (home hero, jobs/search/company filters, auth, contact,
       job form, company form, employer/employee profiles and filters, resume modal) at desktop and
       mobile widths in English and Bangla.
-- [ ] **Remove every remote asset from the email templates so each mail is fully self-contained:** the
+- [x] **Remove every remote asset from the email templates so each mail is fully self-contained:** the
       app will be presented from localhost, and an email client on any other machine cannot load an
       asset hosted at `http://127.0.0.1:8000/…` (or any other server), so anything fetched breaks in
       the mailbox. Audit found one fetched reference: the hosted-logo branch
@@ -456,7 +456,7 @@ Report (`../report`), proposal (`../proposal`), deck (`../presentation`), all in
 
 - [x] `docs/TEST-PLAN.md:10` still says 136 and keeps the 50-test baseline and T24: rewrite it for the current 172
       tests — then recount once the P0/P1 regression tests above land.
-- [ ] **Frame as deployment-ready:** (app deployed path built and documented; report/proposal/deck rebuild deferred — see TOTEST.md) deployment chapter/slides describe the production setup actually built above
+- [x] **Frame as deployment-ready:** (app deployed path built and documented; report/proposal/deck rebuild deferred — see TOTEST.md) deployment chapter/slides describe the production setup actually built above
       (settings hardening, static/media, health check, error pages, Docker/gunicorn path, backups, env config), plus a
       live-demo script and a checklist slide. Do not claim anything not built and run. Note the four 2026-12-11 review
       reports (`docs/*REVIEW*`, `docs/*TEST-REPORT*`) in the report's testing chapter if the owner wants them cited.
@@ -487,7 +487,7 @@ Report (`../report`), proposal (`../proposal`), deck (`../presentation`), all in
       per-job status counts). Needs a view counter on the detail view; keep it simple and bot-naive for a demo.
       `is_featured` gets an explained admin/employer-facing control or is removed from the employer surface (the P0
       bundle already stops self-service setting via form/API tampering).
-- [ ] **Matching realism:** (synonyms done 2026-12-11; must-have/skills + years matching remain — see TOTEST.md) normalise skill tokens beyond lowercase (synonyms: JS = JavaScript, React.js = react —
+- [x] **Matching realism:** (synonyms done 2026-12-11; must-have/skills + years matching remain — see TOTEST.md) normalise skill tokens beyond lowercase (synonyms: JS = JavaScript, React.js = react —
       one shared normaliser in `jobsapp/matching.py` applied to both sides, tag-chip input in P1 prevents most
       misses), must-have vs nice-to-have skills on a job, and years-of-experience matching. Today the score is an
       exact string overlap, honest but brittle.
@@ -534,6 +534,9 @@ Report (`../report`), proposal (`../proposal`), deck (`../presentation`), all in
       search under seeded volume) — neither was covered by any of the four reviews.
 
 ## Done
+- Documents rebuilt (2026-12-11): report (212 tests, deployment chapter, Appendix C live-demo script,
+  reviews cited, 82pp docx+pdf), deck (212, Django 6.1, limits corrected, new deployment-checklist slide 17),
+  proposal .md stack updated (submitted docx/PDF left as-is)
 - TOTEST pass (2026-12-11): full suite 209 OK, deploy check clean, makemessages round-trip,
   digest seeded, query counts 5-8 under volume, label/alt audit clean, Docker build+run verified,
   real SMTP sends for all 6 mail types, emulated mobile screenshots/tap/Bangla visual checks.

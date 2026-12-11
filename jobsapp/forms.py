@@ -6,6 +6,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from categories.models import Category
+from tags.models import Tag
 from jobsapp.models import APPLICANT_STATUS_CHOICES, Applicant, Company, Job
 from resume_cv.models import ResumeCv
 
@@ -32,6 +33,10 @@ def validate_deadline(value, instance=None):
 
 
 class CreateJobForm(forms.ModelForm):
+    must_have_tags = forms.ModelMultipleChoiceField(
+        queryset=Tag.objects.all().order_by("name"), required=False,
+        label=_("Must-have skills"), widget=forms.SelectMultiple(attrs={"class": "form-control"}),
+    )
     class Meta:
         model = Job
         exclude = ("user", "created_at", "updated_at", "slug", "filled", "is_featured", "views_count", "filled_count")
@@ -116,7 +121,14 @@ class CreateJobForm(forms.ModelForm):
             # Clear-then-set so removed skills really disappear (save_m2m semantics).
             if "tags" in self.cleaned_data:
                 job.tags.set(self.cleaned_data["tags"])
-            self.save_m2m = lambda: job.tags.set(self.cleaned_data.get("tags", []))
+            if "must_have_tags" in self.cleaned_data:
+                job.must_have_tags.set(self.cleaned_data["must_have_tags"])
+
+            def _save_m2m(job=job):
+                job.tags.set(self.cleaned_data.get("tags", []))
+                job.must_have_tags.set(self.cleaned_data.get("must_have_tags", []))
+
+            self.save_m2m = _save_m2m
         return job
 
 

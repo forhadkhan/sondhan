@@ -263,6 +263,8 @@ class ApplicantsListView(ListView):
         context = super().get_context_data(**kwargs)
         context["jobs"] = Job.objects.filter(user=self.request.user).order_by("-created_at")
         context["query"] = self.request.GET.copy()
+        view_mode = self.request.GET.get("view", "grid")
+        context["view_mode"] = view_mode if view_mode in ("grid", "list") else "grid"
         return context
 
 

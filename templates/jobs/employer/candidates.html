@@ -16,7 +16,7 @@
 {% if c.summary %}<p>{{ c.summary|truncatewords:30 }}</p>{% endif %}
 <form method="post" action="{% url 'jobs:candidate-save-toggle' c.id %}" class="d-inline">{% csrf_token %}<button class="employer-btn employer-btn--ghost">{% if c.id in saved_ids %}{% trans "Remove saved" %}{% else %}{% trans "Save candidate" %}{% endif %}</button></form>
 <form method="post" action="{% url 'jobs:candidate-invite' c.id %}" class="d-inline">{% csrf_token %}
-<label for="job-{{ c.id }}">{% trans "Invite to job" %}</label><select id="job-{{ c.id }}" name="job_id">
+<label for="job-{{ c.id }}">{% trans "Invite to job" %}</label><select id="job-{{ c.id }}" name="job_id" class="form-control">
 {% for job in jobs %}<option value="{{ job.id }}">{{ job.title }}</option>{% endfor %}</select>
 <button class="employer-btn employer-btn--ghost">{% trans "Invite" %}</button></form>
 </div></article>

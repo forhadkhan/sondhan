@@ -151,7 +151,7 @@ class EmployeeProfileUpdateForm(forms.ModelForm):
         fields = [
             "first_name", "last_name", "gender", "skills", "avatar", "phone", "location",
             "headline", "summary", "experience", "education", "portfolio_url",
-            "preferred_type", "preferred_workplace", "preferred_location", "profile_public",
+            "preferred_type", "preferred_workplace", "preferred_location", "profile_public", "years_experience",
         ]
         labels = {"skills": _("Skills (comma separated)"), "avatar": _("Profile photo")}
         widgets = {"skills": forms.TextInput(attrs={"placeholder": "e.g. python, django, sql"})}

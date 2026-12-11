@@ -82,7 +82,6 @@
 .auth-page .auth-field .form-control {
     border: 1px solid var(--au-line);
     border-radius: var(--au-radius);
-    min-height: 2.6rem;
     box-shadow: none;
     color: var(--au-ink);
 }
