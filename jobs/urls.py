@@ -10,7 +10,15 @@ from drf_yasg import openapi
 from drf_yasg.views import get_schema_view
 from rest_framework import permissions
 
-from jobs.sitemaps import Sitemaps, StaticViewSitemap
+from django.http import HttpResponse, JsonResponse
+from django.views.generic import RedirectView
+
+from jobs.sitemaps import CompanySitemap, JobSitemap, StaticSitemap
+
+class _StaffOrDebug(permissions.BasePermission):
+    def has_permission(self, request, view):
+        return bool(settings.DEBUG or (request.user and request.user.is_authenticated and request.user.is_staff))
+
 
 schema_view = get_schema_view(
     openapi.Info(
@@ -21,7 +29,7 @@ schema_view = get_schema_view(
         license=openapi.License(name="BSD License"),
     ),
     public=True,
-    permission_classes=(permissions.AllowAny,),
+    permission_classes=(_StaffOrDebug,),
 )
 
 lang_patterns = i18n_patterns(
@@ -53,9 +61,14 @@ urlpatterns = lang_patterns + [
             ]
         ),
     ),
-    path("social-auth/", include("social_django.urls", namespace="social")),
     # url(r"^(?P<url>.*/)$", flatpages_views.flatpage),
-    path("sitemap.xml/", sitemap, {"sitemaps": dict(Sitemaps())}, name="django.contrib.sitemaps.views.sitemap"),
+    path("sitemap.xml", sitemap, {"sitemaps": {"static": StaticSitemap, "jobs": JobSitemap, "companies": CompanySitemap}}, name="django.contrib.sitemaps.views.sitemap"),
+    path("healthz", lambda request: JsonResponse({"status": "ok"}), name="healthz"),
+    path("robots.txt", lambda request: HttpResponse(
+        "User-agent: *\nAllow: /\nSitemap: " + request.build_absolute_uri("/sitemap.xml") + "\n",
+        content_type="text/plain",
+    ), name="robots"),
+    path("favicon.ico", RedirectView.as_view(url="/static/img/favicon.ico"), name="favicon"),
 ]
 
 # Uploaded files (company logos, avatars) are not part of STATIC_ROOT, so WhiteNoise cannot serve them.

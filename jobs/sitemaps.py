@@ -1,74 +1,44 @@
 from django.contrib.sitemaps import Sitemap
-from django.shortcuts import reverse
+from django.urls import reverse
+
+from jobsapp.models import Company, Job
 
 
-class ChangeFreq:
-    """
-    https://www.sitemaps.org/de/protocol.html#changefreqdef
-    """
-
-    always = "always"
-    hourly = "hourly"
-    daily = "daily"
-    weekly = "weekly"
-    monthly = "monthly"
-    yearly = "yearly"
-    never = "never"
-
-
-class StaticViewSitemap(Sitemap):
+class StaticSitemap(Sitemap):
     i18n = True
-    name = ""
+    changefreq = "weekly"
+    priority = 0.8
 
     def items(self):
-        return [self.name]
+        return ["jobs:home", "jobs:jobs", "jobs:company-list", "jobs:about-us"]
 
     def location(self, item):
         return reverse(item)
 
 
-class SitemapBase(Sitemap):
-    """
-    Base class for sitemap
-    """
-
-    name = ""
+class JobSitemap(Sitemap):
+    changefreq = "daily"
+    priority = 0.9
 
     def items(self):
-        return [self.name]
+        return Job.objects.live().select_related("company")
 
-    def location(self, item):
-        return reverse(item)
+    def location(self, obj):
+        return obj.get_absolute_url()
+
+    def lastmod(self, obj):
+        return obj.updated_at
 
 
-class Sitemaps:
-    """
-    https://docs.djangoproject.com/en/3.1/ref/contrib/sitemaps/
-    """
+class CompanySitemap(Sitemap):
+    changefreq = "weekly"
+    priority = 0.6
 
-    class Home(SitemapBase):
-        i18n = True
-        name = "jobs:home"
-        changefreq = ChangeFreq.weekly
+    def items(self):
+        return Company.objects.all()
 
-    class Search(SitemapBase):
-        i18n = True
-        name = "jobs:search"
-        changefreq = ChangeFreq.weekly
+    def location(self, obj):
+        return obj.get_absolute_url()
 
-    class Favorite(SitemapBase):
-        i18n = True
-        name = "jobs:favorite"
-        changefreq = ChangeFreq.weekly
-
-    class Jobs(SitemapBase):
-        i18n = True
-        name = "jobs:jobs"
-        changefreq = ChangeFreq.weekly
-
-    def __iter__(self):
-        # Return all members of the SitemapType
-        for item in dir(self):
-            member = getattr(self, item)
-            if isinstance(member, type) and issubclass(member, Sitemap):
-                yield member.__name__, member()
+    def lastmod(self, obj):
+        return obj.updated_at

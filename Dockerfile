@@ -2,25 +2,15 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-ENV PYTHONDONTWRITEBYTECODE 1
-ENV PYTHONUNBUFFERED 1
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 DEBUG=False
 
-COPY requirements.txt requirements.txt
-
-# RUN python -m pip install --upgrade pip
-RUN pip install -r requirements.txt
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-RUN cp .env.dev.sample .env
+RUN mkdir -p staticfiles mediafiles dbdata
 
-#EXPOSE 8000
-
-RUN chmod +x entrypoint.sh
-
-ENV APP_HOME=/app
-ENV DEBUG=1
-RUN mkdir $APP_HOME/staticfiles
-RUN mkdir $APP_HOME/mediafiles
+EXPOSE 8000
 
 CMD ["sh", "entrypoint.sh"]

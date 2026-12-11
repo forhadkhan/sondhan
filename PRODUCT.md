@@ -8,6 +8,8 @@ product
 
 Employers posting and managing job listings. They arrive with a role to fill and want to publish clear, credible openings without friction. Secondary users include recruiters managing company profiles.
 
+Candidates (job seekers) building a skills profile, searching and applying for jobs, and tracking their application status. They want a fair, skill-first chance to be seen.
+
 ## Product Purpose
 
 Sondhan is a skill-first job portal where employers publish openings and candidates discover and apply. Success for the posting flow means an employer can create a complete, trustworthy listing quickly and feel confident publishing it.
@@ -34,4 +36,4 @@ Calm, clear, trustworthy. Professional without being cold; helpful without marke
 
 ## Accessibility & Inclusion
 
-Aim for WCAG 2.1 AA contrast on text and controls. Respect `prefers-reduced-motion`. Keep labels associated with inputs; errors announced clearly next to fields.
+Aim for WCAG 2.1 AA contrast on text and controls. Keep labels associated with inputs; errors announced clearly next to fields.
