@@ -632,8 +632,9 @@
 /* All-applicants: avatar fallback, smart select, toolbar, grid/list */
 .employer-page .employer-applicant-avatar--fallback {
     display: inline-flex; align-items: center; justify-content: center;
-    color: var(--ep-muted, #5B6B63); font-size: 22px; background: var(--ep-neutral-soft, #EEF3EF);
+    color: var(--ep-muted, #5B6B63); background: var(--ep-neutral-soft, #EEF3EF);
 }
+.employer-page .employer-applicant-avatar--fallback svg { width: 28px; height: 28px; }
 .employer-page .applicant-select {
     display: inline-flex; align-items: center; gap: 0.5rem;
     min-height: 44px; cursor: pointer; margin: 0; font-weight: 400;

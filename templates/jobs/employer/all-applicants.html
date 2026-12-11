@@ -76,7 +76,7 @@
                     {% if view_mode == 'list' %}<div class="employer-applicant-list">{% else %}<div class="employer-applicant-grid">{% endif %}
                         {% for applicant in applicants %}
                             <article class="employer-applicant">
-                                {% if applicant.user.avatar %}<img src="{{ applicant.user.avatar.url }}" alt="" class="employer-applicant-avatar">{% else %}<span class="employer-applicant-avatar employer-applicant-avatar--fallback" aria-hidden="true"><i class="fa fa-user" aria-hidden="true"></i></span>{% endif %}
+                                {% if applicant.user.avatar %}<img src="{{ applicant.user.avatar.url }}" alt="" class="employer-applicant-avatar">{% else %}<span class="employer-applicant-avatar employer-applicant-avatar--fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>{% endif %}
                                 <label class="applicant-select"><input type="checkbox" class="applicant-checkbox" name="applicant_ids" value="{{ applicant.id }}"><span>{% trans "Select" %}</span></label>
                                 <div class="employer-applicant-body">
                                     <h2 class="employer-applicant-name">

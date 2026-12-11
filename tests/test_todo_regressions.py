@@ -422,7 +422,7 @@ class AllApplicantsUpgradeTests(TestCase):
         response = self.client.get(url + "?view=list")
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "employer-applicant-list")
-        self.assertContains(response, "fa-user")
+        self.assertContains(response, "M19 21v-2a4 4 0 0 0-4-4H9a4")
         response = self.client.get(url + "?view=bogus")
         self.assertContains(response, "employer-applicant-grid")
         response = self.client.get(url)
