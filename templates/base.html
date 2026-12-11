@@ -252,10 +252,20 @@
                     <ul class="site-footer__links">
                         <li><a href="{% url 'jobs:jobs' %}">{% trans "Browse jobs" %}</a></li>
                         <li><a href="{% url 'jobs:company-list' %}">{% trans "Companies" %}</a></li>
-                        <li><a href="{% url 'jobs:employee-resume-templates' %}">{% trans "Resume builder" %}</a></li>
                         <li><a href="/{{ LANGUAGE_CODE }}/about-us/">{% trans "About us" %}</a></li>
                         <li><a href="{% url 'jobs:faq' %}">{% trans "FAQ" %}</a></li>
                         <li><a href="{% url 'jobs:contact' %}">{% trans "Contact" %}</a></li>
+                    </ul>
+                </nav>
+                <nav class="site-footer__col" aria-label="{% trans "For job seekers" %}">
+                    <h3>{% trans "For job seekers" %}</h3>
+                    <ul class="site-footer__links">
+                        <li><a href="{% url 'accounts:employee-register' %}">{% trans "Create account" %}</a></li>
+                        <li><a href="{% url 'jobs:employee-resume-templates' %}">{% trans "Resume builder" %}</a></li>
+                        {% if not request.user.is_authenticated or request.user.role != 'employer' %}
+                            <li><a href="{% url 'jobs:employee-my-applications' %}">{% trans "My applications" %}</a></li>
+                            <li><a href="{% url 'jobs:employee-favorites' %}">{% trans "Saved jobs" %}</a></li>
+                        {% endif %}
                     </ul>
                 </nav>
                 <nav class="site-footer__col" aria-label="{% trans "For employers" %}">
@@ -268,21 +278,14 @@
                         {% endif %}
                     </ul>
                 </nav>
-                <div class="site-footer__col">
-                    <h3>{% trans "Contact" %}</h3>
-                    <ul class="site-footer__links">
-                        <li>
-                            <a href="mailto:support@sondhan.test">
-                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg>support@sondhan.test</a>
-                        </li>
-                    </ul>
-                </div>
             </div>
         </div>
     </div>
     <div class="site-footer__bar">
         <div class="container site-footer__bar-inner">
             <p>&copy; {% now "Y" %} {% trans "Sondhan" %}.</p>
+            <a href="mailto:support@sondhan.test" class="site-footer__email">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg>support@sondhan.test</a>
         </div>
     </div>
 </footer>

@@ -956,7 +956,7 @@ a:hover, a:focus { color: var(--sd-primary-hover); }
 
 .site-footer__grid {
     display: grid;
-    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
     gap: 2.5rem 2rem;
 }
 
@@ -1072,6 +1072,27 @@ a:hover, a:focus { color: var(--sd-primary-hover); }
     text-decoration: none;
 }
 
+.site-footer__bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    flex-wrap: wrap;
+}
+
+.site-footer__email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8125rem;
+}
+
+.site-footer__email .nav-icon {
+    width: 15px;
+    height: 15px;
+    flex: none;
+}
+
 /* keyboard focus stays visible on the dark band */
 .site-footer a:focus-visible {
     border-radius: 4px;
@@ -1106,6 +1127,11 @@ a:hover, a:focus { color: var(--sd-primary-hover); }
 
     .site-footer__bar {
         text-align: center;
+    }
+
+    .site-footer__bar-inner {
+        flex-direction: column;
+        justify-content: center;
     }
 }
 

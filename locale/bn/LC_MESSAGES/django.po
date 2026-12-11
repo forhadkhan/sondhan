@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sondhan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 16:59+0000\n"
+"POT-Creation-Date: 2026-12-11 17:44+0000\n"
 "Language: bn\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -58,7 +58,7 @@ msgstr "পাসওয়ার্ড পরিবর্তন করুন"
 msgid "Gender is required"
 msgstr "লিঙ্গ নির্বাচন করা আবশ্যক"
 
-#: accounts/forms.py:87 accounts/forms.py:182 jobsapp/forms.py:186
+#: accounts/forms.py:87 accounts/forms.py:182 jobsapp/forms.py:198
 msgid "Company name"
 msgstr "কোম্পানির নাম"
 
@@ -180,261 +180,266 @@ msgstr "English"
 msgid "Bengali"
 msgstr "বাংলা"
 
-#: jobsapp/forms.py:15
+#: jobsapp/forms.py:16
 msgid "Minimum salary cannot be higher than maximum salary."
 msgstr "সর্বনিম্ন বেতন সর্বোচ্চ বেতনের বেশি হতে পারে না।"
 
-#: jobsapp/forms.py:30
+#: jobsapp/forms.py:31
 #, fuzzy
 #| msgid "Application deadline coming up"
 msgid "Application deadline can't be before today."
 msgstr "আবেদনের শেষ তারিখ আসছে"
 
-#: jobsapp/forms.py:39 templates/jobs/create.html:197
-#: templates/jobs/update.html:205
+#: jobsapp/forms.py:38 templates/jobs/create.html:113
+#: templates/jobs/update.html:121
+msgid "Must-have skills"
+msgstr ""
+
+#: jobsapp/forms.py:44 templates/jobs/create.html:213
+#: templates/jobs/update.html:221
 #, fuzzy
 #| msgid "Application deadline coming up"
 msgid "Application deadline"
 msgstr "আবেদনের শেষ তারিখ আসছে"
 
-#: jobsapp/forms.py:40 templates/jobs/create.html:143
-#: templates/jobs/update.html:151
+#: jobsapp/forms.py:45 templates/jobs/create.html:159
+#: templates/jobs/update.html:167
 msgid "Workplace type"
 msgstr "কাজের ধরন"
 
-#: jobsapp/forms.py:41 templates/jobs/create.html:152
+#: jobsapp/forms.py:46 templates/jobs/create.html:168
 #: templates/jobs/jobs.html:69 templates/jobs/search.html:69
-#: templates/jobs/update.html:160
+#: templates/jobs/update.html:176
 msgid "Experience level"
 msgstr "অভিজ্ঞতার স্তর"
 
-#: jobsapp/forms.py:42 templates/jobs/create.html:168
-#: templates/jobs/update.html:176
+#: jobsapp/forms.py:47 templates/jobs/create.html:184
+#: templates/jobs/update.html:192
 msgid "Salary currency"
 msgstr "বেতনের মুদ্রা"
 
-#: jobsapp/forms.py:43 templates/jobs/create.html:179
-#: templates/jobs/update.html:187
+#: jobsapp/forms.py:48 templates/jobs/create.html:195
+#: templates/jobs/update.html:203
 msgid "Salary period"
 msgstr "বেতনের সময়কাল"
 
-#: jobsapp/forms.py:44 templates/jobs/create.html:228
-#: templates/jobs/details.html:191 templates/jobs/update.html:223
+#: jobsapp/forms.py:49 templates/jobs/create.html:244
+#: templates/jobs/details.html:191 templates/jobs/update.html:239
 msgid "Company profile"
 msgstr "কোম্পানির প্রোফাইল"
 
-#: jobsapp/forms.py:45 templates/jobs/create.html:130
+#: jobsapp/forms.py:50 templates/jobs/create.html:146
 #: templates/jobs/jobs.html:38 templates/jobs/search.html:38
-#: templates/jobs/update.html:138
+#: templates/jobs/update.html:154
 #, fuzzy
 #| msgid "Categories"
 msgid "Category"
 msgstr "বিভাগ"
 
-#: jobsapp/forms.py:46 templates/jobs/create.html:80
+#: jobsapp/forms.py:51 templates/jobs/create.html:80
 #: templates/jobs/details.html:52 templates/jobs/update.html:76
 msgid "Salary"
 msgstr "বেতন"
 
-#: jobsapp/forms.py:47 templates/jobs/create.html:87
+#: jobsapp/forms.py:52 templates/jobs/create.html:87
 #: templates/jobs/update.html:96
 msgid "Salary minimum"
 msgstr "সর্বনিম্ন বেতন"
 
-#: jobsapp/forms.py:48 templates/jobs/create.html:94
+#: jobsapp/forms.py:53 templates/jobs/create.html:94
 #: templates/jobs/update.html:103
 msgid "Salary maximum"
 msgstr "সর্বোচ্চ বেতন"
 
-#: jobsapp/forms.py:49 templates/jobs/create.html:162
+#: jobsapp/forms.py:54 templates/jobs/create.html:178
 #: templates/jobs/details.html:48 templates/jobs/employer/dashboard.html:102
-#: templates/jobs/update.html:170
+#: templates/jobs/update.html:186
 msgid "Openings"
 msgstr "পদ সংখ্যা"
 
-#: jobsapp/forms.py:52
+#: jobsapp/forms.py:57
 msgid "Optional external apply URL. When set, candidates also see this link."
 msgstr ""
 
-#: jobsapp/forms.py:53
+#: jobsapp/forms.py:58
 msgid "One screening question per line (optional)."
 msgstr ""
 
-#: jobsapp/forms.py:75
+#: jobsapp/forms.py:80
 msgid "Select a company"
 msgstr "একটি কোম্পানি বেছে নিন"
 
-#: jobsapp/forms.py:81 templates/jobs/create.html:132
-#: templates/jobs/update.html:140
+#: jobsapp/forms.py:86 templates/jobs/create.html:148
+#: templates/jobs/update.html:156
 msgid "Select a category"
 msgstr "একটি বিভাগ বেছে নিন"
 
-#: jobsapp/forms.py:109
+#: jobsapp/forms.py:114
 msgid "You can't add more than 6 tags."
 msgstr "আপনি সর্বোচ্চ ৬টি ট্যাগ দিতে পারবেন।"
 
-#: jobsapp/forms.py:134 templates/jobs/employer/applied-applicant-view.html:54
+#: jobsapp/forms.py:146 templates/jobs/employer/applied-applicant-view.html:54
 msgid "Cover note"
 msgstr "কভার নোট"
 
-#: jobsapp/forms.py:135
+#: jobsapp/forms.py:147
 msgid "Choose a built resume"
 msgstr "তৈরি রিজিউমি বেছে নিন"
 
-#: jobsapp/forms.py:136
+#: jobsapp/forms.py:148
 msgid "Or upload a PDF resume"
 msgstr "বা PDF রিজিউমি আপলোড করুন"
 
-#: jobsapp/forms.py:137 templates/jobs/employer/applied-applicant-view.html:58
+#: jobsapp/forms.py:149 templates/jobs/employer/applied-applicant-view.html:58
 msgid "Screening answers"
 msgstr "স্ক্রিনিং প্রশ্নের উত্তর"
 
-#: jobsapp/forms.py:145
+#: jobsapp/forms.py:157
 msgid "No built resume"
 msgstr "কোনো তৈরি রিজিউমি নেই"
 
-#: jobsapp/forms.py:154
+#: jobsapp/forms.py:166
 msgid "Please upload a PDF file."
 msgstr "একটি PDF ফাইল আপলোড করুন।"
 
-#: jobsapp/forms.py:156
+#: jobsapp/forms.py:168
 msgid "PDF must be smaller than 5 MB."
 msgstr "PDF ৫ MB-এর ছোট হতে হবে।"
 
-#: jobsapp/forms.py:165
+#: jobsapp/forms.py:177
 msgid "Choose a valid status."
 msgstr "একটি বৈধ অবস্থা বেছে নিন।"
 
-#: jobsapp/forms.py:167
+#: jobsapp/forms.py:179
 msgid "Message to candidate"
 msgstr "প্রার্থীর উদ্দেশে বার্তা"
 
-#: jobsapp/forms.py:168
+#: jobsapp/forms.py:180
 msgid "Internal note (not sent)"
 msgstr "অভ্যন্তরীণ নোট (পাঠানো হবে না)"
 
-#: jobsapp/forms.py:169 templates/jobs/employer/applied-applicant-view.html:157
+#: jobsapp/forms.py:181 templates/jobs/employer/applied-applicant-view.html:157
 msgid "Interview date/time"
 msgstr "সাক্ষাৎকারের তারিখ/সময়"
 
-#: jobsapp/forms.py:170 templates/jobs/employer/applied-applicant-view.html:161
+#: jobsapp/forms.py:182 templates/jobs/employer/applied-applicant-view.html:161
 msgid "Interview place"
 msgstr "সাক্ষাৎকারের স্থান"
 
-#: jobsapp/forms.py:171 templates/jobs/employer/applied-applicant-view.html:165
+#: jobsapp/forms.py:183 templates/jobs/employer/applied-applicant-view.html:165
 #, fuzzy
 #| msgid "Review applicant"
 msgid "Interview link"
 msgstr "আবেদনকারী দেখুন"
 
-#: jobsapp/forms.py:187 templates/jobs/company/create.html:93
+#: jobsapp/forms.py:199 templates/jobs/company/create.html:93
 #: templates/jobs/company/update.html:100
 msgid "Tagline"
 msgstr "স্লোগান"
 
-#: jobsapp/forms.py:188 templates/jobs/company/create.html:44
+#: jobsapp/forms.py:200 templates/jobs/company/create.html:44
 #: templates/jobs/company/update.html:51
 msgid "Company description"
 msgstr "কোম্পানির বিবরণ"
 
-#: jobsapp/forms.py:189
+#: jobsapp/forms.py:201
 msgid "Company website"
 msgstr "কোম্পানির ওয়েবসাইট"
 
-#: jobsapp/forms.py:190 templates/jobs/company/create.html:57
+#: jobsapp/forms.py:202 templates/jobs/company/create.html:57
 msgid "Company logo"
 msgstr "কোম্পানির লোগো"
 
-#: jobsapp/forms.py:191 templates/jobs/company/create.html:103
+#: jobsapp/forms.py:203 templates/jobs/company/create.html:103
 #: templates/jobs/company/update.html:110
 msgid "Cover image"
 msgstr "কভার ছবি"
 
-#: jobsapp/forms.py:192 templates/jobs/company/create.html:63
+#: jobsapp/forms.py:204 templates/jobs/company/create.html:63
 #: templates/jobs/company/detail.html:101 templates/jobs/company/list.html:24
 #: templates/jobs/company/update.html:70
 #: templates/jobs/employer/dashboard.html:45
 msgid "Industry"
 msgstr "শিল্প"
 
-#: jobsapp/forms.py:193 templates/jobs/company/create.html:98
+#: jobsapp/forms.py:205 templates/jobs/company/create.html:98
 #: templates/jobs/company/detail.html:113
 #: templates/jobs/company/update.html:105
 msgid "Headquarters"
 msgstr "সদর দপ্তর"
 
-#: jobsapp/forms.py:194 templates/jobs/company/create.html:70
+#: jobsapp/forms.py:206 templates/jobs/company/create.html:70
 #: templates/jobs/company/update.html:77
 msgid "Company size"
 msgstr "কোম্পানির আকার"
 
-#: jobsapp/forms.py:195
+#: jobsapp/forms.py:207
 msgid "Culture and benefits"
 msgstr "সংস্কৃতি ও সুবিধা"
 
-#: jobsapp/forms.py:196 templates/jobs/company/create.html:107
+#: jobsapp/forms.py:208 templates/jobs/company/create.html:107
 #: templates/jobs/company/update.html:114
 msgid "LinkedIn URL"
 msgstr "LinkedIn লিঙ্ক"
 
-#: jobsapp/forms.py:197 templates/jobs/company/create.html:112
+#: jobsapp/forms.py:209 templates/jobs/company/create.html:112
 #: templates/jobs/company/update.html:119
 msgid "Facebook URL"
 msgstr "Facebook লিঙ্ক"
 
-#: jobsapp/forms.py:200
+#: jobsapp/forms.py:212
 msgid "Verified badge is granted by an admin."
 msgstr "যাচাই ব্যাজ অ্যাডমিন দেন।"
 
-#: jobsapp/forms.py:219
+#: jobsapp/forms.py:231
 msgid "Logo file size should not exceed 5 MB."
 msgstr "লোগোর আকার ৫ MB-এর বেশি হতে পারে না।"
 
-#: jobsapp/forms.py:221
+#: jobsapp/forms.py:233
 msgid "Please upload a valid image file."
 msgstr "একটি বৈধ ছবি ফাইল আপলোড করুন।"
 
-#: jobsapp/forms.py:228
+#: jobsapp/forms.py:240
 msgid "Cover image size should not exceed 5 MB."
 msgstr "কভার ছবির আকার ৫ MB-এর বেশি হতে পারে না।"
 
-#: jobsapp/forms.py:235 templates/contact.html:13
+#: jobsapp/forms.py:247 templates/contact.html:13
 #: templates/jobs/employer/applied-applicant-view.html:80
 msgid "Name"
 msgstr "নাম"
 
-#: jobsapp/forms.py:236 templates/contact.html:16
+#: jobsapp/forms.py:248 templates/contact.html:16
 msgid "Subject"
 msgstr "বিষয়"
 
-#: jobsapp/forms.py:237 templates/contact.html:19
+#: jobsapp/forms.py:249 templates/contact.html:19
 #: templates/jobs/details.html:151
 #: templates/jobs/employer/applied-applicant-view.html:90
 msgid "Email"
 msgstr "ইমেইল"
 
-#: jobsapp/forms.py:239 templates/contact.html:22
+#: jobsapp/forms.py:251 templates/contact.html:22
 msgid "Message"
 msgstr ""
 
 #: jobsapp/models.py:16 templates/accounts/onboarding.html:24
-#: templates/home.html:201 templates/jobs/create.html:123
+#: templates/home.html:201 templates/jobs/create.html:139
 #: templates/jobs/jobs.html:54 templates/jobs/search.html:54
-#: templates/jobs/update.html:131
+#: templates/jobs/update.html:147
 msgid "Full time"
 msgstr "পূর্ণকালীন"
 
 #: jobsapp/models.py:17 templates/accounts/onboarding.html:25
-#: templates/home.html:203 templates/jobs/create.html:124
+#: templates/home.html:203 templates/jobs/create.html:140
 #: templates/jobs/jobs.html:55 templates/jobs/search.html:55
-#: templates/jobs/update.html:132
+#: templates/jobs/update.html:148
 msgid "Part time"
 msgstr "খণ্ডকালীন"
 
 #: jobsapp/models.py:18 templates/accounts/onboarding.html:25
-#: templates/home.html:205 templates/jobs/create.html:125
+#: templates/home.html:205 templates/jobs/create.html:141
 #: templates/jobs/jobs.html:56 templates/jobs/search.html:56
-#: templates/jobs/update.html:133
+#: templates/jobs/update.html:149
 msgid "Internship"
 msgstr "ইন্টার্নশিপ"
 
@@ -479,74 +484,74 @@ msgid "1000+ employees"
 msgstr "নিয়োগকর্তাদের জন্য"
 
 #: jobsapp/models.py:31 templates/accounts/onboarding.html:28
-#: templates/jobs/create.html:145 templates/jobs/jobs.html:63
-#: templates/jobs/search.html:63 templates/jobs/update.html:153
+#: templates/jobs/create.html:161 templates/jobs/jobs.html:63
+#: templates/jobs/search.html:63 templates/jobs/update.html:169
 msgid "On-site"
 msgstr "অফিসে"
 
 #: jobsapp/models.py:32 templates/accounts/onboarding.html:29
-#: templates/jobs/create.html:146 templates/jobs/jobs.html:64
-#: templates/jobs/search.html:64 templates/jobs/update.html:154
+#: templates/jobs/create.html:162 templates/jobs/jobs.html:64
+#: templates/jobs/search.html:64 templates/jobs/update.html:170
 msgid "Remote"
 msgstr "রিমোট"
 
 #: jobsapp/models.py:33 templates/accounts/onboarding.html:29
-#: templates/jobs/create.html:147 templates/jobs/jobs.html:65
-#: templates/jobs/search.html:65 templates/jobs/update.html:155
+#: templates/jobs/create.html:163 templates/jobs/jobs.html:65
+#: templates/jobs/search.html:65 templates/jobs/update.html:171
 msgid "Hybrid"
 msgstr "হাইব্রিড"
 
-#: jobsapp/models.py:37 templates/jobs/create.html:154
+#: jobsapp/models.py:37 templates/jobs/create.html:170
 #: templates/jobs/jobs.html:72 templates/jobs/search.html:72
-#: templates/jobs/update.html:162
+#: templates/jobs/update.html:178
 msgid "Entry level"
 msgstr "শুরুর স্তর"
 
-#: jobsapp/models.py:38 templates/jobs/create.html:155
+#: jobsapp/models.py:38 templates/jobs/create.html:171
 #: templates/jobs/jobs.html:73 templates/jobs/search.html:73
-#: templates/jobs/update.html:163
+#: templates/jobs/update.html:179
 msgid "Mid level"
 msgstr "মাঝারি স্তর"
 
-#: jobsapp/models.py:39 templates/jobs/create.html:156
+#: jobsapp/models.py:39 templates/jobs/create.html:172
 #: templates/jobs/jobs.html:74 templates/jobs/search.html:74
-#: templates/jobs/update.html:164
+#: templates/jobs/update.html:180
 msgid "Senior level"
 msgstr "সিনিয়র স্তর"
 
-#: jobsapp/models.py:40 templates/jobs/create.html:157
+#: jobsapp/models.py:40 templates/jobs/create.html:173
 #: templates/jobs/jobs.html:75 templates/jobs/search.html:75
-#: templates/jobs/update.html:165
+#: templates/jobs/update.html:181
 msgid "Lead/Staff"
 msgstr "লিড/স্টাফ"
 
-#: jobsapp/models.py:44 templates/jobs/create.html:181
-#: templates/jobs/update.html:189
+#: jobsapp/models.py:44 templates/jobs/create.html:197
+#: templates/jobs/update.html:205
 msgid "Per month"
 msgstr "প্রতি মাসে"
 
-#: jobsapp/models.py:45 templates/jobs/create.html:182
-#: templates/jobs/update.html:190
+#: jobsapp/models.py:45 templates/jobs/create.html:198
+#: templates/jobs/update.html:206
 msgid "Per year"
 msgstr "প্রতি বছরে"
 
-#: jobsapp/models.py:46 templates/jobs/create.html:183
-#: templates/jobs/update.html:191
+#: jobsapp/models.py:46 templates/jobs/create.html:199
+#: templates/jobs/update.html:207
 msgid "Per hour"
 msgstr "প্রতি ঘণ্টায়"
 
-#: jobsapp/models.py:50 templates/jobs/create.html:191
-#: templates/jobs/employer/dashboard.html:122 templates/jobs/update.html:199
+#: jobsapp/models.py:50 templates/jobs/create.html:207
+#: templates/jobs/employer/dashboard.html:122 templates/jobs/update.html:215
 msgid "Draft"
 msgstr "খসড়া"
 
-#: jobsapp/models.py:51 templates/jobs/create.html:190
-#: templates/jobs/employer/dashboard.html:120 templates/jobs/update.html:198
+#: jobsapp/models.py:51 templates/jobs/create.html:206
+#: templates/jobs/employer/dashboard.html:120 templates/jobs/update.html:214
 msgid "Published"
 msgstr "প্রকাশিত"
 
-#: jobsapp/models.py:52 templates/jobs/create.html:192
-#: templates/jobs/employer/dashboard.html:124 templates/jobs/update.html:200
+#: jobsapp/models.py:52 templates/jobs/create.html:208
+#: templates/jobs/employer/dashboard.html:124 templates/jobs/update.html:216
 msgid "Closed"
 msgstr "বন্ধ"
 
@@ -701,90 +706,90 @@ msgstr ""
 msgid "Job updated successfully."
 msgstr "চাকরি সফলভাবে আপডেট হয়েছে।"
 
-#: jobsapp/views/employer.py:285
+#: jobsapp/views/employer.py:287
 #, fuzzy
 #| msgid "Application update"
 msgid "Selected applications updated."
 msgstr "আবেদনের আপডেট"
 
-#: jobsapp/views/employer.py:368
+#: jobsapp/views/employer.py:370
 msgid "Removed from saved candidates."
 msgstr "সংরক্ষিত প্রার্থীদের থেকে সরানো হয়েছে।"
 
-#: jobsapp/views/employer.py:370
+#: jobsapp/views/employer.py:372
 msgid "Candidate saved."
 msgstr "প্রার্থী সংরক্ষণ করা হয়েছে।"
 
-#: jobsapp/views/employer.py:384
+#: jobsapp/views/employer.py:386
 msgid "Choose one of your jobs to invite them to."
 msgstr "আমন্ত্রণের জন্য আপনার একটি চাকরি বেছে নিন।"
 
-#: jobsapp/views/employer.py:388
+#: jobsapp/views/employer.py:390
 #, python-format
 msgid "Invitation to apply: %(title)s"
 msgstr ""
 
-#: jobsapp/views/employer.py:389
+#: jobsapp/views/employer.py:391
 msgid "You were invited to apply for this position."
 msgstr ""
 
-#: jobsapp/views/employer.py:392
+#: jobsapp/views/employer.py:394
 msgid "Invitation sent."
 msgstr "আমন্ত্রণ পাঠানো হয়েছে।"
 
-#: jobsapp/views/employer.py:410
+#: jobsapp/views/employer.py:412
 #, fuzzy
 #| msgid "This job is now filled"
 msgid "The job is marked as filled."
 msgstr "এই চাকরিটি এখন পূরণ করা হয়েছে"
 
-#: jobsapp/views/employer.py:421
+#: jobsapp/views/employer.py:423
 msgid "Job reopened (no longer marked filled)."
 msgstr ""
 
-#: jobsapp/views/employer.py:436
+#: jobsapp/views/employer.py:438
 msgid "Job closed."
 msgstr "চাকরি বন্ধ করা হয়েছে।"
 
-#: jobsapp/views/employer.py:446
+#: jobsapp/views/employer.py:448
 msgid "Extend the deadline before publishing."
 msgstr "প্রকাশের আগে শেষ তারিখ বাড়ান।"
 
-#: jobsapp/views/employer.py:451
+#: jobsapp/views/employer.py:453
 msgid "Job published."
 msgstr "চাকরি প্রকাশ করা হয়েছে।"
 
-#: jobsapp/views/employer.py:481
+#: jobsapp/views/employer.py:483
 msgid "Job duplicated as a draft with a fresh deadline."
 msgstr "নতুন শেষ তারিখসহ খসড়া হিসেবে চাকরিটি কপি করা হয়েছে।"
 
-#: jobsapp/views/employer.py:491
+#: jobsapp/views/employer.py:493
 msgid "Job deleted."
 msgstr "চাকরি মোছা হয়েছে।"
 
-#: jobsapp/views/employer.py:544
+#: jobsapp/views/employer.py:546
 msgid "Response was successfully sent."
 msgstr "উত্তর সফলভাবে পাঠানো হয়েছে।"
 
-#: jobsapp/views/employer.py:546
+#: jobsapp/views/employer.py:548
 msgid "Response saved, but the email could not be sent."
 msgstr "উত্তর সংরক্ষিত হয়েছে, কিন্তু ইমেইল পাঠানো যায়নি।"
 
-#: jobsapp/views/employer.py:548
+#: jobsapp/views/employer.py:550
 msgid "Response already sent."
 msgstr "উত্তর ইতিমধ্যে পাঠানো হয়েছে।"
 
-#: jobsapp/views/employer.py:552
+#: jobsapp/views/employer.py:554
 msgid "Invalid response"
 msgstr "অবৈধ উত্তর"
 
-#: jobsapp/views/employer.py:598
+#: jobsapp/views/employer.py:600
 #, fuzzy, python-format
 #| msgid "Message about %(title)s"
 msgid "Message about %(title)s"
 msgstr "প্রার্থীর উদ্দেশে বার্তা"
 
-#: jobsapp/views/employer.py:602
+#: jobsapp/views/employer.py:604
 msgid "Message sent to the candidate inside Sondhan."
 msgstr "প্রার্থীর উদ্দেশে বার্তা"
 
@@ -892,7 +897,7 @@ msgstr "কিছু ভুল হয়েছে"
 msgid "An unexpected error occurred. Please try again in a moment."
 msgstr ""
 
-#: templates/about_us.html:4 templates/base.html:256
+#: templates/about_us.html:4 templates/base.html:255
 msgid "About us"
 msgstr "আমাদের সম্পর্কে"
 
@@ -1122,7 +1127,7 @@ msgid "Type DELETE"
 msgstr ""
 
 #: templates/accounts/login.html:16 templates/accounts/register.html:121
-#: templates/base.html:265
+#: templates/base.html:275
 msgid "Sign in"
 msgstr "সাইন ইন"
 
@@ -1204,11 +1209,11 @@ msgid "Phone"
 msgstr "ফোন"
 
 #: templates/accounts/onboarding.html:15 templates/home.html:27
-#: templates/home.html:28 templates/jobs/create.html:113
+#: templates/home.html:28 templates/jobs/create.html:129
 #: templates/jobs/employee/saved-searches.html:11
 #: templates/jobs/employer/applied-applicant-view.html:87
 #: templates/jobs/jobs.html:31 templates/jobs/search.html:31
-#: templates/jobs/update.html:121
+#: templates/jobs/update.html:137
 msgid "Location"
 msgstr "অবস্থান"
 
@@ -1291,8 +1296,8 @@ msgstr ""
 msgid "One symbol (!@#$%% etc.)"
 msgstr ""
 
-#: templates/accounts/register.html:115 templates/base.html:264
-#: templates/home.html:275
+#: templates/accounts/register.html:115 templates/base.html:263
+#: templates/base.html:274 templates/home.html:275
 msgid "Create account"
 msgstr "অ্যাকাউন্ট তৈরি করুন"
 
@@ -1300,7 +1305,7 @@ msgstr "অ্যাকাউন্ট তৈরি করুন"
 msgid "Already registered?"
 msgstr ""
 
-#: templates/base.html:10 templates/base.html:246 templates/base.html:285
+#: templates/base.html:10 templates/base.html:246 templates/base.html:286
 #: templates/emails/application_status.html:3
 #: templates/emails/application_submitted.html:3 templates/emails/base.html:8
 #: templates/emails/deadline_reminder.html:3 templates/emails/job_filled.html:3
@@ -1339,7 +1344,7 @@ msgstr "চাকরি"
 msgid "Companies"
 msgstr "কোম্পানিগুলো"
 
-#: templates/base.html:67 templates/base.html:255
+#: templates/base.html:67 templates/base.html:264
 msgid "Resume builder"
 msgstr "রিজিউমি বিল্ডার"
 
@@ -1422,22 +1427,40 @@ msgstr ""
 msgid "Explore"
 msgstr "এক্সপ্লোর"
 
-#: templates/base.html:257 templates/faq.html:3
+#: templates/base.html:256 templates/faq.html:3
 msgid "FAQ"
 msgstr "সাধারণ প্রশ্ন"
 
-#: templates/base.html:258 templates/base.html:272
-#: templates/jobs/employer/all-applicants.html:96
-#: templates/jobs/employer/applicants.html:76
+#: templates/base.html:257 templates/jobs/employer/all-applicants.html:104
+#: templates/jobs/employer/applicants.html:84
 #: templates/jobs/employer/applied-applicant-view.html:117
 msgid "Contact"
 msgstr "যোগাযোগ"
 
-#: templates/base.html:261 templates/base.html:262
+#: templates/base.html:260 templates/base.html:261
+#, fuzzy
+#| msgid "See our job offers"
+msgid "For job seekers"
+msgstr "চাকরিপ্রার্থীদের জন্য"
+
+#: templates/base.html:266 templates/jobs/employee/my-applications.html:5
+#: templates/jobs/employee/my-applications.html:18
+#, fuzzy
+#| msgid "My Applications"
+msgid "My applications"
+msgstr "আমার আবেদনসমূহ"
+
+#: templates/base.html:267
+#, fuzzy
+#| msgid "Save job"
+msgid "Saved jobs"
+msgstr "সংরক্ষিত চাকরি"
+
+#: templates/base.html:271 templates/base.html:272
 msgid "For employers"
 msgstr "নিয়োগকর্তাদের জন্য"
 
-#: templates/base.html:267
+#: templates/base.html:277
 msgid "Post a job"
 msgstr "চাকরি পোস্ট করুন"
 
@@ -1538,18 +1561,18 @@ msgstr "চাকরির"
 #: templates/emails/application_status.html:31
 #: templates/emails/application_submitted.html:21
 #: templates/emails/deadline_reminder.html:21
-#: templates/emails/job_filled.html:21 templates/jobs/create.html:221
+#: templates/emails/job_filled.html:21 templates/jobs/create.html:237
 #: templates/jobs/employer/applied-applicant-view.html:36
-#: templates/jobs/employer/dashboard.html:44 templates/jobs/update.html:216
+#: templates/jobs/employer/dashboard.html:44 templates/jobs/update.html:232
 msgid "Company"
 msgstr "কোম্পানি"
 
 #: templates/emails/application_status.html:35
 #: templates/emails/application_submitted.html:25
-#: templates/jobs/create.html:188 templates/jobs/details.html:62
+#: templates/jobs/create.html:204 templates/jobs/details.html:62
 #: templates/jobs/employer/applied-applicant-view.html:110
 #: templates/jobs/employer/applied-applicant-view.html:141
-#: templates/jobs/employer/dashboard.html:99 templates/jobs/update.html:196
+#: templates/jobs/employer/dashboard.html:99 templates/jobs/update.html:212
 msgid "Status"
 msgstr "অবস্থা"
 
@@ -2314,10 +2337,10 @@ msgstr ""
 #: templates/jobs/company/list.html:89
 #: templates/jobs/employee/my-applications.html:89
 #: templates/jobs/employee/my-applications.html:92
-#: templates/jobs/employer/all-applicants.html:118
-#: templates/jobs/employer/all-applicants.html:121
-#: templates/jobs/employer/applicants.html:96
-#: templates/jobs/employer/applicants.html:99
+#: templates/jobs/employer/all-applicants.html:126
+#: templates/jobs/employer/all-applicants.html:129
+#: templates/jobs/employer/applicants.html:104
+#: templates/jobs/employer/applicants.html:107
 #: templates/jobs/employer/dashboard.html:174
 #: templates/jobs/employer/dashboard.html:177 templates/jobs/jobs.html:190
 #: templates/jobs/jobs.html:193 templates/jobs/search.html:186
@@ -2327,8 +2350,8 @@ msgstr ""
 
 #: templates/jobs/company/featured.html:85 templates/jobs/company/list.html:105
 #: templates/jobs/employee/my-applications.html:106
-#: templates/jobs/employer/all-applicants.html:137
-#: templates/jobs/employer/applicants.html:109
+#: templates/jobs/employer/all-applicants.html:145
+#: templates/jobs/employer/applicants.html:117
 #: templates/jobs/employer/dashboard.html:187 templates/jobs/jobs.html:203
 #: templates/jobs/search.html:205
 msgid "&hellip;"
@@ -2339,10 +2362,10 @@ msgstr ""
 #: templates/jobs/company/list.html:114
 #: templates/jobs/employee/my-applications.html:111
 #: templates/jobs/employee/my-applications.html:114
-#: templates/jobs/employer/all-applicants.html:143
-#: templates/jobs/employer/all-applicants.html:146
-#: templates/jobs/employer/applicants.html:114
-#: templates/jobs/employer/applicants.html:117
+#: templates/jobs/employer/all-applicants.html:151
+#: templates/jobs/employer/all-applicants.html:154
+#: templates/jobs/employer/applicants.html:122
+#: templates/jobs/employer/applicants.html:125
 #: templates/jobs/employer/dashboard.html:192
 #: templates/jobs/employer/dashboard.html:195 templates/jobs/jobs.html:208
 #: templates/jobs/jobs.html:211 templates/jobs/search.html:211
@@ -2403,7 +2426,7 @@ msgstr ""
 
 #: templates/jobs/company/update.html:125
 #: templates/jobs/employee/edit-profile.html:67
-#: templates/jobs/employer/edit-profile.html:50 templates/jobs/update.html:232
+#: templates/jobs/employer/edit-profile.html:50 templates/jobs/update.html:248
 msgid "Save changes"
 msgstr "পরিবর্তন সংরক্ষণ করুন"
 
@@ -2458,7 +2481,7 @@ msgid "e.g. 50000"
 msgstr ""
 
 #: templates/jobs/create.html:87 templates/jobs/create.html:94
-#: templates/jobs/create.html:203 templates/jobs/update.html:83
+#: templates/jobs/create.html:219 templates/jobs/update.html:83
 #: templates/jobs/update.html:96 templates/jobs/update.html:103
 msgid "(optional)"
 msgstr ""
@@ -2477,62 +2500,86 @@ msgstr "আপনার দক্ষতার সাথে মানানসই
 msgid "Select skills"
 msgstr ""
 
-#: templates/jobs/create.html:115 templates/jobs/update.html:123
+#: templates/jobs/create.html:113 templates/jobs/update.html:121
+msgid "subset of required skills, optional"
+msgstr ""
+
+#: templates/jobs/create.html:114 templates/jobs/update.html:122
+msgid "Select must-have skills"
+msgstr ""
+
+#: templates/jobs/create.html:122 templates/jobs/update.html:130
+msgid "Minimum years of experience"
+msgstr ""
+
+#: templates/jobs/create.html:122 templates/jobs/update.html:130
+#, fuzzy
+#| msgid "Location"
+msgid "optional"
+msgstr "অবস্থান"
+
+#: templates/jobs/create.html:124 templates/jobs/update.html:132
+#, fuzzy
+#| msgid "e.g. Dhaka"
+msgid "e.g. 2"
+msgstr "যেমন: ঢাকা"
+
+#: templates/jobs/create.html:131 templates/jobs/update.html:139
 msgid "e.g. Dhaka, Bangladesh"
 msgstr ""
 
-#: templates/jobs/create.html:121 templates/jobs/update.html:129
+#: templates/jobs/create.html:137 templates/jobs/update.html:145
 msgid "Employment type"
 msgstr "নিয়োগের ধরন"
 
-#: templates/jobs/create.html:170 templates/jobs/update.html:178
+#: templates/jobs/create.html:186 templates/jobs/update.html:194
 msgid "BDT"
 msgstr ""
 
-#: templates/jobs/create.html:171 templates/jobs/update.html:179
+#: templates/jobs/create.html:187 templates/jobs/update.html:195
 msgid "USD"
 msgstr ""
 
-#: templates/jobs/create.html:172 templates/jobs/update.html:180
+#: templates/jobs/create.html:188 templates/jobs/update.html:196
 msgid "EUR"
 msgstr ""
 
-#: templates/jobs/create.html:173 templates/jobs/update.html:181
+#: templates/jobs/create.html:189 templates/jobs/update.html:197
 msgid "GBP"
 msgstr ""
 
-#: templates/jobs/create.html:174 templates/jobs/update.html:182
+#: templates/jobs/create.html:190 templates/jobs/update.html:198
 msgid "INR"
 msgstr ""
 
-#: templates/jobs/create.html:203 templates/jobs/update.html:83
+#: templates/jobs/create.html:219 templates/jobs/update.html:83
 msgid "External apply link"
 msgstr ""
 
-#: templates/jobs/create.html:205 templates/jobs/update.html:85
+#: templates/jobs/create.html:221 templates/jobs/update.html:85
 msgid "https://example.com/apply"
 msgstr ""
 
-#: templates/jobs/create.html:210 templates/jobs/details.html:124
+#: templates/jobs/create.html:226 templates/jobs/details.html:124
 #: templates/jobs/update.html:90
 msgid "Screening questions"
 msgstr ""
 
-#: templates/jobs/create.html:210 templates/jobs/update.html:90
+#: templates/jobs/create.html:226 templates/jobs/update.html:90
 msgid "(one per line, optional)"
 msgstr ""
 
-#: templates/jobs/create.html:222
+#: templates/jobs/create.html:238
 msgid "Choose which company profile this position belongs to."
 msgstr "এই পদের জন্য কোন কোম্পানির প্রোফাইল ব্যবহার হবে তা বেছে নিন।"
 
-#: templates/jobs/create.html:235
+#: templates/jobs/create.html:251
 #, fuzzy
 #| msgid "Track every application from your dashboard."
 msgid "You can edit this listing later from your dashboard."
 msgstr "ড্যাশবোর্ড থেকে প্রতিটি আবেদনের অবস্থা দেখুন।"
 
-#: templates/jobs/create.html:237
+#: templates/jobs/create.html:253
 msgid "Save job"
 msgstr "চাকরি সংরক্ষণ করুন"
 
@@ -2694,13 +2741,6 @@ msgstr "পছন্দসমূহ"
 msgid "Save jobs from the listings page to keep them here."
 msgstr ""
 
-#: templates/jobs/employee/my-applications.html:5
-#: templates/jobs/employee/my-applications.html:18
-#, fuzzy
-#| msgid "My Applications"
-msgid "My applications"
-msgstr "আমার আবেদনসমূহ"
-
 #: templates/jobs/employee/my-applications.html:19
 msgid "Track every role you have applied to and filter by status."
 msgstr ""
@@ -2821,38 +2861,64 @@ msgstr ""
 msgid "By job / match"
 msgstr ""
 
-#: templates/jobs/employer/all-applicants.html:61
-msgid "Download CSV"
-msgstr "CSV ডাউনলোড করুন"
-
 #: templates/jobs/employer/all-applicants.html:66
+#, fuzzy
+#| msgid "Select a company"
+msgid "Select all on this page"
+msgstr "একটি কোম্পানি বেছে নিন"
+
+#: templates/jobs/employer/all-applicants.html:67
+#, fuzzy
+#| msgid "Rejected"
+msgid "selected"
+msgstr "প্রত্যাখ্যাত"
+
+#: templates/jobs/employer/all-applicants.html:68
 msgid "Accept selected"
 msgstr "নির্বাচিতদের গ্রহণ করুন"
 
-#: templates/jobs/employer/all-applicants.html:67
+#: templates/jobs/employer/all-applicants.html:69
 msgid "Reject selected"
 msgstr "নির্বাচিতদের প্রত্যাখ্যান করুন"
 
+#: templates/jobs/employer/all-applicants.html:70
+msgid "Download CSV"
+msgstr "CSV ডাউনলোড করুন"
+
+#: templates/jobs/employer/all-applicants.html:71
+#, fuzzy
+#| msgid "Applicants"
+msgid "Applicants view"
+msgstr "আবেদনকারীরা"
+
 #: templates/jobs/employer/all-applicants.html:72
+msgid "Grid"
+msgstr ""
+
+#: templates/jobs/employer/all-applicants.html:73
+msgid "List"
+msgstr ""
+
+#: templates/jobs/employer/all-applicants.html:80
 msgid "Select"
 msgstr "নির্বাচন করুন"
 
-#: templates/jobs/employer/all-applicants.html:81
+#: templates/jobs/employer/all-applicants.html:89
 #: templates/jobs/employer/applied-applicant-view.html:21
 msgid "Applied for"
 msgstr "এর জন্য আবেদন করেছেন"
 
-#: templates/jobs/employer/all-applicants.html:93
-#: templates/jobs/employer/applicants.html:73
+#: templates/jobs/employer/all-applicants.html:101
+#: templates/jobs/employer/applicants.html:81
 msgid "Review"
 msgstr "পর্যালোচনা"
 
-#: templates/jobs/employer/all-applicants.html:106
+#: templates/jobs/employer/all-applicants.html:114
 msgid "No applicants found"
 msgstr "আবেদনকারীরা"
 
-#: templates/jobs/employer/all-applicants.html:113
-#: templates/jobs/employer/applicants.html:92
+#: templates/jobs/employer/all-applicants.html:121
+#: templates/jobs/employer/applicants.html:100
 #, fuzzy
 #| msgid "Application"
 msgid "Applicants pagination"
@@ -2890,11 +2956,23 @@ msgstr ""
 msgid "Skill match: not available (this job lists no skills)"
 msgstr ""
 
-#: templates/jobs/employer/applicants.html:85
+#: templates/jobs/employer/applicants.html:67
+msgid "Missing must-have skills:"
+msgstr ""
+
+#: templates/jobs/employer/applicants.html:70
+msgid "Below the minimum years of experience for this job."
+msgstr ""
+
+#: templates/jobs/employer/applicants.html:72
+msgid "Meets the minimum years of experience."
+msgstr ""
+
+#: templates/jobs/employer/applicants.html:93
 msgid "No applicants yet"
 msgstr "আবেদনকারীরা"
 
-#: templates/jobs/employer/applicants.html:86
+#: templates/jobs/employer/applicants.html:94
 msgid "When candidates apply to this role, they will appear here."
 msgstr ""
 
@@ -3309,11 +3387,11 @@ msgstr ""
 msgid "Review the role details before saving your changes."
 msgstr ""
 
-#: templates/jobs/update.html:217
+#: templates/jobs/update.html:233
 msgid "Confirm the company profile linked to this position."
 msgstr ""
 
-#: templates/jobs/update.html:230
+#: templates/jobs/update.html:246
 msgid "Changes appear on the public listing after you save."
 msgstr ""
 
