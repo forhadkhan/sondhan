@@ -51,7 +51,8 @@
 
 .auth-page .auth-card > p a:hover {
     color: var(--au-accent);
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 .auth-page .auth-alert {
@@ -212,7 +213,13 @@
 
 .auth-page .auth-footer a:hover {
     color: var(--au-accent);
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.auth-page .auth-footer a.auth-forgot {
+    display: block;
+    margin-bottom: 8px;
 }
 
 @media (max-width: 575.98px) {
