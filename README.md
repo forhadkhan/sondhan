@@ -37,6 +37,47 @@ python manage.py test
 
 Results and test cases: [docs/TEST-PLAN.md](docs/TEST-PLAN.md).
 
+## Project structure
+
+```
+sondhan/
+├── jobs/            Django project: settings (jobs/settings.py) and root URLs (jobs/urls.py)
+├── jobsapp/         main app: jobs, companies, applications, favourites, skill matching
+│   ├── models.py    Company, Job, Applicant, Favorite
+│   ├── matching.py  skill-match score and applicant ranking
+│   ├── views/       home.py (home, search, job pages, apply), employer.py, employee.py, company.py
+│   └── management/commands/   setup_demo and seed commands
+├── accounts/        custom user model, login and registration
+├── resume_cv/       resume builder and its templates
+├── categories/, tags/   job categories and tags
+├── templates/       HTML templates (base.html is the navbar/footer shell on every page)
+├── static/          CSS (css/custom.css holds our styles and --sd-* tokens), JS, images, fonts
+├── locale/bn/       Bangla translations (.po source, .mo compiled)
+├── tests/           the test suite run by `python manage.py test`
+├── docs/            ARCHITECTURE.md, DESIGN.md, RUN-ON-WINDOWS.md, TEST-PLAN.md, DEPLOY-FREE.md
+└── utils/           small shared helpers
+```
+
+## Exploring the code
+
+Start from the page you want to change, then follow its URL in `jobsapp/urls.py` (or `accounts/urls.py`) to the view:
+
+| I want to change... | Look in |
+|---|---|
+| homepage, job search/list/detail, applying for a job | `jobsapp/views/home.py`, `templates/home.html`, `templates/jobs/` |
+| employer dashboard, posting a job, applicants, analytics | `jobsapp/views/employer.py`, `templates/jobs/employer/` |
+| job-seeker applications, favourites, profile | `jobsapp/views/employee.py`, `templates/jobs/employee/` |
+| companies | `jobsapp/views/company.py`, `templates/jobs/company/` |
+| skill-match score | `jobsapp/matching.py` |
+| login, registration, users | `accounts/models.py`, `accounts/views.py`, `accounts/forms.py` |
+| resume builder | `resume_cv/`, `templates/resumes/` |
+| navbar, footer, page shell | `templates/base.html` |
+| colours and styles | `static/css/custom.css` (see [docs/DESIGN.md](docs/DESIGN.md)) |
+| Bangla wording | `locale/bn/LC_MESSAGES/django.po`, plus `{% trans %}` tags in templates |
+| demo data | `jobsapp/management/commands/setup_demo.py` |
+| settings and secrets | `jobs/settings.py`, `.env` (from `.env.sample`) |
+| how the project is built / how it looks | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DESIGN.md](docs/DESIGN.md) |
+
 ## Other documents
 
 - [AGENTS.md](AGENTS.md): rules for anyone changing the project. [TODO.md](TODO.md): prioritised work left.
