@@ -1,6 +1,13 @@
 from django import forms
+from django.conf import settings
 from django.contrib.auth import authenticate
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import (
+    PasswordChangeForm,
+    PasswordResetForm,
+    SetPasswordForm,
+    UserCreationForm,
+)
+from django.urls import reverse
 
 from accounts.models import User
 
@@ -180,3 +187,67 @@ class EmployerProfileUpdateForm(forms.ModelForm):
             if not avatar.content_type.startswith("image/"):
                 raise forms.ValidationError("File must be an image")
         return avatar
+
+
+class SondhanPasswordResetForm(PasswordResetForm):
+    """Password reset mail with the extra context our email templates use."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["email"].widget.attrs.update(
+            {"placeholder": "Enter your email", "autocomplete": "email"}
+        )
+
+    def send_mail(
+        self,
+        subject_template_name,
+        email_template_name,
+        context,
+        from_email,
+        to_email,
+        html_email_template_name=None,
+    ):
+        user = context["user"]
+        timeout = getattr(settings, "PASSWORD_RESET_TIMEOUT", 259200)
+        context = {
+            **context,
+            "recipient_name": user.get_full_name() or user.email,
+            "email_address": user.email,
+            "expiry_days": max(1, timeout // 86400),
+            "reset_url": (
+                f"{context['protocol']}://{context['domain']}"
+                + reverse(
+                    "accounts:password-reset-confirm",
+                    kwargs={"uidb64": context["uid"], "token": context["token"]},
+                )
+            ),
+        }
+        super().send_mail(
+            subject_template_name,
+            email_template_name,
+            context,
+            from_email,
+            to_email,
+            html_email_template_name=html_email_template_name,
+        )
+
+
+class SondhanSetPasswordForm(SetPasswordForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for name in ("new_password1", "new_password2"):
+            self.fields[name].widget.attrs.update(
+                {"placeholder": self.fields[name].label, "autocomplete": "new-password"}
+            )
+
+
+class SondhanPasswordChangeForm(PasswordChangeForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["old_password"].widget.attrs.update(
+            {"placeholder": self.fields["old_password"].label, "autocomplete": "current-password"}
+        )
+        for name in ("new_password1", "new_password2"):
+            self.fields[name].widget.attrs.update(
+                {"placeholder": self.fields[name].label, "autocomplete": "new-password"}
+            )
